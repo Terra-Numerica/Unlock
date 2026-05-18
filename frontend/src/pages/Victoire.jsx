@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "../styles/Victoire.css"; 
 import bgImage from "../assets/background.png";
-import logoIut from "../assets/logo-iut.png";
-import logoRepublique from "../assets/logo-republique.png";
 import logoTerra from "../assets/logo-terraNumerica.png";
 import socket from "../socket"; //
 import { fr } from "../i18n/fr";
@@ -18,7 +16,6 @@ const Victoire = () => {
   const pseudo = stateData.pseudo || "Détective";
   //const score = stateData.score || 0;
   const temps = stateData.temps || 0;
-  const difficulte = stateData.difficulte || "Moyen";
   const roomCode = stateData.roomCode;
   const language = stateData.language || "fr";
 
@@ -26,7 +23,6 @@ const Victoire = () => {
   const t = language === "en" ? en : fr;
 
   // 3. Déclarer les états (States)
-  const [filter, setFilter] = useState(difficulte);
   const [leaderboard, setLeaderboard] = useState([]);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showCopy, setShowCopy] = useState(true); 
@@ -68,10 +64,6 @@ const Victoire = () => {
       console.error("Erreur classement:", error);
     }
   };
-
-  const filteredLeaderboard = leaderboard.filter(player => 
-    player.difficulte?.toLowerCase() === filter.toLowerCase()
-  );
 
   return (
     <div className="victory-container" style={{ backgroundImage: `url(${bgImage})` }}>
@@ -139,7 +131,6 @@ const Victoire = () => {
                 <h3>{t.victory.resultsTitle}</h3>
                 <p>{t.victory.datePartie} : <strong>{datePartie}</strong></p>
                 <p>{t.victory.pseudo} : <strong>{pseudo}</strong></p>
-                <p>{t.victory.level} : <strong>{t.difficulties[difficulte.toLowerCase()] || difficulte}</strong></p>
                 <p>{t.victory.timeRemaining} : <strong>{formatChrono(temps)}</strong></p>
               </div>
             </div>
@@ -154,25 +145,6 @@ const Victoire = () => {
           <div className="paper-a4-modal" style={{ border: '5px solid #28a745' }}>
             <div className="paper-content">
               <h2 className="paper-title" style={{ color: '#28a745' }}>{t.victory.topPlayers}</h2>
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginBottom: '15px' }}>
-                {["Facile", "Moyen", "Difficile"].map((level) => (
-                  <button 
-                    key={level}
-                    onClick={() => setFilter(level)}
-                    className={filter.toLowerCase() === level.toLowerCase() ? "active" : ""}
-                    style={{
-                        padding: '5px 15px',
-                        borderRadius: '20px',
-                        border: '1px solid #28a745',
-                        backgroundColor: filter.toLowerCase() === level.toLowerCase() ? '#28a745' : '#fff',
-                        color: filter.toLowerCase() === level.toLowerCase() ? '#fff' : '#28a745',
-                        cursor: 'pointer'
-                    }}
-                  >
-                    {t.difficulties[level.toLowerCase()]}
-                  </button>
-                ))}
-              </div>
               <div className="paper-body">
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
@@ -183,7 +155,7 @@ const Victoire = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredLeaderboard.map((player, index) => (
+                    {leaderboard.map((player, index) => (
                       <tr key={index} style={{ borderBottom: '1px solid #eee' }}>
                         <td style={{ padding: '8px' }}>#{index + 1}</td>
                         <td style={{ padding: '8px' }}>{player.pseudo}</td>

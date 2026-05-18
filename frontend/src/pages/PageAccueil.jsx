@@ -2,8 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import "../styles/pageaccueil.css";
 import bgImage from "../assets/background.png";
-import logoIut from "../assets/logo-iut.png";
-import logoRepublique from "../assets/logo-republique.png";
 import logoTerra from "../assets/logo-terraNumerica.png";
 import MultiplayerRoom from "../components/MultiplayerRoom";
 import logoAudio from "../assets/audio.png";
@@ -20,7 +18,6 @@ const PageAccueil = () => {
   const location = useLocation();
   const [pseudo, setPseudo] = useState("");
   const [customAlert, setCustomAlert] = useState({ show: false, message: "" });
-  const [difficulty, setDifficulty] = useState("moyen");
   const [language, setLanguage] = useState(localStorage.getItem("appLanguage") || "fr");
   const [showRules, setShowRules] = useState(false);
   const [showMultiplayerRoom, setShowMultiplayerRoom] = useState(false);
@@ -33,11 +30,7 @@ const PageAccueil = () => {
   const [typingSpeed, setTypingSpeed] = useState(150);
   const [gameMode, setGameMode] = useState("solo");
 
-  const DIFFICULTY_TIME = {
-    facile: 90 * 60,
-    moyen: 60 * 60,
-    difficile: 30 * 60
-  };
+  const GAME_TIME_SECONDS = 60 * 60;
 
   useEffect(() => {
     localStorage.setItem("appLanguage", language);
@@ -134,7 +127,7 @@ const PageAccueil = () => {
       } else {
         clearInterval(fadeOut);
         audio.pause();
-        navigate("/jeu", { state: { pseudo, difficulty, language, gameMode, initialAudioTime: quitTime } });
+        navigate("/jeu", { state: { pseudo, language, gameMode, initialAudioTime: quitTime } });
       }
     }, 15);
   };
@@ -150,7 +143,6 @@ const PageAccueil = () => {
     navigate(`/jeu/${roomData.roomCode}`, { 
       state: { 
         pseudo, 
-        difficulty, 
         language, 
         gameMode: "multi",
         ...roomData
@@ -166,7 +158,6 @@ const PageAccueil = () => {
     return (
       <MultiplayerRoom
         pseudo={pseudo}
-        difficulty={difficulty}
         language={language}
         onBack={handleBackFromRoom}
         onStartGame={handleMultiplayerStart}
@@ -183,35 +174,58 @@ const PageAccueil = () => {
         {customAlert.message}
       </div>
       <div className="overlay"></div>
-      <div className="top-bar">
-        <div className="project-info">
-          <h3>{t.projectTitle}</h3>
-          <div className="partner-box">
-            <span>{t.partner}</span>
-            <img src={logoTerra} alt="Terra Numerica" className="terra-logo" />
+      <header className="home-top-bar">
+        <div className="home-top-bar-left">
+          <img src={logoTerra} alt="Terra Numerica" className="terra-logo" />
+        </div>
+
+        <div className="home-top-bar-right">
+          <div className="audio-control" onClick={() => setIsMuted(!isMuted)}>
+            <img
+              src={logoAudio}
+              alt="Audio Toggle"
+              className={`audio-icon ${isMuted ? "muted" : ""}`}
+            />
+          </div>
+
+          <div className="lang-toggle">
+            <button
+              onClick={() => setLanguage("fr")}
+              className={language === "fr" ? "active" : ""}
+            >
+              FR
+            </button>
+            <button
+              onClick={() => setLanguage("en")}
+              className={language === "en" ? "active" : ""}
+            >
+              EN
+            </button>
+          </div>
+
+          <button className="btn-rules" onClick={() => setShowRules(true)}>
+            {t.rulesBtn}
+          </button>
+
+          <span className="home-top-bar-separator" aria-hidden="true" />
+
+          <div className="info-trigger" tabIndex={0} aria-label={t.info.ariaLabel}>
+            <span className="info-icon" aria-hidden="true">i</span>
+            <div className="info-tooltip" role="tooltip">
+              <p className="info-tooltip-text">{t.info.description}</p>
+              <p className="info-tooltip-members-title">{t.info.membersTitle}</p>
+              <ul className="info-tooltip-members">
+                {t.info.members.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-
-        <div className="audio-control" onClick={() => setIsMuted(!isMuted)}>
-          <img 
-            src={logoAudio} 
-            alt="Audio Toggle" 
-            className={`audio-icon ${isMuted ? "muted" : ""}`} 
-          />
-        </div>
-
-        <div className="logos-right">
-          <img
-            src={logoRepublique}
-            alt="Logo République"
-            className="top-logo"
-          />
-          <img src={logoIut} alt="Logo IUT" className="top-logo" />
-        </div>
-      </div>
+      </header>
       <div className="main-content-wrapper">
           <div className="home-chrono">
-            <Chronometre time={DIFFICULTY_TIME[difficulty]} />
+            <Chronometre time={GAME_TIME_SECONDS} />
           </div>
 
         <h2 className="web-version-title">{t.webVersion}</h2>
@@ -234,23 +248,6 @@ const PageAccueil = () => {
               }}
               maxLength={15}
             />
-            <div className="difficulty-selector">
-              {["facile", "moyen", "difficile"].map((level) => (
-                <label
-                  key={level}
-                  className={`radio-label ${difficulty === level ? "active" : ""}`}
-                >
-                  <input
-                    type="radio"
-                    name="difficulty"
-                    value={level}
-                    checked={difficulty === level}
-                    onChange={() => setDifficulty(level)}
-                  />
-                  {t.difficulties[level]}
-                </label>
-              ))}
-            </div>
             <div className="level-selector">
               {[
                 { label: t.modes.solo, value: "solo" },
@@ -276,25 +273,6 @@ const PageAccueil = () => {
             {t.startGame}
           </button>
         </div>
-      </div>
-      <div className="footer-controls">
-        <div className="lang-toggle">
-          <button
-            onClick={() => setLanguage("fr")}
-            className={language === "fr" ? "active" : ""}
-          >
-            FR
-          </button>
-          <button
-            onClick={() => setLanguage("en")}
-            className={language === "en" ? "active" : ""}
-          >
-            EN
-          </button>
-        </div>
-        <button className="btn-rules" onClick={() => setShowRules(true)}>
-          {t.rulesBtn}
-        </button>
       </div>
       {showRules && (
         <div className="modal-overlay">

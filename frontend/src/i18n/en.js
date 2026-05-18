@@ -1,6 +1,20 @@
 export const en = {
   projectTitle: "BUT3 PROJECT",
   partner: "In partnership with",
+  info: {
+    ariaLabel: "Project information",
+    description:
+      "BUT 3 project from IUT Sophia Antipolis as part of an SAE project for Terra Numerica.",
+    membersTitle: "Project members",
+    members: [
+      "Ben Hassine Sofiane",
+      "Coutton Aurélien",
+      "Gouiame Basma",
+      "Labarthe Thibault",
+      "Leong Foc Sing Andhy Raharison",
+      "Thiaw Khadidja",
+    ],
+  },
   webVersion: "ESCAPE GAME WEB VERSION",
   missionTitle: "Exam Paper Retrieval Mission",
   subtitle: "Infiltrate the office. Decrypt the codes. Retrieve the paper.",
@@ -14,11 +28,8 @@ rulesContent: [
     "The game can be played in solo mode or in multiplayer mode",
     "In multiplayer mode, a team can be composed of up to n players",
 
-    "Three difficulty levels are available :",
-    "Easy mode : the game lasts 90 min",
-    "Medium mode : the game lasts 60 min",
-    "Hard mode : the game lasts 30 min",
-    "Clues are available on the maps at all levels.",
+    "Each game lasts a maximum of 60 minutes.",
+    "Clues are available on the cards.",
     
     "Players have several elements to help them progress in the game, including cards",
     "Be careful with penalty cards, as they directly cause significant penalties, such as a loss of at least 5 minutes per penalty card drawn",
@@ -36,11 +47,6 @@ rulesContent: [
     "Time is running out",
     "Professor Lune is gone"
   ],
-  difficulties: {
-    facile: "Easy",
-    moyen: "Medium",
-    difficile: "Hard"
-  },
   modes: {
     solo: "Single Player Mode",
     multi: "Multiplayer Mode"
@@ -64,7 +70,6 @@ rulesContent: [
     resultsTitle: "Mission Results",
     datePartie: "Date",
     pseudo: "Detective Nickname",
-    level: "Difficulty",
     score: "Score",
     timeRemaining: "Time remaining",
     closeFolder: "Close folder",
@@ -78,10 +83,5 @@ rulesContent: [
       time: "Time",
       totalScore: "Total Score"
     }
-  },
-  difficulties: {
-    facile: "Easy",
-    moyen: "Medium",
-    difficile: "Hard"
   }
 };

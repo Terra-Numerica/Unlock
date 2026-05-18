@@ -55,10 +55,6 @@ Pour se connecter en multijoueur, uns des joueurs doit héberger la partie en cr
 
 - Internationalisation intégrale des interfaces, disponible en français et en anglais.
 
-### Modes de difficultés 
-
-- Trois niveaux de difficulté : **Facile** (90 min) | **Moyen** (60 min) | **Difficile** (30 min).
-
 - Système d'indices avec accès à des indices progressifs. Cependant, chaque aide révélée entraîne directement une pénalité de temps.
 
 - En cas de sélection des cartes malus, une pénalité de temps est également appliquée au chronomètre.

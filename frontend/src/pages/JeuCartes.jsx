@@ -52,22 +52,8 @@ function JeuCartes() {
   const t = currentLang === "en" ? en : fr;
 
   const { roomId } = useParams();
-  const difficulty = location.state?.difficulty || "moyen";
-
-  const getInitialTime = (level) => {
-    switch (level) {
-      case "facile":
-        return 90 * 60;
-      case "moyen":
-        return 60 * 60;
-      case "difficile":
-        return 30 * 60;
-      default:
-        return 60 * 60;
-    }
-  };
-
-  const [temps, setTemps] = useState(() => getInitialTime(difficulty));
+  const GAME_TIME_SECONDS = 60 * 60;
+  const [temps, setTemps] = useState(GAME_TIME_SECONDS);
 
   const [visitedCards, setVisitedCards] = useState([]);
   const [showQuitModal, setShowQuitModal] = useState(false);
@@ -308,8 +294,7 @@ function JeuCartes() {
     const data = {
         pseudo: location.state?.pseudo || "Détective",
         score: 0,
-        temps: temps, 
-        difficulte: location.state?.difficulty || "Normale",
+        temps: temps,
         roomCode: roomId || "SOLO",
         language: currentLang 
     };

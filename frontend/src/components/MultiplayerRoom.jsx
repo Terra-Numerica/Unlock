@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { io } from "socket.io-client";
 import '../styles/MultiplayerRoom.css';
 
-const MultiplayerRoom = ({ pseudo, difficulty, language, onBack, onStartGame }) => {
+const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
   const [maxPlayers, setMaxPlayers] = useState(3);
   const [roomCode, setRoomCode] = useState('');
   const [players, setPlayers] = useState([]);
@@ -78,8 +78,7 @@ const MultiplayerRoom = ({ pseudo, difficulty, language, onBack, onStartGame }) 
     socketRef.current.emit('create-room', { 
       roomCode: code, 
       pseudo, 
-      maxPlayers, 
-      difficulty 
+      maxPlayers,
     });
   };
 

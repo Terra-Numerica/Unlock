@@ -33,58 +33,188 @@ body, html {
     z-index: 1;
 }
 
-.top-bar {
+.home-top-bar {
     position: absolute;
     top: 0;
-    width: 100%;
+    left: 0;
+    right: 0;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
-    padding: 15px 30px;
+    padding: 16px 28px;
     box-sizing: border-box;
     z-index: 10;
 }
 
-.project-info h3 {
-    margin: 0 0 5px 0;
-    font-size: 2.5rem;
-    color: #00d4ff;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 800;
-}
-
-.partner-box {
+.home-top-bar-left,
+.home-top-bar-right {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 16px;
+    flex-shrink: 0;
 }
 
-.partner-box span {
-    font-size: 1.1rem;
-    color: #d2cecee4;
-    font-style: italic;
+.home-top-bar-right {
+    margin-left: auto;
 }
 
-.terra-logo {
-    height: 35px;
+.home-top-bar-separator {
+    width: 1px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+    margin: 0 2px;
+}
+
+.home-top-bar .terra-logo {
+    display: block;
+    height: 60px;
     width: auto;
-    background: rgb(255, 255, 255);
-    padding: 2px;
-    border-radius: 4px;
+    max-height: none;
+    max-width: none;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: #fff;
+    padding: 4px;
+    border-radius: 8px;
+    box-sizing: content-box;
 }
 
-.logos-right {
+.home-top-bar-right .lang-toggle {
     display: flex;
-    gap: 15px;
-    background: rgba(255, 255, 255, 0.9);
-    padding: 10px 15px;
-    border-radius: 10px;
+    gap: 0;
 }
 
-.top-logo {
-    height: 35px;
-    width: auto;
+.home-top-bar-right .lang-toggle button,
+.home-top-bar-right .btn-rules {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid white;
+    color: white;
+    padding: 8px 18px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 5px;
+}
+
+.home-top-bar-right .lang-toggle button.active {
+    background: white;
+    color: black;
+}
+
+.home-top-bar-right .btn-rules:hover {
+    background: #00d4ff;
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+.info-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+}
+
+.info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #00d4ff;
+    color: #00d4ff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-style: italic;
+    font-family: Georgia, "Times New Roman", serif;
+    background: rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.35);
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.info-trigger:hover .info-icon,
+.info-trigger:focus-within .info-icon {
+    background: #00d4ff;
+    color: #000;
+    transform: scale(1.08);
+}
+
+.info-tooltip {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    left: auto;
+    min-width: 280px;
+    max-width: 340px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 212, 255, 0.5);
+    background: rgba(12, 12, 18, 0.95);
+    color: #e8e8e8;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
+    pointer-events: none;
+    white-space: normal;
+    text-align: left;
+}
+
+.info-tooltip-text {
+    margin: 0 0 12px;
+}
+
+.info-tooltip-members-title {
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #00d4ff;
+}
+
+.info-tooltip-members {
+    margin: 0;
+    padding: 0 0 0 18px;
+    list-style: disc;
+}
+
+.info-tooltip-members li {
+    margin-bottom: 4px;
+}
+
+.info-tooltip-members li:last-child {
+    margin-bottom: 0;
+}
+
+.info-tooltip::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: 14px;
+    left: auto;
+    width: 10px;
+    height: 10px;
+    background: rgba(12, 12, 18, 0.95);
+    border-left: 1px solid rgba(0, 212, 255, 0.5);
+    border-top: 1px solid rgba(0, 212, 255, 0.5);
+    transform: rotate(45deg);
+}
+
+.info-trigger:hover .info-tooltip,
+.info-trigger:focus-within .info-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
 .main-content-wrapper {
@@ -99,14 +229,10 @@ body, html {
 
 .audio-control {
     cursor: pointer;
-    position: absolute; 
-    top: 120px;      
-    left: 30px;  
     display: flex;
     align-items: center;
     justify-content: center;
     transition: transform 0.2s ease;
-    z-index: 100;   
 }
 
 .audio-control:hover {
@@ -114,7 +240,7 @@ body, html {
 }
 
 .audio-icon {
-    height: 45px;   
+    height: 36px;
     width: auto;
     filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0.5));
     transition: opacity 0.3s;
@@ -264,13 +390,13 @@ body, html {
     box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
 }
 
-.difficulty-selector, .level-selector {
+.level-selector {
     display: flex;
     gap: 20px;
     justify-content: center;
 }
 
-.difficulty-selector input, .level-selector input {
+.level-selector input {
     display: none;
 }
 
@@ -314,35 +440,6 @@ body, html {
     transform: scale(1.05);
     background-color: #111;
     box-shadow: 0 0 0 5px #000000, 0 0 0 10px #00d4ff, 0 0 40px rgba(0, 212, 255, 0.7);
-}
-
-.footer-controls {
-    position: absolute;
-    bottom: 20px;
-    display: flex;
-    gap: 40px;
-    z-index: 10;
-}
-
-.lang-toggle button, .btn-rules {
-    background: rgba(0,0,0,0.7);
-    border: 2px solid white;
-    color: white;
-    padding: 12px 25px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-    border-radius: 5px;
-}
-.lang-toggle button.active {
-    background: white;
-    color: black;
-}
-.btn-rules:hover {
-    background: #00d4ff;
-    border-color: #00d4ff;
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
 }
 
 .modal-overlay {

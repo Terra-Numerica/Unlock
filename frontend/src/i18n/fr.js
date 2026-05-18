@@ -1,6 +1,20 @@
 export const fr = {
   projectTitle: "PROJET DE BUT3",
   partner: "En partenariat avec",
+  info: {
+    ariaLabel: "Informations sur le projet",
+    description:
+      "Projet de BUT 3 de l'IUT de Sophia Antipolis dans le cadre d'un projet de SAE pour Terra Numerica.",
+    membersTitle: "Membres du projet",
+    members: [
+      "Ben Hassine Sofiane",
+      "Coutton Aurélien",
+      "Gouiame Basma",
+      "Labarthe Thibault",
+      "Leong Foc Sing Andhy Raharison",
+      "Thiaw Khadidja",
+    ],
+  },
   webVersion: "ESCAPE GAME VERSION WEB",
   missionTitle: "Mission de récupération du sujet d'examen",
   subtitle: "Infiltrez le bureau. Décryptez les codes. Récupérez le sujet.",
@@ -16,11 +30,8 @@ export const fr = {
     "Le jeu peut se jouer en mode solo ou en mode multijoueur",
     "En mode multijoueur, une équipe peut être composée de n joueurs maximum",
 
-    "Trois niveaux de difficulté sont disponibles :",
-    "Mode facile : la partie dure au maximum 90 min",
-    "Mode moyen :  la partie dure au maximum 60 min",
-    "Mode difficile :  la partie dure au maximum 30 min",
-    "Dans tous les niveaux, des indices sont disponibles sur les cartes.",
+    "Chaque partie dure au maximum 60 minutes.",
+    "Des indices sont disponibles sur les cartes.",
     
     "Les joueurs disposent de plusieurs éléments pour avancer dans le jeu, notamment des cartes",
     "Faites attention aux cartes malus car elles entraînent directement des pénalités importantes, comme une perte de temps d’au moins 5 minutes par carte malus piochée",
@@ -38,11 +49,6 @@ export const fr = {
     "Le temps vous est compté",
     "Le professeur est parti"
   ],
-  difficulties: {
-    facile: "Facile",
-    moyen: "Moyen",
-    difficile: "Difficile"
-  },
   modes: {
     solo: "Mode un joueur",
     multi: "Mode multi joueurs"
@@ -66,7 +72,6 @@ export const fr = {
     resultsTitle: "Résultats de la mission",
     datePartie: "Date",
     pseudo: "Pseudo détective",
-    level: "Niveau",
     score: "Score",
     timeRemaining: "Temps restant",
     closeFolder: "Fermer le dossier",
@@ -80,10 +85,5 @@ export const fr = {
       time: "Temps",
       totalScore: "Score Total"
     }
-  },
-  difficulties: {
-    facile: "Facile",
-    moyen: "Moyen",
-    difficile: "Difficile"
   }
 };

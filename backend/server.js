@@ -50,10 +50,9 @@ let sessionScores = {};
 io.on('connection', (socket) => {
     console.log(`🔌 Nouveau socket connecté : ${socket.id}`);
 
-    socket.on('create-room', ({ roomCode, pseudo, maxPlayers, difficulty }) => {
+    socket.on('create-room', ({ roomCode, pseudo, maxPlayers }) => {
         rooms[roomCode] = {
             maxPlayers,
-            difficulty,
             players: [{ id: socket.id, pseudo, ready: true, isHost: true }]
         };
         socket.join(roomCode);
@@ -164,11 +163,11 @@ app.post('/api/crypto/enigma', (req, res) => {
 
 // --- API POUR LES SCORES ---
 app.post('/api/save-score', (req, res) => {
-    const { pseudo, score, temps, difficulte, roomCode } = req.body;
+    const { pseudo, score, temps, roomCode } = req.body;
 
     db.serialize(() => {
-        db.run(`INSERT INTO game_history (room_code, pseudo, score, temps_secondes, difficulte) VALUES (?, ?, ?, ?, ?)`,
-            [roomCode, pseudo, score, temps, difficulte]);
+        db.run(`INSERT INTO game_history (room_code, pseudo, score, temps_secondes) VALUES (?, ?, ?, ?)`,
+            [roomCode, pseudo, score, temps]);
 
         db.run(`INSERT INTO users (pseudo, score_total, parties_jouees) VALUES (?, ?, 1)
                 ON CONFLICT(pseudo) DO UPDATE SET 
@@ -182,7 +181,7 @@ app.post('/api/save-score', (req, res) => {
 });
 
 app.get('/api/leaderboard', (req, res) => {
-    const sql = `SELECT pseudo, temps_secondes, difficulte FROM game_history ORDER BY temps_secondes DESC LIMIT 50`;
+    const sql = `SELECT pseudo, temps_secondes FROM game_history ORDER BY temps_secondes DESC LIMIT 50`;
     db.all(sql, [], (err, rows) => {
         if (err) return res.status(500).json({ error: err.message });
         res.json(rows);
