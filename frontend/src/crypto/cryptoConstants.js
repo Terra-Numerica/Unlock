@@ -1,0 +1,78 @@
+/** Texte chiffré initial (ex-analyseFreq Django). */
+export const TEXTE_ORIGINAL =
+  "\tInymh ! Rz d'zbyfb lya eyrfkz oyfa mhsa ymzj efdykzozdb nzsaaf y pzrhpzn bhsa kza ozaaytza csags'y k'zbylz efdykz. Ezkfrfbybfhda. Mhsa mhsa pzoydpzj lzsb zbnz gsf mhsa y pfb gsz mhsa pzmfzj bnhsmzn kz rhnnftz pz k'zqyozd pz pzoyfd. Zb ifzd r'zbyfb ohf. Zd zeezb, k'zqyozd zbyfb df lksa df ohfda gsz rz gsz mhsa mzdzj pz eyfnz. Afdrznza ezkfrfbybfhda ysq chszsna, mhsa ymzj phdr ybbzfdb ky dhbz oyqfoykz !";
+
+export const FREQ_MDP = "frequence";
+
+/** Accès sessionStorage à l’outil d’analyse fréquentielle */
+export const CRYPTO_FREQ_SESSION_KEY = "unlock_crypto_freq_ok";
+
+/** Référence français (%) triée par fréquence décroissante — logique Django. */
+const ALPHABET_REF = {
+  e: 15.87,
+  a: 9.42,
+  i: 8.41,
+  s: 7.9,
+  n: 7.15,
+  r: 6.46,
+  t: 7.26,
+  o: 5.14,
+  l: 5.34,
+  u: 6.24,
+  m: 3.24,
+  d: 3.39,
+  c: 2.64,
+  p: 2.86,
+  v: 2.15,
+  q: 1.06,
+  f: 0.95,
+  b: 1.02,
+  g: 1.04,
+  h: 0.77,
+  j: 0.89,
+  z: 0.32,
+  x: 0.3,
+  y: 0.24,
+  w: 0.0001,
+  k: 0.01,
+};
+
+export function sortedRefFrequencies() {
+  return Object.fromEntries(
+    Object.entries(ALPHABET_REF).sort((a, b) => b[1] - a[1]),
+  );
+}
+
+export function changeLettre(chaine, a, b) {
+  let chaineMod = "";
+  const aLower = a.toLowerCase();
+  const bLower = b.toLowerCase();
+  for (const letter of chaine) {
+    if (!/[a-zA-Z]/.test(letter)) {
+      chaineMod += letter;
+    } else if (letter.toLowerCase() === aLower) {
+      chaineMod += letter === letter.toLowerCase() ? bLower : b.toUpperCase();
+    } else if (letter.toLowerCase() === bLower) {
+      chaineMod += letter === letter.toLowerCase() ? aLower : a.toUpperCase();
+    } else {
+      chaineMod += letter;
+    }
+  }
+  return chaineMod;
+}
+
+export function calculerFrequences(chaine) {
+  const frequences = {};
+  const n = chaine.length;
+  for (const caractere of chaine.toLowerCase()) {
+    if (!/[a-z]/.test(caractere)) continue;
+    frequences[caractere] = (frequences[caractere] || 0) + 1;
+  }
+  for (const c of Object.keys(frequences)) {
+    frequences[c] = Math.round((100 * frequences[c]) / n * 100) / 100;
+  }
+  const dictionnaireTrie = Object.fromEntries(
+    Object.entries(frequences).sort((a, b) => b[1] - a[1]),
+  );
+  return dictionnaireTrie;
+}
