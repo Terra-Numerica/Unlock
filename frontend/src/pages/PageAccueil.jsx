@@ -212,6 +212,12 @@ const PageAccueil = () => {
           <div className="info-trigger" tabIndex={0} aria-label={t.info.ariaLabel}>
             <span className="info-icon" aria-hidden="true">i</span>
             <div className="info-tooltip" role="tooltip">
+              <img
+                src="/IUT.png"
+                alt="IUT Nice Côte d'Azur"
+                className="info-tooltip-logo"
+              />
+              <p className="info-tooltip-text info-tooltip-origin">{t.info.origin}</p>
               <p className="info-tooltip-text">{t.info.description}</p>
               <p className="info-tooltip-members-title">{t.info.membersTitle}</p>
               <ul className="info-tooltip-members">

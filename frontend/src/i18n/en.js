@@ -3,6 +3,8 @@ export const en = {
   partner: "In partnership with",
   info: {
     ariaLabel: "Project information",
+    origin:
+      "Based on a Master's project by Julien Gaultier and Allan Clerc as part of a MAM4 project at Polytech in January 2024.",
     description:
       "BUT 3 project from IUT Sophia Antipolis as part of an SAE project for Terra Numerica.",
     membersTitle: "Project members",

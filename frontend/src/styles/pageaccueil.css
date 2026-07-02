@@ -169,8 +169,22 @@ body, html {
     text-align: left;
 }
 
+.info-tooltip-logo {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
 .info-tooltip-text {
     margin: 0 0 12px;
+}
+
+.info-tooltip-origin {
+    font-size: 0.85rem;
+    color: #c8c8c8;
 }
 
 .info-tooltip-members-title {
