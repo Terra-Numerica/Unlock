@@ -9,6 +9,7 @@ import musicFile from "../assets/audio/audioJeu.mp3";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import Chronometre from "../components/Chronometre";
+import { GAME_TIME_SECONDS } from "../constants/game";
 
 const globalAudio = new Audio(musicFile);
 globalAudio.loop = true;
@@ -29,8 +30,6 @@ const PageAccueil = () => {
   const t = language === "fr" ? fr : en;
   const [typingSpeed, setTypingSpeed] = useState(150);
   const [gameMode, setGameMode] = useState("solo");
-
-  const GAME_TIME_SECONDS = 60 * 60;
 
   useEffect(() => {
     localStorage.setItem("appLanguage", language);

@@ -1,0 +1,23 @@
+:root {
+  --color-accent: #00d4ff;
+  --color-warning: #ff9800;
+  --color-success: #28a745;
+}
+
+@keyframes progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+@keyframes alert-timer {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}

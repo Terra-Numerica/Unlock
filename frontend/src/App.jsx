@@ -8,7 +8,6 @@ import CryptoEnigma from "./pages/crypto/CryptoEnigma";
 import CryptoFreqAccess from "./pages/crypto/CryptoFreqAccess";
 import CryptoAnalyseFreq from "./pages/crypto/CryptoAnalyseFreq";
 import CryptoCorrige from "./pages/crypto/CryptoCorrige";
-import "./App.css";
 
 function App() {
   return (

@@ -3,9 +3,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 import "../styles/Victoire.css"; 
 import bgImage from "../assets/background.png";
 import logoTerra from "../assets/logo-terraNumerica.png";
-import socket from "../socket"; //
+import socket from "../socket";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
+import { formatTime } from "../utils/time";
 
 const Victoire = () => {
   const navigate = useNavigate();
@@ -46,12 +47,7 @@ const Victoire = () => {
     };
   }, [roomCode, pseudo, temps]);
 
-  const formatChrono = (secondes) => {
-    if (!secondes && secondes !== 0) return "00:00";
-    const m = Math.floor(secondes / 60);
-    const s = secondes % 60;
-    return `${m}:${s < 10 ? "0" : ""}${s}`;
-  };
+  const formatChrono = formatTime;
 
   const fetchLeaderboard = async () => {
     try {
@@ -78,8 +74,7 @@ const Victoire = () => {
           </div>
         </div>
         <div className="logos-right">
-          <img src={logoRepublique} alt="Logo République" className="top-logo" />
-          <img src={logoIut} alt="Logo IUT" className="top-logo" />
+          <img src="/IUT_black.png" alt="Logo IUT" className="top-logo" />
         </div>
       </div>
 

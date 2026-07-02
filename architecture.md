@@ -29,7 +29,15 @@ Il est responsable de la gestion des états du jeu, des interactions entre joueu
 
 ### 2.2 Composants principaux
 
-#### `server.js`
+Le backend est découpé en modules :
+- `server.js` — bootstrap Express + Socket.IO
+- `db/init.js` — initialisation SQLite
+- `routes/crypto.js` — API Enigma
+- `routes/scores.js` — scores et classement
+- `sockets/rooms.js` — logique multijoueur (rooms)
+- `cryptoEnigma.js` — logique pure Enigma
+
+#### `server.js` (point d'entrée)
 Le fichier `server.js` est le point d’entrée du backend. Il assure plusieurs responsabilités essentielles :
 
 - Création et configuration du **serveur HTTP** (Express)
@@ -83,13 +91,18 @@ Il est développé avec **React** et **Vite**, afin de proposer une interface mo
 ### 3.2 Structure du frontend
 
 #### Dossier `src/`
-Le dossier `src` contient l’ensemble du **code source du frontend**, notamment :
-- les composants React,
-- les pages principales du jeu,
-- les styles,
-- la gestion des sockets pour le multijoueur.
-
-Il s’agit du cœur du développement frontend.
+Le dossier `src` contient le code source du frontend, organisé ainsi :
+- `pages/` — pages principales (`PageAccueil`, `JeuCartes`, `Victoire`, module `/crypto`)
+- `components/` — composants réutilisables (`Chronometre`, `PhoneModal`, `MultiplayerRoom`, etc.)
+- `components/game/` — composants extraits du jeu (modales, en-tête, `GameCard`, etc.)
+- `hooks/` — hooks partagés (`useCardRegistry`, `useCustomAlert`, `useGameAudio`, …)
+- `utils/` — utilitaires (`cardImages`, `cardLocks`, `time`)
+- `data/` — données de jeu (`hintsData`)
+- `constants/` — constantes (`game.js`)
+- `game/` — logique cartes (`cardRegistry`, flip handlers)
+- `styles/` — CSS (dont `tokens.css` pour variables partagées)
+- `i18n/` — traductions FR/EN
+- `socket.js` — client Socket.IO singleton
 
 ---
 

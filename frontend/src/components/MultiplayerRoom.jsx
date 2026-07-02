@@ -1,83 +1,57 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, useLocation } from "react-router-dom"; 
-import { io } from "socket.io-client";
-import '../styles/MultiplayerRoom.css';
+import React, { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import socket from "../socket";
+import "../styles/MultiplayerRoom.css";
 
 const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
   const [maxPlayers, setMaxPlayers] = useState(3);
-  const [roomCode, setRoomCode] = useState('');
+  const [roomCode, setRoomCode] = useState("");
   const [players, setPlayers] = useState([]);
   const [roomCreated, setRoomCreated] = useState(false);
-  const [joinCode, setJoinCode] = useState('');
-  const socketRef = useRef();
+  const [joinCode, setJoinCode] = useState("");
   const location = useLocation();
-  const currentLang = location.state?.language || 'fr';
 
-  // Initialisation de la connexion et des écouteurs
   useEffect(() => {
-    // Détection automatique de l'hôte (localhost ou IP réseau)
-    socketRef.current = io({
-      path: "/socket.io/",
-      transports: ["websocket", "polling"],
-      reconnection: true,
-      reconnectionAttempts: 5,
-      reconnectionDelay: 1000,
-    });
-
-    const socket = socketRef.current;
-
-    // Écoute de la mise à jour de la liste des joueurs
-    socket.on('room-update', (data) => {
-      console.log("Mise à jour reçue du serveur :", data);
-      
-      // On vérifie si on a reçu l'objet complet ou juste le tableau (sécurité)
+    const onRoomUpdate = (data) => {
       const updatedPlayers = data.players || data;
       setPlayers([...updatedPlayers]);
-
-      // Si le serveur a envoyé le maxPlayers, on met à jour l'état local
       if (data.maxPlayers) {
         setMaxPlayers(data.maxPlayers);
       }
-    });
+    };
 
-    // Écoute du signal de démarrage de la partie
-    socket.on('game-started', () => {
-      console.log("Le jeu démarre pour tous les joueurs !");
+    const onGameStarted = () => {
       if (onStartGame) {
-        // On récupère les pseudos actuels pour les passer à la page de jeu
         onStartGame({
           roomCode,
-          players: players.map(p => p.pseudo),
-          isHost: players.find(p => p.pseudo === pseudo)?.isHost
+          players: players.map((p) => p.pseudo),
+          isHost: players.find((p) => p.pseudo === pseudo)?.isHost,
         });
       }
-    });
-
-    // Gestion des messages d'erreur du serveur
-    socket.on('error', (msg) => {
-      alert(msg);
-    });
-
-    // Nettoyage lors de la fermeture du composant
-    return () => {
-      console.log("Nettoyage de la connexion socket...");
-      socket.off('room-update');
-      socket.off('game-started');
-      socket.off('error');
-      socket.disconnect();
     };
-    
-    // Le tableau vide [] assure que la connexion ne se relance pas 
-    // à chaque fois qu'un joueur rejoint ou change son statut
-  }, []);
+
+    const onError = (msg) => {
+      alert(msg);
+    };
+
+    socket.on("room-update", onRoomUpdate);
+    socket.on("game-started", onGameStarted);
+    socket.on("error", onError);
+
+    return () => {
+      socket.off("room-update", onRoomUpdate);
+      socket.off("game-started", onGameStarted);
+      socket.off("error", onError);
+    };
+  }, [onStartGame, players, pseudo, roomCode]);
 
   const createRoom = () => {
     const code = Math.random().toString(36).substring(2, 8).toUpperCase();
     setRoomCode(code);
     setRoomCreated(true);
-    socketRef.current.emit('create-room', { 
-      roomCode: code, 
-      pseudo, 
+    socket.emit("create-room", {
+      roomCode: code,
+      pseudo,
       maxPlayers,
     });
   };
@@ -87,37 +61,28 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
     const code = joinCode.toUpperCase();
     setRoomCode(code);
     setRoomCreated(true);
-    socketRef.current.emit('join-room', { roomCode: code, pseudo });
+    socket.emit("join-room", { roomCode: code, pseudo });
   };
 
   const toggleReady = () => {
-    socketRef.current.emit('toggle-ready', { roomCode, pseudo });
+    socket.emit("toggle-ready", { roomCode, pseudo });
   };
 
   const handleStartGame = () => {
-  socketRef.current.emit('start-game', roomCode);
-};
-const handleLeaveRoom = () => {
-  if (socketRef.current) {
-    socketRef.current.emit('leave-room', roomCode);
-    socketRef.current.disconnect();
-  }
-  navigate("/"); 
-};
+    socket.emit("start-game", roomCode);
+  };
 
-const handleCopyCode = async () => {
+  const handleCopyCode = async () => {
     try {
-      // Tentative avec l'API moderne
       await navigator.clipboard.writeText(roomCode);
       alert("Code copié dans le presse-papier !");
-    } catch (err) {
-      // Méthode de secours pour les navigateurs bloquant l'API (ex: HTTP ou vieux mobiles)
+    } catch {
       const textArea = document.createElement("textarea");
       textArea.value = roomCode;
       document.body.appendChild(textArea);
       textArea.select();
       try {
-        document.execCommand('copy');
+        document.execCommand("copy");
         alert("Code copié !");
       } catch (copyErr) {
         console.error("Erreur lors de la copie :", copyErr);
@@ -125,47 +90,47 @@ const handleCopyCode = async () => {
       document.body.removeChild(textArea);
     }
   };
-  
-  const isHost = players.find(p => p.pseudo === pseudo)?.isHost;
-  const allReady = players.length >= 2 && players.every(p => p.ready === true);
+
+  const isHost = players.find((p) => p.pseudo === pseudo)?.isHost;
+  const allReady = players.length >= 2 && players.every((p) => p.ready === true);
 
   const t = {
     fr: {
-      title: 'Room Multijoueur',
-      createRoom: 'Créer une room',
-      joinRoom: 'Rejoindre une room',
-      players: 'Joueurs',
-      maxPlayers: 'Nombre maximum de joueurs',
-      roomCode: 'Code de la room',
-      enterCode: 'Entrer le code',
-      join: 'Rejoindre',
-      waiting: 'En attente...',
-      ready: 'Prêt',
-      notReady: 'Pas prêt',
-      toggleReady: 'Changer statut',
-      startGame: 'Lancer le jeu',
-      leave: 'Quitter',
-      host: '(Hôte)',
-      copyCode: 'Copier le code'
+      title: "Room Multijoueur",
+      createRoom: "Créer une room",
+      joinRoom: "Rejoindre une room",
+      players: "Joueurs",
+      maxPlayers: "Nombre maximum de joueurs",
+      roomCode: "Code de la room",
+      enterCode: "Entrer le code",
+      join: "Rejoindre",
+      waiting: "En attente...",
+      ready: "Prêt",
+      notReady: "Pas prêt",
+      toggleReady: "Changer statut",
+      startGame: "Lancer le jeu",
+      leave: "Quitter",
+      host: "(Hôte)",
+      copyCode: "Copier le code",
     },
     en: {
-      title: 'Multiplayer Room',
-      createRoom: 'Create Room',
-      joinRoom: 'Join Room',
-      players: 'Players',
-      maxPlayers: 'Maximum players',
-      roomCode: 'Room Code',
-      enterCode: 'Enter code',
-      join: 'Join',
-      waiting: 'Waiting...',
-      ready: 'Ready',
-      notReady: 'Not ready',
-      toggleReady: 'Toggle status',
-      startGame: 'Start Game',
-      leave: 'Leave',
-      host: '(Host)',
-      copyCode: 'Copy code'
-    }
+      title: "Multiplayer Room",
+      createRoom: "Create Room",
+      joinRoom: "Join Room",
+      players: "Players",
+      maxPlayers: "Maximum players",
+      roomCode: "Room Code",
+      enterCode: "Enter code",
+      join: "Join",
+      waiting: "Waiting...",
+      ready: "Ready",
+      notReady: "Not ready",
+      toggleReady: "Toggle status",
+      startGame: "Start Game",
+      leave: "Leave",
+      host: "(Host)",
+      copyCode: "Copy code",
+    },
   };
 
   const text = t[language] || t.fr;
@@ -193,7 +158,7 @@ const handleCopyCode = async () => {
                       if (val >= 2 && val <= 7) {
                         setMaxPlayers(val);
                       } else if (e.target.value === "") {
-                        setMaxPlayers(""); 
+                        setMaxPlayers("");
                       }
                     }}
                     className="player-number-input"
@@ -201,10 +166,14 @@ const handleCopyCode = async () => {
                   <span className="input-hint">(Entre 2 et 7 joueurs)</span>
                 </div>
               </div>
-              <button onClick={createRoom} className="create-btn">{text.createRoom}</button>
+              <button onClick={createRoom} className="create-btn">
+                {text.createRoom}
+              </button>
             </div>
 
-            <div className="divider"><span className="divider-text">OU</span></div>
+            <div className="divider">
+              <span className="divider-text">OU</span>
+            </div>
 
             <div className="room-section">
               <h2 className="section-title">{text.joinRoom}</h2>
@@ -216,7 +185,9 @@ const handleCopyCode = async () => {
                 maxLength={6}
                 className="code-input"
               />
-              <button onClick={joinRoom} className="join-btn">{text.join}</button>
+              <button onClick={joinRoom} className="join-btn">
+                {text.join}
+              </button>
             </div>
           </div>
         ) : (
@@ -230,41 +201,50 @@ const handleCopyCode = async () => {
             </div>
 
             <div className="players-container">
-              <h3 className="players-title">{text.players} ({players.length}/{maxPlayers})</h3>
+              <h3 className="players-title">
+                {text.players} ({players.length}/{maxPlayers})
+              </h3>
               <div className="players-list">
                 {players.map((player, index) => (
                   <div key={index} className="player-card">
                     <span className="player-name">
                       {player.pseudo} {player.isHost && text.host}
                     </span>
-                    <span className={`player-status ${player.ready ? 'ready' : 'not-ready'}`}>
+                    <span
+                      className={`player-status ${player.ready ? "ready" : "not-ready"}`}
+                    >
                       {player.ready ? text.ready : text.notReady}
                     </span>
                   </div>
                 ))}
-                {/* Slots vides basés sur le nombre max de joueurs */}
-                {Array(Math.max(0, maxPlayers - players.length)).fill(0).map((_, index) => (
-                  <div key={`empty-${index}`} className="empty-slot">
-                    <span className="empty-text">{text.waiting}</span>
-                  </div>
-                ))}
+                {Array(Math.max(0, maxPlayers - players.length))
+                  .fill(0)
+                  .map((_, index) => (
+                    <div key={`empty-${index}`} className="empty-slot">
+                      <span className="empty-text">{text.waiting}</span>
+                    </div>
+                  ))}
               </div>
             </div>
 
             <div className="action-buttons">
               {!isHost && (
-                <button onClick={toggleReady} className="ready-btn">{text.toggleReady}</button>
+                <button onClick={toggleReady} className="ready-btn">
+                  {text.toggleReady}
+                </button>
               )}
               {isHost && (
-                <button 
-                  onClick={handleStartGame} 
-                  className="start-btn" 
+                <button
+                  onClick={handleStartGame}
+                  className="start-btn"
                   disabled={!allReady}
                 >
                   {text.startGame}
                 </button>
               )}
-              <button onClick={onBack} className="leave-btn">{text.leave}</button>
+              <button onClick={onBack} className="leave-btn">
+                {text.leave}
+              </button>
             </div>
           </div>
         )}

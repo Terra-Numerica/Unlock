@@ -177,10 +177,16 @@ sae-s5-but3-escapegame/
 │   ├── src/
 │   │   ├── assets/         # Images, sons
 │   │   ├── components/     # Composants React réutilisables
+│   │   │   ├── game/       # Composants extraits de JeuCartes
 │   │   │   ├── Chronometre.jsx
 │   │   │   ├── ClavierMorse.jsx
 │   │   │   ├── MultiplayerRoom.jsx
 │   │   │   └── PhoneModal.jsx
+│   │   ├── hooks/          # Hooks partagés
+│   │   ├── utils/          # Utilitaires (cardImages, cardLocks, time)
+│   │   ├── data/           # Données de jeu (hintsData)
+│   │   ├── constants/      # Constantes partagées
+│   │   ├── game/           # Logique registre cartes
 │   │   ├── pages/          # Pages principales
 │   │   │   ├── JeuCartes.jsx
 │   │   │   ├── PageAccueil.jsx
