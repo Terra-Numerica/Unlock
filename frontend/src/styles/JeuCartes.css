@@ -181,7 +181,7 @@
 
 .card {
   margin: 40px auto;
-  width: 400px;
+  width: var(--card-size);
   aspect-ratio: 1 / 1;
   cursor: pointer;
   perspective: 1000px;
@@ -189,7 +189,7 @@
 }
 
 .card.revealed {
-  width: 400px;
+  width: var(--card-size);
 }
 
 .card:hover .card-inner {
@@ -220,7 +220,7 @@
 
 .card.zoomed {
   z-index: 10;
-  width: 650px;
+  width: var(--card-zoom-size);
   aspect-ratio: 1 / 1;
   transform: none;
   cursor: zoom-out;
@@ -279,11 +279,11 @@
 
 .cards-row {
   display: grid;
-  grid-template-columns: repeat(3, 400px);
+  grid-template-columns: repeat(4, var(--card-size));
   gap: 40px;
   justify-items: center;
   align-items: start;
-  max-width: 1400px;
+  max-width: calc(4 * var(--card-size) + 3 * 40px);
   margin: auto;
   scroll-behavior: smooth;
   padding-top: 120px; 

@@ -4,9 +4,9 @@ export const en = {
   info: {
     ariaLabel: "Project information",
     origin:
-      "Based on a Master's project by Julien Gaultier and Allan Clerc as part of a MAM4 project at Polytech in January 2024.",
+      "Offline version (manual): escape game based on a Master's project by Julien Gaultier and Allan Clerc as part of a MAM4 project at Polytech in January 2024.",
     description:
-      "BUT 3 project from IUT Sophia Antipolis as part of an SAE project for Terra Numerica.",
+      "Online version (connected => current website) : BUT 3 project from IUT Sophia Antipolis, developed as part of an SAE project for Terra Numerica.",
     membersTitle: "Project members",
     members: [
       "Ben Hassine Sofiane",

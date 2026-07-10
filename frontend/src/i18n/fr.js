@@ -4,9 +4,9 @@ export const fr = {
   info: {
     ariaLabel: "Informations sur le projet",
     origin:
-      "Réalisé à partir d'un projet de Master réalisé par Julien Gaultier et Allan Clerc dans le cadre d'un projet MAM4 de polytech en janvier 2024.",
+      "Version débranchée (manuelle) : escape game réalisé à partir d'un projet de Master mené par Julien Gaultier et Allan Clerc dans le cadre d'un projet MAM4 de Polytech en janvier 2024.",
     description:
-      "Projet de BUT 3 de l'IUT de Sophia Antipolis dans le cadre d'un projet de SAE pour Terra Numerica.",
+      "Version branchée (en ligne => version actuelle du site) : projet de BUT 3 de l'IUT de Sophia Antipolis, réalisé dans le cadre d'une SAE pour Terra Numerica.",
     membersTitle: "Membres du projet",
     members: [
       "Ben Hassine Sofiane",

@@ -2,6 +2,8 @@
   --color-accent: #00d4ff;
   --color-warning: #ff9800;
   --color-success: #28a745;
+  --card-size: 350px;
+  --card-zoom-size: 570px;
 }
 
 @keyframes progress {
