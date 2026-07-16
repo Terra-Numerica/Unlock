@@ -18,6 +18,7 @@ VERSION?=$$(git describe --long 2>/dev/null | tr -d 'v' | cut -d- -f 1-2 | sed '
 
 SERVER_BACKEND_PATH = /srv/$(APP_ID)/
 
+COMPOSE = -f docker-compose.yaml
 COMPOSE_DEV = -f docker-compose.yaml -f docker-compose.dev.yaml
 
 SSH_USER ?=
@@ -88,21 +89,41 @@ release: deploy update-service	## Publie, déploie et met à jour le service
 	@echo "--- Mise en production terminée avec succès ! ---"
 
 .PHONY: app-up
-app-up:					## Démarre l'application en local (docker-compose)
-	@echo "--- Démarrage du docker-compose en local ---"
+app-up:					## Démarre l'application en local (compose production)
+	@echo "--- Démarrage du docker-compose (production) ---"
+	docker compose $(COMPOSE) -p $(APP_ID) up -d
+
+.PHONY: app-up-dev
+app-up-dev:				## Démarre l'application en local (compose dev + hot reload)
+	@echo "--- Démarrage du docker-compose (développement) ---"
 	docker compose $(COMPOSE_DEV) -p $(APP_ID) up -d --build
 
 .PHONY: app-down
-app-down:				## Arrête l'application en local (docker-compose)
-	@echo "--- Arrêt du docker-compose local ---"
+app-down:				## Arrête l'application en local (compose production)
+	@echo "--- Arrêt du docker-compose (production) ---"
+	docker compose $(COMPOSE) -p $(APP_ID) down
+
+.PHONY: app-down-dev
+app-down-dev:				## Arrête l'application en local (compose dev)
+	@echo "--- Arrêt du docker-compose (développement) ---"
 	docker compose $(COMPOSE_DEV) -p $(APP_ID) down
 
 .PHONY: app-logs
-app-logs:				## Affiche les logs de l'application en local
-	@echo "--- Affichage des logs ---"
+app-logs:				## Affiche les logs (compose production)
+	@echo "--- Affichage des logs (production) ---"
+	docker compose $(COMPOSE) -p $(APP_ID) logs -f
+
+.PHONY: app-logs-dev
+app-logs-dev:				## Affiche les logs (compose dev)
+	@echo "--- Affichage des logs (développement) ---"
 	docker compose $(COMPOSE_DEV) -p $(APP_ID) logs -f
 
 .PHONY: app-ps
-app-ps:					## Affiche les conteneurs de l'application en local
-	@echo "--- Conteneurs ---"
+app-ps:					## Affiche les conteneurs (compose production)
+	@echo "--- Conteneurs (production) ---"
+	docker compose $(COMPOSE) -p $(APP_ID) ps
+
+.PHONY: app-ps-dev
+app-ps-dev:				## Affiche les conteneurs (compose dev)
+	@echo "--- Conteneurs (développement) ---"
 	docker compose $(COMPOSE_DEV) -p $(APP_ID) ps
