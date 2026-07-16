@@ -5,7 +5,7 @@ services:
     pull_policy: build
     build: ./backend
     ports:
-      - "3001:3001"
+      - "${BACKEND_PORT:-3003}:3001"
     volumes:
       - ./backend/database.sqlite:/app/database.sqlite
 
@@ -17,7 +17,7 @@ services:
       args:
         BASE_PATH: /
     ports:
-      - "${PORT:-8080}:80"
+      - "${PORT:-3002}:80"
     labels:
       - "traefik.enable=false"
     networks: !override
