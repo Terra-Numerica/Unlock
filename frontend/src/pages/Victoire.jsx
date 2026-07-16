@@ -7,6 +7,7 @@ import socket from "../socket";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import { formatTime } from "../utils/time";
+import { apiUrl, publicUrl } from "../utils/paths";
 
 const Victoire = () => {
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ const Victoire = () => {
 
   const fetchLeaderboard = async () => {
     try {
-      const response = await fetch("/api/leaderboard");
+      const response = await fetch(apiUrl("/api/leaderboard"));
       const data = await response.json();
       setLeaderboard(data);
       setShowCopy(false);
@@ -74,7 +75,7 @@ const Victoire = () => {
           </div>
         </div>
         <div className="logos-right">
-          <img src="/IUT_black.png" alt="Logo IUT" className="top-logo" />
+          <img src={publicUrl("/IUT_black.png")} alt="Logo IUT" className="top-logo" />
         </div>
       </div>
 

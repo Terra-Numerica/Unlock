@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import socket from "../socket";
 import { FINAL_PASSWORD } from "../constants/game";
+import { apiUrl } from "../utils/paths";
 
 export function useVictoryFlow({
   navigate,
@@ -43,7 +44,7 @@ export function useVictoryFlow({
     }
 
     try {
-      await fetch("/api/save-score", {
+      await fetch(apiUrl("/api/save-score"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

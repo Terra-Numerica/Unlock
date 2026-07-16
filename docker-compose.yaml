@@ -1,0 +1,54 @@
+# Stack production (Traefik). Usage : docker compose pull && docker compose up -d
+# Build : make build  (BASE_PATH=/APP_ID/ pour le frontend)
+services:
+  backend:
+    image: ${IMAGE_REGISTRY:-local}/${IMAGE_NAME:-unlock}-backend:${IMAGE_VERSION:-dev}
+    container_name: ${APP_ID:-unlock}-backend
+    restart: unless-stopped
+    pull_policy: always
+    volumes:
+      - backend-data:/app/database.sqlite
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - internal
+
+  frontend:
+    image: ${IMAGE_REGISTRY:-local}/${IMAGE_NAME:-unlock}-frontend:${IMAGE_VERSION:-dev}
+    container_name: ${APP_ID:-unlock}-frontend
+    restart: unless-stopped
+    pull_policy: always
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.${APP_ID:-unlock}.tls=true"
+      - "traefik.http.routers.${APP_ID:-unlock}.service=${APP_ID:-unlock}-service"
+      - "traefik.http.routers.${APP_ID:-unlock}.entrypoints=web,websecure"
+      - "traefik.http.routers.${APP_ID:-unlock}.middlewares=${APP_ID:-unlock}-stripprefix"
+      - "traefik.http.routers.${APP_ID:-unlock}.rule=Host(`portail.terra-numerica.org`) && PathPrefix(`/${APP_ID:-unlock}`)"
+      - "traefik.http.services.${APP_ID:-unlock}-service.loadbalancer.server.port=80"
+      - "traefik.http.middlewares.${APP_ID:-unlock}-stripprefix.stripprefix.prefixes=/${APP_ID:-unlock}"
+    networks:
+      - internal
+      - traefik
+
+networks:
+  internal:
+    driver: bridge
+  traefik:
+    external: true
+
+volumes:
+  backend-data:

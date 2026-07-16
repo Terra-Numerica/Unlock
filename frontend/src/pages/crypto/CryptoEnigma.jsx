@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ROTOR_OPTIONS, DEFAULT_REFLECTOR } from "./enigmaOptions";
+import { apiUrl } from "../../utils/paths";
 
 export default function CryptoEnigma() {
   const [rotor1, setRotor1] = useState("");
@@ -29,7 +30,7 @@ export default function CryptoEnigma() {
     setDecoded(null);
     setInvalidRotors(false);
     try {
-      const res = await fetch("/api/crypto/enigma", {
+      const res = await fetch(apiUrl("/api/crypto/enigma"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

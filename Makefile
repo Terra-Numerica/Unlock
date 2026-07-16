@@ -1,0 +1,108 @@
+SHELL = /bin/bash
+
+.ONESHELL:
+
+-include .secrets.mk
+include .env
+
+APP_ID ?= unlock
+IMAGE_REGISTRY ?= registry.gitlab.com/terra-numerica
+IMAGE_NAME ?= unlock
+IMAGE_VERSION ?= latest
+IMAGE_FRONTEND = $(IMAGE_REGISTRY)/$(IMAGE_NAME)-frontend:$(IMAGE_VERSION)
+IMAGE_BACKEND = $(IMAGE_REGISTRY)/$(IMAGE_NAME)-backend:$(IMAGE_VERSION)
+BASE_PATH = /$(APP_ID)/
+BRANCH_SUFFIX?=$$(echo "-"$$(git branch --show-current) | sed 's/-develop//' | sed 's!/!_!g')
+LATEST=latest$(BRANCH_SUFFIX)
+VERSION?=$$(git describe --long 2>/dev/null | tr -d 'v' | cut -d- -f 1-2 | sed 's/-0$$//' || echo "0.0.0")$(BRANCH_SUFFIX)
+
+SERVER_BACKEND_PATH = /srv/$(APP_ID)/
+
+COMPOSE_DEV = -f docker-compose.yaml -f docker-compose.dev.yaml
+
+SSH_USER ?=
+SSH_HOST ?=
+
+CSI_HIGH = \033[1;37m
+CSI_RESET = \033[0m
+CSI_PROMPT = \033[36m
+
+.PHONY: help
+help:
+	@echo -e "\n$(CSI_HIGH)--- Unlock Escape Game (v$(VERSION)) ---$(CSI_RESET)\n"
+	echo -e "Targets disponibles:\n"
+	egrep -h '\s##\s' $(MAKEFILE_LIST) \
+		| awk 'BEGIN {FS = ":.*?## "}; {printf "  $(CSI_PROMPT) %-20s$(CSI_RESET) %s\n", $$1, $$2}' \
+		| sort
+	echo ""
+
+define env_usage
+	$(error Erreur : $(1) n'est pas défini. Utilisez 'make [commande] SSH_USER=votre_user SSH_HOST=votre_serveur', ou bien créez un fichier .secrets.mk avec ces variables.)
+endef
+
+.PHONY: check-env
+check-env:						## Vérifie la présence des variables d'environnement obligatoires
+ifndef SSH_USER
+	@$(call env_usage,SSH_USER)
+endif
+ifndef SSH_HOST
+	@$(call env_usage,SSH_HOST)
+endif
+	@echo "Variables d'environnement OK."
+
+.PHONY: build
+build:							## Construit les images Docker frontend et backend
+	@echo "--- Construction des images Docker ---"
+	docker build -t $(IMAGE_FRONTEND) -t $(IMAGE_REGISTRY)/$(IMAGE_NAME)-frontend:latest \
+		--build-arg BASE_PATH=$(BASE_PATH) \
+		-f frontend/Dockerfile ./frontend
+	docker build -t $(IMAGE_BACKEND) -t $(IMAGE_REGISTRY)/$(IMAGE_NAME)-backend:latest \
+		-f backend/Dockerfile ./backend
+
+.PHONY: image
+image: build
+
+.PHONY: publish
+publish: build					## Publication des images Docker sur le repo GitLab
+	@echo "--- Publication sur GitLab ---"
+	docker push $(IMAGE_FRONTEND)
+	docker push $(IMAGE_REGISTRY)/$(IMAGE_NAME)-frontend:latest
+	docker push $(IMAGE_BACKEND)
+	docker push $(IMAGE_REGISTRY)/$(IMAGE_NAME)-backend:latest
+
+.PHONY: push
+push: publish
+
+.PHONY: deploy
+deploy: check-env publish			## Déploiement sur le serveur (compose + .env)
+	@echo "# Copie des fichiers de configuration du stack"
+	rsync -avz ./docker-compose.yaml ./.env $(SSH_USER)@$(SSH_HOST):$(SERVER_BACKEND_PATH)
+
+.PHONY: update-service
+update-service: check-env		## Mise à jour du service sur le serveur
+	@echo "--- Mise à jour du service ---"
+	ssh $(SSH_USER)@$(SSH_HOST) "cd $(SERVER_BACKEND_PATH) && docker compose -p $(APP_ID) pull && docker compose -p $(APP_ID) up -d"
+
+.PHONY: release
+release: deploy update-service	## Publie, déploie et met à jour le service
+	@echo "--- Mise en production terminée avec succès ! ---"
+
+.PHONY: app-up
+app-up:					## Démarre l'application en local (docker-compose)
+	@echo "--- Démarrage du docker-compose en local ---"
+	docker compose $(COMPOSE_DEV) -p $(APP_ID) up -d --build
+
+.PHONY: app-down
+app-down:				## Arrête l'application en local (docker-compose)
+	@echo "--- Arrêt du docker-compose local ---"
+	docker compose $(COMPOSE_DEV) -p $(APP_ID) down
+
+.PHONY: app-logs
+app-logs:				## Affiche les logs de l'application en local
+	@echo "--- Affichage des logs ---"
+	docker compose $(COMPOSE_DEV) -p $(APP_ID) logs -f
+
+.PHONY: app-ps
+app-ps:					## Affiche les conteneurs de l'application en local
+	@echo "--- Conteneurs ---"
+	docker compose $(COMPOSE_DEV) -p $(APP_ID) ps

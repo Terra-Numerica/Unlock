@@ -23,6 +23,7 @@ import {
   getLockInfoForCard97,
 } from "../utils/cardLocks";
 import { useCardRegistry } from "../hooks/useCardRegistry";
+import { publicUrl } from "../utils/paths";
 import { useGameAudio } from "../hooks/useGameAudio";
 import { useCustomAlert } from "../hooks/useCustomAlert";
 import { useGameTimer } from "../hooks/useGameTimer";
@@ -239,7 +240,7 @@ function JeuCartes() {
   useEffect(() => {
     if (isFlipped22) {
       const timer = setTimeout(() => {
-        window.open(`${window.location.origin}/crypto`, "_blank");
+        window.open(`${window.location.origin}${publicUrl("/crypto")}`, "_blank");
       }, 1000);
       return () => clearTimeout(timer);
     }

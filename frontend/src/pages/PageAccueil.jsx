@@ -8,6 +8,7 @@ import logoAudio from "../assets/audio.png";
 import musicFile from "../assets/audio/audioJeu.mp3";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
+import { publicUrl } from "../utils/paths";
 import Chronometre from "../components/Chronometre";
 import { GAME_TIME_SECONDS } from "../constants/game";
 
@@ -212,7 +213,7 @@ const PageAccueil = () => {
             <span className="info-icon" aria-hidden="true">i</span>
             <div className="info-tooltip" role="tooltip">
               <img
-                src="/IUT.png"
+                src={publicUrl("/IUT.png")}
                 alt="IUT Nice Côte d'Azur"
                 className="info-tooltip-logo"
               />
