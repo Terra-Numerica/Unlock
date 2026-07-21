@@ -5,17 +5,19 @@ SHELL = /bin/bash
 -include .secrets.mk
 include .env
 
+VERSION?=$$(git describe --long 2>/dev/null | tr -d 'v' | cut -d- -f 1-2 | sed 's/-0$$//' || echo "0.0.0")$(BRANCH_SUFFIX)
+
 APP_ID ?= unlock
 REGISTRY_HOST ?= ghcr.io
-IMAGE_REGISTRY ?= $(REGISTRY_HOST)/terra-numerica
-IMAGE_NAME ?= unlock
-IMAGE_VERSION ?= latest
-IMAGE_FRONTEND = $(IMAGE_REGISTRY)/$(IMAGE_NAME)-frontend:$(IMAGE_VERSION)
-IMAGE_BACKEND = $(IMAGE_REGISTRY)/$(IMAGE_NAME)-backend:$(IMAGE_VERSION)
+IMAGE_REGISTRY = $(REGISTRY_HOST)/terra-numerica
+IMAGE_NAME ?= $(APP_ID)
+IMAGE_VERSION = $(VERSION)
+IMAGE_FRONTEND = $(IMAGE_REGISTRY)/$(IMAGE_NAME)-frontend
+IMAGE_BACKEND = $(IMAGE_REGISTRY)/$(IMAGE_NAME)-backend
 BASE_PATH = /$(APP_ID)/
 BRANCH_SUFFIX?=$$(echo "-"$$(git branch --show-current) | sed 's/-develop//' | sed 's!/!_!g')
 LATEST=latest$(BRANCH_SUFFIX)
-VERSION?=$$(git describe --long 2>/dev/null | tr -d 'v' | cut -d- -f 1-2 | sed 's/-0$$//' || echo "0.0.0")$(BRANCH_SUFFIX)
+
 
 SERVER_BACKEND_PATH = /srv/$(APP_ID)/
 
@@ -55,10 +57,15 @@ endif
 .PHONY: build
 build:							## Construit les images Docker frontend et backend
 	@echo "--- Construction des images Docker ---"
-	docker build -t $(IMAGE_FRONTEND) -t $(IMAGE_REGISTRY)/$(IMAGE_NAME)-frontend:latest \
+	docker build \
+		-t $(IMAGE_FRONTEND):$(IMAGE_VERSION) \
+		-t $(IMAGE_FRONTEND):latest \
 		--build-arg BASE_PATH=$(BASE_PATH) \
 		-f frontend/Dockerfile ./frontend
-	docker build -t $(IMAGE_BACKEND) -t $(IMAGE_REGISTRY)/$(IMAGE_NAME)-backend:latest \
+	docker build \
+		-t $(IMAGE_BACKEND):$(IMAGE_VERSION) \
+		-t $(IMAGE_BACKEND):latest \
+		-t $(IMAGE_REGISTRY)/$(IMAGE_NAME):latest \
 		-f backend/Dockerfile ./backend
 
 .PHONY: image
@@ -67,11 +74,11 @@ image: build
 .PHONY: publish
 publish: build					## Publication des images Docker sur le repo Git
 	@echo "--- Publication sur ${IMAGE_REGISTRY} ---"
-	echo $(CR_PAT) | docker login $(IMAGE_REGISTRY) -u $(GITHUB_ACTOR) --password-stdin
-	docker push $(IMAGE_FRONTEND)
-	docker push $(IMAGE_REGISTRY)/$(IMAGE_NAME)-frontend:latest
-	docker push $(IMAGE_BACKEND)
-	docker push $(IMAGE_REGISTRY)/$(IMAGE_NAME)-backend:latest
+	echo $(CR_PAT) | docker login $(REGISTRY_HOST) -u $(GITHUB_ACTOR) --password-stdin
+	docker push $(IMAGE_FRONTEND):$(IMAGE_VERSION)
+	docker push $(IMAGE_FRONTEND):latest
+	docker push $(IMAGE_BACKEND):$(IMAGE_VERSION)
+	docker push $(IMAGE_BACKEND):latest
 
 .PHONY: push
 push: publish
