@@ -6,7 +6,8 @@ SHELL = /bin/bash
 include .env
 
 APP_ID ?= unlock
-IMAGE_REGISTRY ?= registry.gitlab.com/terra-numerica
+REGISTRY_HOST ?= ghcr.io
+IMAGE_REGISTRY ?= $(REGISTRY_HOST)/terra-numerica
 IMAGE_NAME ?= unlock
 IMAGE_VERSION ?= latest
 IMAGE_FRONTEND = $(IMAGE_REGISTRY)/$(IMAGE_NAME)-frontend:$(IMAGE_VERSION)
@@ -64,8 +65,9 @@ build:							## Construit les images Docker frontend et backend
 image: build
 
 .PHONY: publish
-publish: build					## Publication des images Docker sur le repo GitLab
-	@echo "--- Publication sur GitLab ---"
+publish: build					## Publication des images Docker sur le repo Git
+	@echo "--- Publication sur ${IMAGE_REGISTRY} ---"
+	echo $(CR_PAT) | docker login $(IMAGE_REGISTRY) -u $(GITHUB_ACTOR) --password-stdin
 	docker push $(IMAGE_FRONTEND)
 	docker push $(IMAGE_REGISTRY)/$(IMAGE_NAME)-frontend:latest
 	docker push $(IMAGE_BACKEND)
