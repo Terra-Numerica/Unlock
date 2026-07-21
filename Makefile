@@ -89,8 +89,8 @@ push: publish
 .last-deployed: $(SERVER_DEPLOYMENT_SRC)/.env
 	@echo "---------- Deploying version $(DEPLOYED_VERSION) on server..."
 	rsync $< $(SERVER_DEPLOYMENT_SRC)/docker-compose.yaml $(SERVER_HOST):$(SERVER_DEPLOYMENT_PATH)/
-	#ssh -tt $(SERVER_HOST) "cd $(SERVER_DEPLOYMENT_PATH) && docker-compose up -d"
-	#echo $(DEPLOYED_VERSION) > $@
+	ssh -tt $(SERVER_HOST) "cd $(SERVER_DEPLOYMENT_PATH) && docker-compose up -d"
+	echo $(DEPLOYED_VERSION) > $@
 
 .PHONY: deploy
 deploy:	.last-deployed	## deploy a new version on the server

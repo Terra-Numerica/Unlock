@@ -1,5 +1,3 @@
-# Stack production (Traefik). Usage : docker compose pull && docker compose up -d
-# Build : make build  (BASE_PATH=/APP_ID/ pour le frontend)
 services:
   backend:
     image: ${IMAGE_REGISTRY:-local}/${IMAGE_NAME:-unlock}-backend:${IMAGE_VERSION:-dev}
@@ -7,7 +5,7 @@ services:
     restart: unless-stopped
     pull_policy: always
     volumes:
-      - backend-data:/app/database.sqlite
+      - backend-data:/var/db/
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
