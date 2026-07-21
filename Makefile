@@ -10,7 +10,7 @@ VERSION?=$$(git describe --long 2>/dev/null | tr -d 'v' | cut -d- -f 1-2 | sed '
 APP_ID ?= unlock
 REGISTRY_HOST ?= ghcr.io
 IMAGE_REGISTRY = $(REGISTRY_HOST)/terra-numerica
-IMAGE_NAME ?= $(APP_ID)
+IMAGE_NAME = $(APP_ID)
 IMAGE_VERSION = $(VERSION)
 IMAGE_FRONTEND = $(IMAGE_REGISTRY)/$(IMAGE_NAME)-frontend
 IMAGE_BACKEND = $(IMAGE_REGISTRY)/$(IMAGE_NAME)-backend
@@ -19,13 +19,16 @@ BRANCH_SUFFIX?=$$(echo "-"$$(git branch --show-current) | sed 's/-develop//' | s
 LATEST=latest$(BRANCH_SUFFIX)
 
 
-SERVER_BACKEND_PATH = /srv/$(APP_ID)/
+SERVER_DEPLOYMENT_PATH = "/srv/$(APP_ID)/"
+SERVER_DEPLOYMENT_SRC = srv/$(APP_ID)
+DEPLOYED_VERSION=$$(grep '^IMAGE_VERSION' $(SERVER_DEPLOYMENT_SRC)/.env | cut -d= -f2)
 
-COMPOSE = -f docker-compose.yaml
-COMPOSE_DEV = -f docker-compose.yaml -f docker-compose.dev.yaml
+
+COMPOSE = -f srv/$(APP_ID)/docker-compose.yaml
+COMPOSE_DEV = $(COMPOSE) -f docker-compose.dev.yaml
 
 SSH_USER ?=
-SSH_HOST ?=
+SERVER_HOST ?=
 
 CSI_HIGH = \033[1;37m
 CSI_RESET = \033[0m
@@ -83,15 +86,24 @@ publish: build					## Publication des images Docker sur le repo Git
 .PHONY: push
 push: publish
 
+.last-deployed: $(SERVER_DEPLOYMENT_SRC)/.env
+	@echo "---------- Deploying version $(DEPLOYED_VERSION) on server..."
+	rsync $< $(SERVER_DEPLOYMENT_SRC)/docker-compose.yaml $(SERVER_HOST):$(SERVER_DEPLOYMENT_PATH)/
+	#ssh -tt $(SERVER_HOST) "cd $(SERVER_DEPLOYMENT_PATH) && docker-compose up -d"
+	#echo $(DEPLOYED_VERSION) > $@
+
 .PHONY: deploy
-deploy: check-env publish			## Déploiement sur le serveur (compose + .env)
-	@echo "# Copie des fichiers de configuration du stack"
-	rsync -avz ./docker-compose.yaml ./.env $(SSH_USER)@$(SSH_HOST):$(SERVER_BACKEND_PATH)
+deploy:	.last-deployed	## deploy a new version on the server
+
+# .PHONY: deploy
+# deploy: check-env publish			## Déploiement sur le serveur (compose + .env)
+# 	@echo "# Copie des fichiers de configuration du stack"
+# 	rsync -avz src/srv/$(APP_ID)/*  $(SSH_USER)@$(SSH_HOST):$(SERVER_DEPLOYMENT_PATH)
 
 .PHONY: update-service
 update-service: check-env		## Mise à jour du service sur le serveur
 	@echo "--- Mise à jour du service ---"
-	ssh $(SSH_USER)@$(SSH_HOST) "cd $(SERVER_BACKEND_PATH) && docker compose -p $(APP_ID) pull && docker compose -p $(APP_ID) up -d"
+	ssh $(SSH_USER)@$(SSH_HOST) "cd $(SERVER_DEPLOYMENT_PATH) && docker compose -p $(APP_ID) pull && docker compose -p $(APP_ID) up -d"
 
 .PHONY: release
 release: deploy update-service	## Publie, déploie et met à jour le service

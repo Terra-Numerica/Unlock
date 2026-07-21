@@ -52,3 +52,6 @@ networks:
 
 volumes:
   backend-data:
+    external: true
+    name: ${APP_ID:-unlock}-backend-data
+      
