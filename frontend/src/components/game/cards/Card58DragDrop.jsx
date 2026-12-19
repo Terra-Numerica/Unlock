@@ -20,6 +20,7 @@ function Card58DragDrop({
       {showCard58 && !minimizedCards.includes(58) && (
         <div
           className={cardClassName(58, isFlipped58)}
+              data-card={58}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             const draggedId = e.dataTransfer.getData("cardId");
@@ -69,6 +70,7 @@ function Card58DragDrop({
       {showCard91 && !minimizedCards.includes(91) && (
         <div
           className={cardClassName(91, isFlipped91)}
+              data-card={91}
           draggable
           onDragStart={(e) => e.dataTransfer.setData("cardId", "91")}
           onClick={() =>

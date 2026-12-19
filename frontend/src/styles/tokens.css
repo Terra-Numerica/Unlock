@@ -2,6 +2,10 @@
   --color-accent: #00d4ff;
   --color-warning: #ff9800;
   --color-success: #28a745;
+  /* Terra Numerica palette */
+  --tn-navy: #1a182d;
+  --tn-navy-2: #232038;
+  --tn-navy-3: #2e2b47;
   --card-size: 350px;
   --card-zoom-size: 570px;
 }

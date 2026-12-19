@@ -20,6 +20,7 @@ function GameCard({
   return (
     <div
       className={cardClassName(id, flipped, className)}
+      data-card={id}
       onClick={handleClick}
     >
       <div className="card-inner">

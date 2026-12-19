@@ -5,7 +5,7 @@ function MalusCard({ id, visible, flipped, minimizedCards }) {
   if (!visible || minimizedCards.includes(id)) return null;
 
   return (
-    <div className={cardClassName(id, flipped)}>
+    <div className={cardClassName(id, flipped)} data-card={id}>
       <div className="card-inner">
         <div className="card-face back">
           <img src={getCardImage(`card${id}-back.png`)} alt={`Dos ${id}`} />
