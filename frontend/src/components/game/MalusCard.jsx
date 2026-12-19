@@ -8,7 +8,7 @@ function MalusCard({ id, visible, flipped, minimizedCards }) {
     <div className={cardClassName(id, flipped)} data-card={id}>
       <div className="card-inner">
         <div className="card-face back">
-          <img src={getCardImage(`card${id}-back.png`)} alt={`Dos ${id}`} />
+          <span className="card-no">{id}</span>
         </div>
         <div className="card-face front">
           <img src={getCardImage(`card${id}-front.png`)} alt={`Face ${id}`} />

@@ -34,7 +34,7 @@ function Card56Enigma({
     >
       <div className="card-inner">
         <div className="card-face back">
-          <img src={getCardImage("card56-back.png")} alt="Dos carte 56" />
+          <span className="card-no">56</span>
         </div>
         <div className="card-face front">
           <img src={getCardImage("card56-front.png")} alt="Face carte 56" />

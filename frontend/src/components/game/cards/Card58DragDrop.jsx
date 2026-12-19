@@ -43,7 +43,7 @@ function Card58DragDrop({
         >
           <div className="card-inner">
             <div className="card-face back">
-              <img src={getCardImage("card58-back.png")} alt="Dos carte 58" />
+              <span className="card-no">58</span>
             </div>
             <div className="card-face front">
               <img src={getCardImage("card58-front.png")} alt="Face carte 58" />
@@ -79,7 +79,7 @@ function Card58DragDrop({
         >
           <div className="card-inner">
             <div className="card-face back">
-              <img src={getCardImage("card91-back.png")} alt="Dos carte 91" />
+              <span className="card-no">91</span>
             </div>
             <div className="card-face front">
               <img src={getCardImage("card91-front.png")} alt="Face carte 91" />

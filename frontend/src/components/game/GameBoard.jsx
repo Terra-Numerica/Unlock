@@ -338,10 +338,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card37-back.png")}
-                    alt="Dos carte 37"
-                  />
+                  <span className="card-no">37</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -405,7 +402,7 @@ function GameBoard({
   >
     <div className="card-inner">
       <div className="card-face back">
-        <img src={getCardImage("card39-back.png")} alt="Dos 39" />
+        <span className="card-no">39</span>
 
       </div>
       <div className="card-face front">
@@ -475,7 +472,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img src={getCardImage("card16-back.png")} alt="Dos 16" />
+                  <span className="card-no">16</span>
                 </div>
                 <div className="card-face front">
                   <img src={getCardImage("card16-front.png")} alt="Face 16" />
@@ -570,10 +567,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card76-back.png")}
-                    alt="Dos carte 76"
-                  />
+                  <span className="card-no">76</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -710,7 +704,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img src={getCardImage("card6-back.png")} alt="Dos carte 6" />
+                  <span className="card-no">6</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -747,7 +741,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img src={getCardImage("card7-back.png")} alt="Dos carte 7" />
+                  <span className="card-no">7</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -784,7 +778,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img src={getCardImage("card8-back.png")} alt="Dos carte 8" />
+                  <span className="card-no">8</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -821,10 +815,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card90-back.png")}
-                    alt="Dos carte 90"
-                  />
+                  <span className="card-no">90</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -861,10 +852,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card11-back.png")}
-                    alt="Dos carte 11"
-                  />
+                  <span className="card-no">11</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -972,7 +960,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img src={getCardImage("card45-back.png")} alt="Dos 45" />
+                  <span className="card-no">45</span>
                 </div>
                 <div className="card-face front">
                   <img src={getCardImage("card45-front.png")} alt="Face 45" />
@@ -1113,10 +1101,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card61-back.png")}
-                    alt="Dos carte 61"
-                  />
+                  <span className="card-no">61</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1150,10 +1135,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card62-back.png")}
-                    alt="Dos carte 62"
-                  />
+                  <span className="card-no">62</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1189,10 +1171,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card63-back.png")}
-                    alt="Dos carte 63"
-                  />
+                  <span className="card-no">63</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1227,10 +1206,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card64-back.png")}
-                    alt="Dos carte 64"
-                  />
+                  <span className="card-no">64</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1274,10 +1250,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card31-back.png")}
-                    alt="Dos carte 31"
-                  />
+                  <span className="card-no">31</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1384,10 +1357,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card21-back.png")}
-                    alt="Dos carte 21"
-                  />
+                  <span className="card-no">21</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1474,7 +1444,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img src={getCardImage("card2-back.png")} alt="Dos carte 2" />
+                  <span className="card-no">2</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1510,7 +1480,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img src={getCardImage("card3-back.png")} alt="Dos carte 3" />
+                  <span className="card-no">3</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1546,7 +1516,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img src={getCardImage("card4-back.png")} alt="Dos carte 4" />
+                  <span className="card-no">4</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1615,10 +1585,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card88-back.png")}
-                    alt="Dos carte 88"
-                  />
+                  <span className="card-no">88</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1749,10 +1716,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card85-back.png")}
-                    alt="Dos carte 85"
-                  />
+                  <span className="card-no">85</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1790,10 +1754,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card84-back.png")}
-                    alt="Dos carte 84"
-                  />
+                  <span className="card-no">84</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1831,10 +1792,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card44-back.png")}
-                    alt="Dos carte 44"
-                  />
+                  <span className="card-no">44</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1890,10 +1848,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card93-back.png")}
-                    alt="Dos carte 93"
-                  />
+                  <span className="card-no">93</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1941,10 +1896,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card94-back.png")}
-                    alt="Dos carte 94"
-                  />
+                  <span className="card-no">94</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -1981,10 +1933,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img
-                    src={getCardImage("card95-back.png")}
-                    alt="Dos carte 95"
-                  />
+                  <span className="card-no">95</span>
                 </div>
                 <div className="card-face front">
                   <img
@@ -2020,7 +1969,7 @@ function GameBoard({
             >
               <div className="card-inner">
                 <div className="card-face back">
-                  <img src={getCardImage("card5-back.png")} alt="Dos carte 5" />
+                  <span className="card-no">5</span>
                 </div>
                 <div className="card-face front">
                   <img
