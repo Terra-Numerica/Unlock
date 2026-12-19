@@ -174,6 +174,8 @@
   flex: 1;
   width: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
+  container-type: inline-size; /* lets .cards-row size the cards from the available width (cqw) */
   padding-bottom: 60px;
   display: flex;
   flex-direction: column;
@@ -278,6 +280,8 @@
 }
 
 .cards-row {
+  /* 4 columns + 3 gaps + 40px side breathing room, capped at the default card size */
+  --card-size: clamp(120px, calc((100cqw - 3 * 40px - 40px) / 4), 350px);
   display: grid;
   grid-template-columns: repeat(4, var(--card-size));
   gap: 40px;
