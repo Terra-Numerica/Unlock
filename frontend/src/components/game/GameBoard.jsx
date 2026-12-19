@@ -12,6 +12,8 @@ import Card58DragDrop from "./cards/Card58DragDrop";
 import Card13Enigma from "./cards/Card13Enigma";
 import Card55Info from "./cards/Card55Info";
 import { cardClassName } from "../../game/cardKinds";
+import CardMarkers from "./CardMarkers";
+import { getCardFront } from "../../utils/cardImages";
 
 function GameBoard({
   showCard1,
@@ -1519,21 +1521,16 @@ function GameBoard({
                   <span className="card-no">4</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card4-front.png")}
-                    alt="Face carte 4"
-                  />
+                  <img src={getCardFront(4)} alt="Face carte 4" />
 
-                  {/* HOTSPOT POUR LE 50 */}
                   {isFlipped4 && (
-                    <div
-                      className="hotspot hotspot-4-50"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleSafeCardClick("reveal-50", () =>
-                          setShowCard50(true),
-                        );
-                      }}
+                    <CardMarkers
+                      cardId={4}
+                      onOpen={(target) =>
+                        handleSafeCardClick(`reveal-${target}`, () =>
+                          target === 50 && setShowCard50(true),
+                        )
+                      }
                     />
                   )}
                 </div>

@@ -1,5 +1,5 @@
 import GameCard from "../GameCard";
-import LockedHotspot from "../LockedHotspot";
+import CardMarkers from "../CardMarkers";
 
 function Card1Start({
   showCard1,
@@ -11,6 +11,8 @@ function Card1Start({
   setShowCard26,
   setMinimizedCards,
 }) {
+  const OPEN = { 23: setShowCard23, 26: setShowCard26 };
+
   return (
     <GameCard
       id={1}
@@ -23,22 +25,12 @@ function Card1Start({
       onMinimize={() => setMinimizedCards((prev) => [...prev, 1])}
     >
       {isFlipped1 && (
-        <>
-          <div
-            className="hotspot hotspot-23"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleSafeCardClick("reveal-23", () => setShowCard23(true));
-            }}
-          />
-          <div
-            className="hotspot hotspot-26"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleSafeCardClick("reveal-26", () => setShowCard26(true));
-            }}
-          />
-        </>
+        <CardMarkers
+          cardId={1}
+          onOpen={(target) =>
+            handleSafeCardClick(`reveal-${target}`, () => OPEN[target]?.(true))
+          }
+        />
       )}
     </GameCard>
   );

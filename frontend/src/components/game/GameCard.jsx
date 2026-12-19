@@ -1,4 +1,4 @@
-import { getCardImage } from "../../utils/cardImages";
+import { getCardFront } from "../../utils/cardImages";
 import { cardClassName } from "../../game/cardKinds";
 
 function GameCard({
@@ -28,7 +28,7 @@ function GameCard({
           <span className="card-no">{id}</span>
         </div>
         <div className="card-face front">
-          <img src={getCardImage(`card${id}-front.png`)} alt={`Carte ${id}`} />
+          <img src={getCardFront(id)} alt={`Carte ${id}`} />
           {children}
         </div>
       </div>
