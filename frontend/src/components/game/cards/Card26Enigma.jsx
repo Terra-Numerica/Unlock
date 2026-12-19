@@ -39,24 +39,24 @@ function Card26Enigma({
       {isFlipped26 && (
         <button
           className="btn-hint-light"
-          onClick={(e) => {
+ title="Voir un indice"
+ aria-label="Voir un indice"
+ onClick={(e) => {
             e.stopPropagation();
             openHintModal("card26");
           }}
-        >
-          💡
-        </button>
+ ></button>
       )}
       {isFlipped26 && (
         <button
-          className="btn-help-phone"
-          onClick={(e) => {
+          className="btn-open-keypad"
+ title="Ouvrir le clavier"
+ aria-label="Ouvrir le clavier"
+ onClick={(e) => {
             e.stopPropagation();
             setShowPhone(true);
           }}
-        >
-          ?
-        </button>
+ ></button>
       )}
       {isFlipped26 && (
         <>

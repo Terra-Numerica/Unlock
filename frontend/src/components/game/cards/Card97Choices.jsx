@@ -36,13 +36,13 @@ function Card97Choices({
       {isFlipped97 && (
         <button
           className="btn-hint-light"
-          onClick={(e) => {
+ title="Voir un indice"
+ aria-label="Voir un indice"
+ onClick={(e) => {
             e.stopPropagation();
             openHintModal("card97");
           }}
-        >
-          💡
-        </button>
+ ></button>
       )}
       {isFlipped97 && (
         <>

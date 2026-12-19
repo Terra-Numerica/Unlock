@@ -1113,28 +1113,59 @@
 }
 
 /* Style pour le bouton indice sur les cartes */
-.btn-hint-light {
-  position: absolute;
-  top: 10px; /* Ajustez selon vos besoins */
-  right: 10px; /* Ajustez selon vos besoins */
-  background: rgba(255, 255, 0, 0.9);
-  border: 2px solid #000;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  font-size: 22px;
-  z-index: 999; /* Indispensable pour être au-dessus de tout */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
-  transition: transform 0.2s ease-in-out;
+/* Card header controls (hint, open keypad): glass buttons in the header band, left of the reduce
+   button. Buttons that are children of the card are placed from the card's top-right corner;
+   those inside a face are placed from the artwork, hence the header offset. */
+.card {
+  --card-head: calc((var(--card-w) * 1.4 - var(--art)) / 2); /* height of the header (and footer) band */
 }
 
-.btn-hint-light:hover {
+.btn-hint-light,
+.btn-open-keypad {
+  --ctl-right: 42px;
+  --ctl-tint: 255, 200, 60;
+  position: absolute;
+  top: 8px;
+  right: var(--ctl-right);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  box-sizing: border-box;
+  background: rgba(8, 8, 12, 0.8) center / 18px 18px no-repeat;
+  border: 1px solid rgba(var(--ctl-tint), 0.55);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  z-index: 30;
+  outline: none;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-face .btn-hint-light,
+.card-face .btn-open-keypad {
+  top: calc(8px - var(--card-head));
+  right: calc(var(--ctl-right) - var(--card-pad));
+}
+
+.btn-hint-light:hover,
+.btn-hint-light:focus-visible,
+.btn-open-keypad:hover,
+.btn-open-keypad:focus-visible {
   transform: scale(1.1);
-  background: gold;
+  border-color: rgb(var(--ctl-tint));
+  box-shadow: 0 0 12px rgba(var(--ctl-tint), 0.7);
+}
+
+/* Hint: light bulb */
+.btn-hint-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc83c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.2 1.1 2.2h5c0-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E");
+}
+
+/* Action: opens the code keypad (not a help button) */
+.btn-open-keypad {
+  --ctl-right: 76px;
+  --ctl-tint: 0, 212, 255;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300d4ff'%3E%3Ccircle cx='6' cy='6' r='2'/%3E%3Ccircle cx='12' cy='6' r='2'/%3E%3Ccircle cx='18' cy='6' r='2'/%3E%3Ccircle cx='6' cy='12' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='18' cy='12' r='2'/%3E%3Ccircle cx='6' cy='18' r='2'/%3E%3Ccircle cx='12' cy='18' r='2'/%3E%3Ccircle cx='18' cy='18' r='2'/%3E%3C/svg%3E");
 }
 
 /* Fenêtre modale des indices */
@@ -1196,26 +1227,6 @@
     transform: translateY(0);
   }
 }
-
-.btn-help-phone {
-  position: absolute;
-  top: 60px;
-  right: 10px;
-  background: rgba(0, 191, 255, 0.9);
-  border: 2px solid #000;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  font-size: 22px;
-  font-weight: bold;
-  z-index: 999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 15px rgba(0, 191, 255, 0.7);
-}
-
 
 /* ========================================
    HOTSPOTS POUR CARTE 45 (Armoire)

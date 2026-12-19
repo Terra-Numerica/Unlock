@@ -1292,13 +1292,13 @@ function GameBoard({
                   {isFlipped31 && (
                     <button
                       className="btn-hint-light"
-                      onClick={(e) => {
+ title="Voir un indice"
+ aria-label="Voir un indice"
+ onClick={(e) => {
                         e.stopPropagation();
                         openHintModal("card31");
                       }}
-                    >
-                      💡
-                    </button>
+ ></button>
                   )}
                   {/* HOTSPOTS 2 / 3 / 4 / 5 */}
                   {isFlipped31 && (
@@ -1634,13 +1634,13 @@ function GameBoard({
                   {isFlipped88 && (
                     <button
                       className="btn-hint-light"
-                      onClick={(e) => {
+ title="Voir un indice"
+ aria-label="Voir un indice"
+ onClick={(e) => {
                         e.stopPropagation();
                         openHintModal("card88");
                       }}
-                    >
-                      💡
-                    </button>
+ ></button>
                   )}
                   {isFlipped88 && (
                     <>

@@ -40,13 +40,13 @@ function Card13Enigma({
       {isFlipped13 && (
         <button
           className="btn-hint-light"
-          onClick={(e) => {
+ title="Voir un indice"
+ aria-label="Voir un indice"
+ onClick={(e) => {
             e.stopPropagation();
             openHintModal("card13");
           }}
-        >
-          💡
-        </button>
+ ></button>
       )}
       {isFlipped13 && (
         <>

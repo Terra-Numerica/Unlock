@@ -48,13 +48,13 @@ function Card56Enigma({
       {isFlipped56 && (
         <button
           className="btn-hint-light"
-          onClick={(e) => {
+ title="Voir un indice"
+ aria-label="Voir un indice"
+ onClick={(e) => {
             e.stopPropagation();
             openHintModal("card56");
           }}
-        >
-          💡
-        </button>
+ ></button>
       )}
       {isFlipped56 && (
         <>

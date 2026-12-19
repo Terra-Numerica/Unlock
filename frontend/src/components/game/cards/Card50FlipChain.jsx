@@ -37,13 +37,13 @@ function Card50FlipChain({
       {isFlipped50 && (
         <button
           className="btn-hint-light"
-          onClick={(e) => {
+ title="Voir un indice"
+ aria-label="Voir un indice"
+ onClick={(e) => {
             e.stopPropagation();
             openHintModal("card50");
           }}
-        >
-          💡
-        </button>
+ ></button>
       )}
       {isFlipped50 && (
         <>
