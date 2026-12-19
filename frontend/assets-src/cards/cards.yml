@@ -25,4 +25,13 @@ cards:
         type: clue
         hidden: true
         pos: [603, 434]
+  - id: 5
+    type: malus
+  - id: 6
+    type: malus
+  - id: 7
+    type: malus
+  - id: 8
+    type: malus
+  - id: 9
 
