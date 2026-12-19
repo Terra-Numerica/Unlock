@@ -11,6 +11,7 @@ import Card56Enigma from "./cards/Card56Enigma";
 import Card58DragDrop from "./cards/Card58DragDrop";
 import Card13Enigma from "./cards/Card13Enigma";
 import Card55Info from "./cards/Card55Info";
+import { cardClassName } from "../../game/cardKinds";
 
 function GameBoard({
   showCard1,
@@ -327,7 +328,7 @@ function GameBoard({
           {/* ===== 37 ===== */}
           {showCard37 && !minimizedCards.includes(37) && (
             <div
-              className={`card ${isFlipped37 ? "revealed" : ""}`}
+              className={cardClassName(37, isFlipped37)}
               onClick={
                 !isFlipped37
                   ? () => handleSafeCardClick("card37", handleFlip37)
@@ -397,7 +398,7 @@ function GameBoard({
           {/* ===== CARTE 39 ===== */}
 {showCard39 && !minimizedCards.includes(39) && (
   <div
-    className={`card ${isFlipped39 ? "revealed" : ""}`}
+    className={cardClassName(39, isFlipped39)}
     onClick={!isFlipped39 ? () => handleSafeCardClick('card39', () => setIsFlipped39(true)) : undefined}
   >
     <div className="card-inner">
@@ -461,7 +462,7 @@ function GameBoard({
 
                     {showCard16 && !minimizedCards.includes(16) && (
             <div
-              className={`card ${isFlipped16 ? "revealed" : ""}`}
+              className={cardClassName(16, isFlipped16)}
               onClick={
                 !isFlipped16
                   ? () =>
@@ -555,7 +556,7 @@ function GameBoard({
 
           {showCard76 && !minimizedCards.includes(76) && (
             <div
-              className={`card ${isFlipped76 ? "revealed" : ""}`}
+              className={cardClassName(76, isFlipped76)}
               onClick={
                 !isFlipped76
                   ? () =>
@@ -694,7 +695,7 @@ function GameBoard({
                     {/* CARTE 6 */}
           {showCard6 && !minimizedCards.includes(6) && (
             <div
-              className={`card ${isFlipped6 ? "revealed" : ""}`}
+              className={cardClassName(6, isFlipped6)}
               onClick={
                 !isFlipped6
                   ? () =>
@@ -730,7 +731,7 @@ function GameBoard({
           {/* CARTE 7 */}
           {showCard7 && !minimizedCards.includes(7) && (
             <div
-              className={`card ${isFlipped7 ? "revealed" : ""}`}
+              className={cardClassName(7, isFlipped7)}
               onClick={
                 !isFlipped7
                   ? () =>
@@ -766,7 +767,7 @@ function GameBoard({
           {/* CARTE 8 */}
           {showCard8 && !minimizedCards.includes(8) && (
             <div
-              className={`card ${isFlipped8 ? "revealed" : ""}`}
+              className={cardClassName(8, isFlipped8)}
               onClick={
                 !isFlipped8
                   ? () =>
@@ -802,7 +803,7 @@ function GameBoard({
           {/* CARTE 90 */}
           {showCard90 && !minimizedCards.includes(90) && (
             <div
-              className={`card ${isFlipped90 ? "revealed" : ""}`}
+              className={cardClassName(90, isFlipped90)}
               onClick={
                 !isFlipped90
                   ? () =>
@@ -842,7 +843,7 @@ function GameBoard({
 
           {showCard11 && !minimizedCards.includes(11) && (
             <div
-              className={`card ${isFlipped11 ? "revealed" : ""}`}
+              className={cardClassName(11, isFlipped11)}
               onClick={
                 !isFlipped11
                   ? () => handleSafeCardClick("card11", handleFlip11)
@@ -951,7 +952,7 @@ function GameBoard({
           {/* ===== CARTE 45 ===== */}
           {showCard45 && !minimizedCards.includes(45) && (
             <div
-              className={`card ${isFlipped45 ? "revealed" : ""}`}
+              className={cardClassName(45, isFlipped45)}
               onClick={
                 !isFlipped45
                   ? () =>
@@ -1091,7 +1092,7 @@ function GameBoard({
           />
           {showCard61 && !minimizedCards.includes(61) && (
             <div
-              className={`card ${isFlipped61 ? "revealed" : ""}`}
+              className={cardClassName(61, isFlipped61)}
               onClick={
                 !isFlipped61
                   ? () =>
@@ -1128,7 +1129,7 @@ function GameBoard({
           )}
           {showCard62 && !minimizedCards.includes(62) && (
             <div
-              className={`card ${isFlipped62 ? "revealed" : ""}`}
+              className={cardClassName(62, isFlipped62)}
               onClick={
                 !isFlipped62
                   ? () => handleSafeCardClick("card62", handleFlip62)
@@ -1165,7 +1166,7 @@ function GameBoard({
 
           {showCard63 && !minimizedCards.includes(63) && (
             <div
-              className={`card ${isFlipped63 ? "revealed" : ""}`}
+              className={cardClassName(63, isFlipped63)}
               onClick={
                 !isFlipped63
                   ? () =>
@@ -1202,7 +1203,7 @@ function GameBoard({
           )}
           {showCard64 && !minimizedCards.includes(64) && (
             <div
-              className={`card ${isFlipped64 ? "revealed" : ""}`}
+              className={cardClassName(64, isFlipped64)}
               onClick={
                 !isFlipped64
                   ? () =>
@@ -1248,7 +1249,7 @@ function GameBoard({
 
           {showCard31 && !minimizedCards.includes(31) && (
             <div
-              className={`card ${isFlipped31 ? "revealed" : ""}`}
+              className={cardClassName(31, isFlipped31)}
               onClick={
                 !isFlipped31
                   ? () =>
@@ -1357,7 +1358,7 @@ function GameBoard({
 
           {showCard21 && !minimizedCards.includes(21) && (
             <div
-              className={`card ${isFlipped21 ? "revealed" : ""}`}
+              className={cardClassName(21, isFlipped21)}
               onClick={
                 !isFlipped21
                   ? () =>
@@ -1446,7 +1447,7 @@ function GameBoard({
 
           {showCard2 && !minimizedCards.includes(2) && (
             <div
-              className={`card ${isFlipped2 ? "revealed" : ""}`}
+              className={cardClassName(2, isFlipped2)}
               onClick={
                 !isFlipped2
                   ? () =>
@@ -1481,7 +1482,7 @@ function GameBoard({
 
           {showCard3 && !minimizedCards.includes(3) && (
             <div
-              className={`card ${isFlipped3 ? "revealed" : ""}`}
+              className={cardClassName(3, isFlipped3)}
               onClick={
                 !isFlipped3
                   ? () =>
@@ -1516,7 +1517,7 @@ function GameBoard({
 
           {showCard4 && !minimizedCards.includes(4) && (
             <div
-              className={`card ${isFlipped4 ? "revealed" : ""}`}
+              className={cardClassName(4, isFlipped4)}
               onClick={
                 !isFlipped4
                   ? () =>
@@ -1585,7 +1586,7 @@ function GameBoard({
                     {/* CARTE 88 */}
           {showCard88 && !minimizedCards.includes(88) && (
             <div
-              className={`card ${isFlipped88 ? "revealed" : ""}`}
+              className={cardClassName(88, isFlipped88)}
               onClick={
                 !isFlipped88
                   ? () => handleSafeCardClick("card88", handleFlip88)
@@ -1717,7 +1718,7 @@ function GameBoard({
           {/* CARTE 85 */}
           {showCard85 && !minimizedCards.includes(85) && (
             <div
-              className={`card ${isFlipped85 ? "revealed" : ""}`}
+              className={cardClassName(85, isFlipped85)}
               onClick={
                 !isFlipped85
                   ? () =>
@@ -1757,7 +1758,7 @@ function GameBoard({
           {/* CARTE 84 */}
           {showCard84 && !minimizedCards.includes(84) && (
             <div
-              className={`card ${isFlipped84 ? "revealed" : ""}`}
+              className={cardClassName(84, isFlipped84)}
               onClick={
                 !isFlipped84
                   ? () =>
@@ -1797,7 +1798,7 @@ function GameBoard({
           {/* CARTE 44 */}
           {showCard44 && !minimizedCards.includes(44) && (
             <div
-              className={`card ${isFlipped44 ? "revealed" : ""}`}
+              className={cardClassName(44, isFlipped44)}
               onClick={
                 !isFlipped44
                   ? () =>
@@ -1855,7 +1856,7 @@ function GameBoard({
                     {/* CARTE 93 */}
           {showCard93 && !minimizedCards.includes(93) && (
             <div
-              className={`card ${isFlipped93 ? "revealed" : ""}`}
+              className={cardClassName(93, isFlipped93)}
               onClick={
                 !isFlipped93
                   ? () =>
@@ -1905,7 +1906,7 @@ function GameBoard({
           {/* CARTE 94 */}
           {showCard94 && !minimizedCards.includes(94) && (
             <div
-              className={`card ${isFlipped94 ? "revealed" : ""}`}
+              className={cardClassName(94, isFlipped94)}
               onClick={
                 !isFlipped94
                   ? () =>
@@ -1944,7 +1945,7 @@ function GameBoard({
           {/* CARTE 95 */}
           {showCard95 && !minimizedCards.includes(95) && (
             <div
-              className={`card ${isFlipped95 ? "revealed" : ""}`}
+              className={cardClassName(95, isFlipped95)}
               onClick={
                 !isFlipped95
                   ? () =>
@@ -1982,7 +1983,7 @@ function GameBoard({
 
           {showCard5 && !minimizedCards.includes(5) && (
             <div
-              className={`card ${isFlipped5 ? "revealed" : ""}`}
+              className={cardClassName(5, isFlipped5)}
               onClick={
                 !isFlipped5
                   ? () =>

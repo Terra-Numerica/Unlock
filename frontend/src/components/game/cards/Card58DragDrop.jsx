@@ -1,4 +1,5 @@
 import { getCardImage } from "../../../utils/cardImages";
+import { cardClassName } from "../../../game/cardKinds";
 
 function Card58DragDrop({
   showCard58,
@@ -18,7 +19,7 @@ function Card58DragDrop({
     <>
       {showCard58 && !minimizedCards.includes(58) && (
         <div
-          className={`card ${isFlipped58 ? "revealed" : ""}`}
+          className={cardClassName(58, isFlipped58)}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             const draggedId = e.dataTransfer.getData("cardId");
@@ -67,7 +68,7 @@ function Card58DragDrop({
       )}
       {showCard91 && !minimizedCards.includes(91) && (
         <div
-          className={`card ${isFlipped91 ? "revealed" : ""}`}
+          className={cardClassName(91, isFlipped91)}
           draggable
           onDragStart={(e) => e.dataTransfer.setData("cardId", "91")}
           onClick={() =>

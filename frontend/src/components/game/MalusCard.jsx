@@ -1,10 +1,11 @@
 import { getCardImage } from "../../utils/cardImages";
+import { cardClassName, MALUS_CARD_IDS } from "../../game/cardKinds";
 
 function MalusCard({ id, visible, flipped, minimizedCards }) {
   if (!visible || minimizedCards.includes(id)) return null;
 
   return (
-    <div className={`card ${flipped ? "revealed" : ""}`}>
+    <div className={cardClassName(id, flipped)}>
       <div className="card-inner">
         <div className="card-face back">
           <img src={getCardImage(`card${id}-back.png`)} alt={`Dos ${id}`} />
@@ -17,9 +18,6 @@ function MalusCard({ id, visible, flipped, minimizedCards }) {
   );
 }
 
-export const MALUS_CARD_IDS = [
-  2, 3, 5, 6, 7, 8, 38, 39, 40, 41, 42, 43, 44, 49, 61, 63, 64, 77, 84, 85,
-  87, 90, 93, 94, 95,
-];
+export { MALUS_CARD_IDS };
 
 export default MalusCard;

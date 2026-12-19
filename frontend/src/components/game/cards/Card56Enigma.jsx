@@ -1,5 +1,6 @@
 import { getCardImage } from "../../../utils/cardImages";
 import LockedHotspot from "../LockedHotspot";
+import { cardClassName } from "../../../game/cardKinds";
 
 function Card56Enigma({
   showCard56,
@@ -23,7 +24,7 @@ function Card56Enigma({
 
   return (
     <div
-      className={`card ${isFlipped56 ? "revealed" : ""}`}
+      className={cardClassName(56, isFlipped56)}
       onClick={
         !isFlipped56
           ? () => handleSafeCardClick("card56", () => setIsFlipped56(true))

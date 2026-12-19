@@ -1,4 +1,5 @@
 import { getCardImage } from "../../utils/cardImages";
+import { cardClassName } from "../../game/cardKinds";
 
 function GameCard({
   id,
@@ -18,7 +19,7 @@ function GameCard({
 
   return (
     <div
-      className={`card ${flipped ? "revealed" : ""} ${className}`.trim()}
+      className={cardClassName(id, flipped, className)}
       onClick={handleClick}
     >
       <div className="card-inner">

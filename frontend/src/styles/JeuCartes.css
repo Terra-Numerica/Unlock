@@ -231,7 +231,47 @@
   height: 100%;
   object-fit: cover;
   border-radius: 10px;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 0 18px 2px rgba(var(--glow), 0.4),
+    0 10px 24px rgba(0, 0, 0, 0.55);
+  outline: 1px solid rgba(var(--glow), 0.35);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover .card-face img {
+  box-shadow:
+    0 0 26px 5px rgba(var(--glow), 0.6),
+    0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* Card kinds. Clue (documents, objects, puzzles): cool cyan halo and a thin crisp edge. */
+.card {
+  --glow: 0, 212, 255;
+}
+
+/* Scene (location photos): warm gold halo, heavier frame and a cinematic inner vignette. */
+.card--scene {
+  --glow: 255, 190, 60;
+}
+
+.card--scene .card-face img {
+  border-radius: 14px;
+  outline-width: 2px;
+  outline-color: rgba(255, 190, 60, 0.6);
+}
+
+.card--scene .card-face.front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* Malus: red halo, only once revealed (a coloured back would give the surprise away). */
+.card--malus.revealed {
+  --glow: 255, 70, 70;
 }
 
 /* Dos */
