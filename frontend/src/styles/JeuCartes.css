@@ -1,7 +1,10 @@
 @import "./tokens.css";
 
 .app {
+  --page-gutter: 24px; /* keeps game elements away from the window's side edges */
   height: 100vh;
+  box-sizing: border-box;
+  padding-inline: var(--page-gutter);
   position: relative;
   background: #111;
   color: white;
@@ -58,6 +61,13 @@
   }
 }
 
+/* Mute button (GameHeader): top-centre, in flow. Same gutter from the top edge;
+   the negative bottom margin leaves the layout below it unchanged. */
+.app > .audio-control {
+  margin-top: var(--page-gutter);
+  margin-bottom: calc(-1 * var(--page-gutter));
+}
+
 .audio-control-jeu {
   cursor: pointer;
   position: absolute;
@@ -90,7 +100,7 @@
 .chrono-container {
   position: absolute;
   top: 10px;
-  left: -25px;
+  left: calc(var(--page-gutter) - 31px); /* -31px: the scaled badge's own offset */
   z-index: 100;
   transform: scale(0.6);
   transform-origin: top-left;
@@ -99,7 +109,7 @@
 .btn-abandon {
   position: absolute;
   top: 20px;
-  right: 20px;
+  right: var(--page-gutter);
   width: 30px;
   height: auto;
   z-index: 100;
@@ -280,8 +290,8 @@
 }
 
 .cards-row {
-  /* 4 columns + 3 gaps + 40px side breathing room, capped at the default card size */
-  --card-size: clamp(120px, calc((100cqw - 3 * 40px - 40px) / 4), 350px);
+  /* 4 columns + 3 gaps (side gutters come from .app padding), capped at the default card size */
+  --card-size: clamp(120px, calc((100cqw - 3 * 40px) / 4), 350px);
   display: grid;
   grid-template-columns: repeat(4, var(--card-size));
   gap: 40px;
@@ -588,7 +598,7 @@
 .minimized-zone {
   position: fixed;
   bottom: 20px;
-  left: 20px;
+  left: var(--page-gutter, 24px);
   display: flex;
   gap: 10px;
   z-index: 50;
@@ -1483,7 +1493,7 @@
     top: 170px;
     width: 20px;
     height: 20px;
-    left: 40px;
+    left: calc(var(--page-gutter, 24px) + 21px); /* 20px-wide box, label (~62px) overflows centered */
     background: none;
     border: none;
     padding: 0;
