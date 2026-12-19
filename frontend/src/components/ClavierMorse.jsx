@@ -54,7 +54,7 @@ const ClavierMorse = ({ onClose, onSuccess }) => {
 
     if (playPromise !== undefined) {
       playPromise.catch((error) => {
-        console.log("Lecture audio bloquée :", error);
+        console.log("Audio playback blocked:", error);
       });
     }
     return () => {

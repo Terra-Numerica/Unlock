@@ -85,7 +85,7 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
         document.execCommand("copy");
         alert("Code copié !");
       } catch (copyErr) {
-        console.error("Erreur lors de la copie :", copyErr);
+        console.error("Copy failed:", copyErr);
       }
       document.body.removeChild(textArea);
     }

@@ -15,7 +15,7 @@ export function getCardImage(imageName) {
   const imageModule = allCardImages[path];
 
   if (!imageModule) {
-    console.error(`Image introuvable : ${path}`);
+    console.error(`Image not found: ${path}`);
     return null;
   }
   return imageModule.default;

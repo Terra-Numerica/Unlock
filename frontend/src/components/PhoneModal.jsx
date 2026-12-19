@@ -15,7 +15,7 @@ const PhoneModal = ({ onClose, onVerify, getCardImage, isMuted }) => {
     const audio = audioRef.current;
     
     if (!isMuted) {
-      audio.play().catch((e) => console.log("Lecture audio bloquée :", e));
+      audio.play().catch((e) => console.log("Audio playback blocked:", e));
     }
 
     return () => {

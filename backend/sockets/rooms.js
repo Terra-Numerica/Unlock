@@ -3,7 +3,7 @@ function registerRoomSockets(io) {
   const sessionScores = {};
 
   io.on("connection", (socket) => {
-    console.log(`Nouveau socket connecté : ${socket.id}`);
+    console.log(`New socket connected: ${socket.id}`);
 
     socket.on("create-room", ({ roomCode, pseudo, maxPlayers }) => {
       rooms[roomCode] = {
@@ -11,7 +11,7 @@ function registerRoomSockets(io) {
         players: [{ id: socket.id, pseudo, ready: true, isHost: true }],
       };
       socket.join(roomCode);
-      console.log(`Room créée : [${roomCode}] par ${pseudo}`);
+      console.log(`Room created: [${roomCode}] by ${pseudo}`);
       io.to(roomCode).emit("room-update", {
         players: rooms[roomCode].players,
         maxPlayers: rooms[roomCode].maxPlayers,
@@ -27,7 +27,7 @@ function registerRoomSockets(io) {
         }
         room.players.push({ id: socket.id, pseudo, ready: false, isHost: false });
         socket.join(roomCode);
-        console.log(`${pseudo} a rejoint la room [${roomCode}]`);
+        console.log(`${pseudo} joined room [${roomCode}]`);
         io.to(roomCode).emit("room-update", {
           players: room.players,
           maxPlayers: room.maxPlayers,
@@ -44,7 +44,7 @@ function registerRoomSockets(io) {
         if (player) {
           player.ready = !player.ready;
           console.log(
-            `Statut : ${pseudo} est ${player.ready ? "PRÊT" : "PAS PRÊT"}`,
+            `Status: ${pseudo} is ${player.ready ? "READY" : "NOT READY"}`,
           );
           io.to(roomCode).emit("room-update", {
             players: room.players,
@@ -55,7 +55,7 @@ function registerRoomSockets(io) {
     });
 
     socket.on("start-game", (roomCode) => {
-      console.log(`Lancement du jeu dans la room [${roomCode}]`);
+      console.log(`Starting game in room [${roomCode}]`);
       io.to(roomCode).emit("game-started");
     });
 
@@ -67,11 +67,11 @@ function registerRoomSockets(io) {
         if (playerIndex !== -1) {
           const player = rooms[code].players[playerIndex];
           rooms[code].players.splice(playerIndex, 1);
-          console.log(`${player.pseudo} a quitté la room [${code}]`);
+          console.log(`${player.pseudo} left room [${code}]`);
 
           if (rooms[code].players.length === 0) {
             delete rooms[code];
-            console.log(`Room [${code}] supprimée`);
+            console.log(`Room [${code}] deleted`);
           } else {
             io.to(code).emit("room-update", {
               players: rooms[code].players,
@@ -94,7 +94,7 @@ function registerRoomSockets(io) {
         (a, b) => b.temps - a.temps,
       );
       io.to(roomCode).emit("session-ranking-update", ranked);
-      console.log(`Score reçu dans [${roomCode}] : ${pseudo} (${temps}s)`);
+      console.log(`Score received in [${roomCode}]: ${pseudo} (${temps}s)`);
     });
   });
 }

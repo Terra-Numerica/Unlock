@@ -58,7 +58,7 @@ const Victoire = () => {
       setShowCopy(false);
       setShowLeaderboard(true);
     } catch (error) {
-      console.error("Erreur classement:", error);
+      console.error("Leaderboard error:", error);
     }
   };
 
