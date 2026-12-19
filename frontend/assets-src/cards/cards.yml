@@ -1,0 +1,28 @@
+defaults:
+  size: [800, 800]
+  malus:
+    penalty: 5    # minutes
+    message:
+      fr: "Erreur : vous perdez {penalty} min."
+      en: "Error: you lose {penalty} min."
+
+cards:
+  - id: 1
+    markers:
+      - id: 23
+        type: clue
+        pos: [490, 220]
+      - id: 26
+        type: clue
+        pos: [467, 534]
+  - id: 2
+    type: malus
+  - id: 3
+    type: malus
+  - id: 4
+    markers:
+      - id: 50
+        type: clue
+        hidden: true
+        pos: [603, 434]
+

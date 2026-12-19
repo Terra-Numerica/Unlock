@@ -14,6 +14,7 @@ on ne les retouche jamais directement.
 | Fond (photo ou illustration) | Marqueurs cliquables (pastilles numérotées) |
 | Texte de l'énigme : chiffres, clés, messages chiffrés, énoncés | Zones cliquables, infobulles |
 | Éléments faisant partie de la scène (ex. un numéro peint sur un objet) | Numéro de la carte |
+| | Cartes requises (« il vous faut la carte N »), dans le header |
 | | Boutons d'action (réduire, indice, clavier), dans le header |
 | | Halo, bordure et fond bleu de la carte |
 
@@ -21,7 +22,9 @@ Règle simple : **si l'élément peut changer de place, d'état ou de style sans
 que l'énigme change, il est en HTML.** Les positions des marqueurs vivent dans
 les métadonnées, pas dans l'image.
 
-Les cases barrées (« carte plus nécessaire ») n'existent plus.
+Les cases barrées (« carte plus nécessaire ») et les cases vertes
+(« il vous faut la carte N ») n'existent plus dans l'image : les premières sont
+supprimées, les secondes deviennent des pastilles HTML dans le header (§ 1 bis).
 
 ## 1 bis. La carte à l'écran
 
@@ -30,8 +33,8 @@ l'image, qui est **carrée** :
 
 ```
 ┌───────────────────┐   largeur de carte = L (ex. 350 px)
-│  header           │   bandeau marine, hauteur (1,4 L − art) / 2 ≈ 0,245 L
-│  [clavier][💡][–] │   actions de la carte, alignées à droite
+│ (23)  [⌨][💡][–]  │   bandeau marine, hauteur (1,4 L − art) / 2 ≈ 0,245 L
+│                   │   à gauche : cartes requises ; à droite : actions
 │ ┌───────────────┐ │
 │ │ illustration  │ │   image carrée, largeur art = L − 2 × 4,5 % L ≈ 0,91 L,
 │ │   (l'image)   │ │   centrée verticalement, coins arrondis (6 px)
@@ -44,17 +47,63 @@ l'image, qui est **carrée** :
   (palette Terra Numerica, `src/styles/tokens.css`).
 - Le halo et la bordure prennent la couleur du type de carte : doré (scène),
   cyan (indice), rouge (malus, une fois révélée). Voir `src/game/cardKinds.js`.
-- Le dos de la carte reçoit le même traitement et doit donc aussi être carré.
+- **Le dos** est commun à toutes les cartes : une seule image de texture
+  (`card-back.png`), sans numéro. Le numéro de la carte est ajouté en HTML,
+  centré, avec les mêmes règles de style que celui du footer.
 - Les positions des marqueurs et des zones cliquables sont des
   **pourcentages de l'illustration**, pas de la carte entière.
+- Les **cartes requises** s'affichent dans le header, à gauche, en pastilles
+  vertes : trois au plus sont prévues (c'est le maximum actuel, carte 88). Leur
+  état (carte déjà obtenue ou non) vient du jeu, pas de l'image.
+
+## 1 ter. Métadonnées (`cards.yml`)
+
+Les positions des marqueurs et les dépendances de chaque carte sont dans
+`assets-src/cards/cards.yml`, à côté des sources :
+
+```yaml
+defaults:
+  size: [800, 800]       # taille standard des images de carte, en pixels
+
+cards:
+  - id: 26
+    # size: [800, 800]   # à ne renseigner que pour une carte qui déroge au standard
+    needs: [23]          # cartes requises, affichées dans le header (sans position)
+    markers:             # points cliquables, positionnés sur l'illustration
+      - id: 37           # carte ouverte par le marqueur
+        type: clue       # scene | clue | malus : nature de la carte cible
+        pos: [698, 461]  # pixels, relevés dans Gimp
+```
+
+- `size` est la taille du PNG tel qu'exporté : `defaults.size` (800×800) pour
+  toutes les cartes, avec une surcharge possible par carte. Un test la compare à
+  celle du fichier : si l'image est réexportée à une autre taille, le test échoue
+  tant que les positions n'ont pas été relevées à nouveau. Les cartes sans image
+  (pénalité) n'en ont pas.
+- `needs` n'a pas de position : seules les cartes requises sont listées.
+- `pos` est le centre du marqueur, en **pixels de l'image exportée**, depuis le
+  coin haut gauche : c'est la valeur affichée par Gimp sous le curseur. Le jeu la
+  convertit en fraction de l'image (`pos / size`), donc la résolution d'affichage
+  n'a aucune importance.
+- Règle d'or : **ne pas redimensionner l'image après avoir relevé les positions**.
+  Si on change la taille d'export, il faut relever à nouveau.
+- Le `type` d'un marqueur doit correspondre au type de la carte cible
+  (`src/game/cardKinds.js`).
 
 ## 2. Fichiers et nommage
 
-- Source : `assets-src/cards/cardNN-front.xcf` et `cardNN-back.xcf`
-  (`NN` = numéro de la carte, sans zéro de tête, comme les PNG actuels).
-- Export : `src/assets/cards/cardNN-front.png` et `cardNN-back.png`
-  (mêmes noms que l'existant, pour ne rien changer dans le code).
-- Une carte = un `.xcf` par face. Ne pas mélanger les deux faces.
+- Source : `assets-src/cards/card-NNN.xcf` ; export : `card-NNN.png`.
+  `NNN` = identifiant de la carte **sur 3 chiffres** (`card-001`, `card-026`,
+  `card-097`), séparé de la racine par un tiret : le classement par nom suit
+  l'ordre des cartes et les traitements automatiques s'écrivent simplement. Trois
+  chiffres plutôt que deux pour laisser de la place, y compris pour d'autres jeux
+  du même type.
+- Un seul fichier par carte : il n'y a **plus de dos par carte**. Le dos commun
+  est `card-back.png`.
+- Dans le YAML, l'identifiant reste un entier ; le nom du fichier se construit à
+  partir de lui (`card-` + id sur 3 chiffres + `.png`), à un seul endroit du code.
+- Les fichiers qui ne sont pas des cartes (illustrations de jeu, rotors, etc.)
+  ne suivent pas cette règle.
 
 ## 3. Calques
 
@@ -77,12 +126,16 @@ Nommer les calques de bas en haut, avec ces préfixes :
 L'existant est incohérent : les versos font presque tous 1125×1125, les rectos
 vont de 523 à 1622 px, la plupart autour de 805 px.
 
-- **Image carrée, 1125×1125 px pour toutes les faces** (la taille des versos),
-  exportée en PNG 8 bits RVB, sans transparence. Le format 5:7 de la carte est
-  fait par le CSS : **ne pas ajouter de marge ni de bandeau dans l'image**.
-- À l'écran, l'image est affichée à environ 0,91 × la largeur de la carte
-  (318 px pour une carte de 350 px) : pour 1125 px de côté, il y a de la marge
-  pour un affichage net, y compris sur écran haute densité.
+- **Image carrée**, exportée en PNG 8 bits RVB, sans transparence. Le format 5:7
+  de la carte est fait par le CSS : **ne pas ajouter de marge ni de bandeau dans
+  l'image**. Un écart d'un pixel entre largeur et hauteur est sans conséquence.
+- **Taille standard : 800×800 px** pour toutes les cartes, de façon que le texte
+  en calques ait la même taille apparente d'une carte à l'autre. À l'écran,
+  l'illustration fait environ 318 px (carte de 350 px) et 518 px en zoom ; 800 px
+  couvre l'affichage normal sur écran haute densité. Une carte peut déroger à ce
+  standard en le déclarant dans `cards.yml`.
+- Ne jamais agrandir une image pour atteindre une taille : cela alourdit le
+  fichier sans ajouter de détail.
 - Profil colorimétrique : sRGB. Pas de métadonnées inutiles à l'export.
 - Poids cible : sous ~500 Ko par PNG. Si on dépasse, passer par une
   quantification ou JPEG uniquement pour les fonds photo sans transparence
@@ -114,8 +167,8 @@ l'illustration. Restent les marqueurs HTML, qui se superposent à l'image :
   arrondis et la bordure la touche presque).
 - Ne pas placer de texte utile sous un marqueur : consulter la liste des
   marqueurs de la carte dans les métadonnées avant de composer.
-- Prévoir de la place pour les marqueurs « il vous faut la carte N », en haut à
-  gauche de l'image, quand la carte en a.
+- Il n'y a pas de zone à garder pour les cartes requises : elles sont dans le
+  header.
 
 ## 7. Export
 
@@ -154,9 +207,12 @@ l'illustration. Restent les marqueurs HTML, qui se superposent à l'image :
 
 - [ ] Nommage des fichiers et des calques conforme
 - [ ] Texte en calques texte, police et tailles du barème
-- [ ] Image carrée 1125×1125, sans bandeau ni marge ajoutés
+- [ ] Cases barrées et cases vertes absentes de l'image
+- [ ] Marqueurs et cartes requises renseignés dans `cards.yml`
+- [ ] Image carrée 800×800 (ou taille déclarée dans `cards.yml`), sans bandeau ni marge ajoutés
 - [ ] Aucune information utile sous un marqueur ni dans la marge de 3 %
 - [ ] Format et poids respectés
+- [ ] Positions relevées sur l'image telle qu'exportée
 - [ ] Carte vérifiée dans le jeu
 - [ ] `.xcf` et PNG commités ensemble
 - [ ] Origine du fond notée dans `SOURCES.md`
