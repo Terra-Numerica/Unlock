@@ -346,12 +346,6 @@ function GameBoard({
                     src={getCardImage("card37-front.png")}
                     alt="Face carte 37"
                   />
-                  {/* INFO-BULLE CARTE 37 */}
-                  <div className="hotspot hotspot-unused-37">
-                    <span className="tooltip">
-                      Vous n'avez plus besoin de ces cartes
-                    </span>
-                  </div>
                   {/* Hotspots pour votre partie */}
                   {isFlipped37 && (
                     <>
@@ -389,13 +383,13 @@ function GameBoard({
               {isFlipped37 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 37]); // ← ID de la carte
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -419,13 +413,13 @@ function GameBoard({
     {isFlipped39 && (
       <button
         className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
         onClick={(e) => {
           e.stopPropagation();
           setMinimizedCards((prev) => [...prev, 39]);
         }}
-      >
-        ×
-      </button>
+      ></button>
     )}
   </div>
 )}
@@ -528,13 +522,13 @@ function GameBoard({
               {isFlipped16 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 16]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -644,13 +638,13 @@ function GameBoard({
               {isFlipped76 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 76]); // ← ID de la carte
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -722,13 +716,13 @@ function GameBoard({
               {isFlipped6 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 6]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -758,13 +752,13 @@ function GameBoard({
               {isFlipped7 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 7]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -794,13 +788,13 @@ function GameBoard({
               {isFlipped8 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 8]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -833,13 +827,13 @@ function GameBoard({
               {isFlipped90 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 90]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -868,12 +862,6 @@ function GameBoard({
                     alt="Face carte 11"
                   />
 
-                  {/* INFO-BULLE CARTE 11 */}
-                  <div className="hotspot hotspot-unused-11">
-                    <span className="tooltip">
-                      Vous n'avez plus besoin de ces cartes
-                    </span>
-                  </div>
 
                   {isFlipped11 && (
                     <>
@@ -903,13 +891,13 @@ function GameBoard({
               {isFlipped11 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 11]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1050,13 +1038,13 @@ function GameBoard({
               {isFlipped45 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 45]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1081,13 +1069,13 @@ function GameBoard({
 
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 59]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               </div>
             </div>
           )}
@@ -1128,13 +1116,13 @@ function GameBoard({
               {isFlipped61 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 61]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1159,24 +1147,18 @@ function GameBoard({
                     src={getCardImage("card62-front.png")}
                     alt="Face carte 62"
                   />
-                  {/* INFO-BULLE suppression carte */}
-                  <div className="hotspot hotspot-unused-62">
-                    <span className="tooltip">
-                      Vous n'avez plus besoin de ces cartes
-                    </span>
-                  </div>
                 </div>
               </div>
               {isFlipped62 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 62]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1208,13 +1190,13 @@ function GameBoard({
               {isFlipped63 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 63]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1245,13 +1227,13 @@ function GameBoard({
               {isFlipped64 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 64]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1362,13 +1344,13 @@ function GameBoard({
               {isFlipped31 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 31]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1411,13 +1393,13 @@ function GameBoard({
               {isFlipped21 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 21]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1486,13 +1468,13 @@ function GameBoard({
               {isFlipped2 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 2]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1521,13 +1503,13 @@ function GameBoard({
               {isFlipped3 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 3]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1569,13 +1551,13 @@ function GameBoard({
               {isFlipped4 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 4]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1626,12 +1608,6 @@ function GameBoard({
                   <div className="hotspot hotspot-need-88">
                     <span className="tooltip">
                       Vous avez besoin de ces cartes pour résoudre l'énigme
-                    </span>
-                  </div>
-                  {/* INFO-BULLE suppression carte */}
-                  <div className="hotspot hotspot-unused-88">
-                    <span className="tooltip">
-                      Vous n'avez plus besoin de ces cartes
                     </span>
                   </div>
                   {isFlipped88 && (
@@ -1727,13 +1703,13 @@ function GameBoard({
               {isFlipped88 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 88]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1766,14 +1742,14 @@ function GameBoard({
               {isFlipped85 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 85]);
                     triggerMalusCard("85", setShowCard85, setIsFlipped85);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1806,14 +1782,14 @@ function GameBoard({
               {isFlipped84 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 84]);
                     triggerMalusCard("84", setShowCard84, setIsFlipped84);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1846,13 +1822,13 @@ function GameBoard({
               {isFlipped44 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 44]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1904,13 +1880,13 @@ function GameBoard({
               {isFlipped93 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 93]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1954,13 +1930,13 @@ function GameBoard({
               {isFlipped94 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 94]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -1993,13 +1969,13 @@ function GameBoard({
               {isFlipped95 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 95]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}
@@ -2028,13 +2004,13 @@ function GameBoard({
               {isFlipped5 && (
                 <button
                   className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
                   onClick={(e) => {
                     e.stopPropagation();
                     setMinimizedCards((prev) => [...prev, 5]);
                   }}
-                >
-                  ×
-                </button>
+                ></button>
               )}
             </div>
           )}

@@ -55,13 +55,13 @@ function Card58DragDrop({
           {isFlipped58 && (
             <button
               className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
               onClick={(e) => {
                 e.stopPropagation();
                 setMinimizedCards((prev) => [...prev, 58]);
               }}
-            >
-              ×
-            </button>
+            ></button>
           )}
         </div>
       )}
@@ -85,13 +85,13 @@ function Card58DragDrop({
           {isFlipped91 && (
             <button
               className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
               onClick={(e) => {
                 e.stopPropagation();
                 setMinimizedCards((prev) => [...prev, 91]);
               }}
-            >
-              ×
-            </button>
+            ></button>
           )}
         </div>
       )}

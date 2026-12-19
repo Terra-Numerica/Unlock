@@ -18,11 +18,6 @@ function Card55Info({
       onSafeFlip={() => handleSafeCardClick("card55", handleFlip55)}
       onMinimize={() => setMinimizedCards((prev) => [...prev, 55])}
     >
-      <div className="hotspot hotspot-unused-55">
-        <span className="tooltip">
-          Vous n'avez plus besoin de ces cartes
-        </span>
-      </div>
       {isFlipped55 && (
         <div
           className="hotspot hotspot-55-22"

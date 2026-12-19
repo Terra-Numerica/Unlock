@@ -34,11 +34,6 @@ function Card50FlipChain({
           Vous avez besoin de ces cartes pour résoudre l'énigme
         </span>
       </div>
-      <div className="hotspot hotspot-unused-50">
-        <span className="tooltip">
-          Vous n'avez plus besoin de ces cartes
-        </span>
-      </div>
       {isFlipped50 && (
         <button
           className="btn-hint-light"

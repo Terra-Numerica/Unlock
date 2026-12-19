@@ -93,13 +93,13 @@ function Card56Enigma({
       {isFlipped56 && (
         <button
           className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
           onClick={(e) => {
             e.stopPropagation();
             setMinimizedCards((prev) => [...prev, 56]);
           }}
-        >
-          ×
-        </button>
+        ></button>
       )}
     </div>
   );

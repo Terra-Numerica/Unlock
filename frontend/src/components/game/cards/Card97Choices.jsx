@@ -33,11 +33,6 @@ function Card97Choices({
           Vous avez besoin des cartes 17 et 18 pour résoudre cette énigme
         </span>
       </div>
-      <div className="hotspot hotspot-unused-97">
-        <span className="tooltip">
-          Vous n'avez plus besoin de ces cartes
-        </span>
-      </div>
       {isFlipped97 && (
         <button
           className="btn-hint-light"

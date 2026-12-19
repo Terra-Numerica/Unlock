@@ -1,6 +1,6 @@
 import { getCardImage, getCardDisplayId } from "../../utils/cardImages";
 
-// Cards the player put aside with the "×" button: a reversible tray (click = back on the board).
+// Cards the player put aside with the reduce button: a reversible tray (click = back on the board).
 // Cards removed by the game itself go to the history modal instead.
 function MinimizedBar({ minimizedCards, onRestore }) {
   if (minimizedCards.length === 0) return null;

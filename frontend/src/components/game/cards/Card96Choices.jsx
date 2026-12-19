@@ -31,11 +31,6 @@ function Card96Choices({
       onSafeFlip={() => handleSafeCardClick("card96", handleFlip96)}
       onMinimize={() => setMinimizedCards((prev) => [...prev, 96])}
     >
-      <div className="hotspot hotspot-unused-96">
-        <span className="tooltip">
-          Vous n'avez plus besoin de cette carte
-        </span>
-      </div>
       <div className="hotspot hotspot-need-9">
         <span className="tooltip">
           Vous avez besoin de la 9 pour résoudre cette énigme

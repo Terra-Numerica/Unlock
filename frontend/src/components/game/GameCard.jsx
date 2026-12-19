@@ -33,13 +33,13 @@ function GameCard({
       {flipped && onMinimize && (
         <button
           className="minimize-btn"
+          title="Réduire la carte"
+          aria-label="Réduire la carte"
           onClick={(e) => {
             e.stopPropagation();
             onMinimize();
           }}
-        >
-          ×
-        </button>
+        ></button>
       )}
     </div>
   );
