@@ -6,7 +6,6 @@
   padding-top: 35px; /* room above the cards, kept from the former top-centre mute button */
   height: 100vh;
   box-sizing: border-box;
-  padding-inline: var(--page-gutter);
   position: relative;
   background: #111;
   color: white;
@@ -144,6 +143,10 @@
 .cards-scroll {
   flex: 1;
   width: 100%;
+  box-sizing: border-box;
+  /* Side gutter lives here (not on .app): controls hanging outside a card, like the "×" button
+     at left:-20px, must stay inside this scroller's padding box or they get clipped. */
+  padding-inline: calc(var(--page-gutter) + 12px);
   overflow-y: auto;
   overflow-x: hidden;
   container-type: inline-size; /* lets .cards-row size the cards from the available width (cqw) */
@@ -556,38 +559,70 @@
   transform: scale(0.85);
 }
 
+/* Tray of cards the player put aside; same glass look as the HUD */
 .minimized-zone {
   position: fixed;
-  bottom: 20px;
+  bottom: var(--page-gutter, 24px);
   left: var(--page-gutter, 24px);
+  max-width: calc(100vw - 2 * var(--page-gutter, 24px));
+  box-sizing: border-box;
+  padding: 8px 14px 12px;
+  background: linear-gradient(rgba(8, 8, 12, 0.78), rgba(8, 8, 12, 0.94));
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  z-index: 50;
+}
+
+.minimized-title {
+  margin: 0 0 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.minimized-list {
   display: flex;
   gap: 10px;
-  z-index: 50;
+  overflow-x: auto;
 }
 
 .mini-card {
   position: relative;
+  flex: none;
   overflow: hidden;
-  width: 90px;
-  height: 90px;
+  width: 72px;
+  height: 72px;
+  padding: 0;
   background: #000;
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
   cursor: pointer;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.mini-card:hover,
+.mini-card:focus-visible {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+  outline: none;
 }
 
 .mini-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 9px;
 }
 
 .mini-card-id {
   position: absolute;
-  bottom: 4px;
-  right: 4px;
-  font-size: 14px;
+  bottom: 3px;
+  right: 3px;
+  font-size: 12px;
   font-weight: bold;
   color: white;
   background: rgba(0, 0, 0, 0.5);
@@ -611,7 +646,8 @@
   opacity: 0;
 }
 
-.mini-card:hover .mini-card-plus {
+.mini-card:hover .mini-card-plus,
+.mini-card:focus-visible .mini-card-plus {
   transform: translate(-50%, -50%) scale(1.2);
   opacity: 1;
 }
@@ -1608,6 +1644,13 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
+
+.history-subtitle {
+  margin: -10px 0 20px;
+  text-align: center;
+  color: #9db4cc;
+  font-size: 14px;
+}
 
 .history-modal-content h2 {
   color: #d4af37;

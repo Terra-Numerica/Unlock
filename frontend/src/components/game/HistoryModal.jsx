@@ -9,13 +9,16 @@ function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
         className="history-modal-content"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2>📜 Historique des cartes supprimées</h2>
+        <h2>Cartes retirées par le jeu</h2>
+        <p className="history-subtitle">
+          Ces cartes ont été retirées du plateau au fil de la partie.
+        </p>
         <button className="close-btn" onClick={onClose}>
           ×
         </button>
         <div className="history-cards-list">
           {deletedCards.length === 0 ? (
-            <p className="no-history">Aucune carte supprimée pour le moment</p>
+            <p className="no-history">Aucune carte retirée pour le moment</p>
           ) : (
             <ul className="history-numbers-list">
               {deletedCards.map((cardId, index) => (
@@ -30,7 +33,7 @@ function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
                     }}
                   />
                   <span className="history-card-label">
-                    Carte supprimée : {getCardDisplayId(cardId)}
+                    Carte {getCardDisplayId(cardId)}
                   </span>
                 </li>
               ))}

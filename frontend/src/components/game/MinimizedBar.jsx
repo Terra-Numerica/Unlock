@@ -1,22 +1,30 @@
 import { getCardImage, getCardDisplayId } from "../../utils/cardImages";
 
+// Cards the player put aside with the "×" button: a reversible tray (click = back on the board).
+// Cards removed by the game itself go to the history modal instead.
 function MinimizedBar({ minimizedCards, onRestore }) {
   if (minimizedCards.length === 0) return null;
 
   return (
-    <div className="minimized-zone">
-      {minimizedCards.map((id) => (
-        <div
-          className="mini-card"
-          key={id}
-          onClick={() => onRestore(id)}
-        >
-          <img src={getCardImage(`card${id}-front.png`)} alt="" />
-          <div className="mini-card-id">{getCardDisplayId(id)}</div>
-          <div className="mini-card-plus">+</div>
-        </div>
-      ))}
-    </div>
+    <section className="minimized-zone" aria-label="Cartes réduites">
+      <h3 className="minimized-title">Cartes réduites</h3>
+      <div className="minimized-list">
+        {minimizedCards.map((id) => (
+          <button
+            type="button"
+            className="mini-card"
+            key={id}
+            onClick={() => onRestore(id)}
+            title={`Remettre la carte ${getCardDisplayId(id)} sur le plateau`}
+            aria-label={`Remettre la carte ${getCardDisplayId(id)} sur le plateau`}
+          >
+            <img src={getCardImage(`card${id}-front.png`)} alt="" />
+            <span className="mini-card-id">{getCardDisplayId(id)}</span>
+            <span className="mini-card-plus" aria-hidden="true">+</span>
+          </button>
+        ))}
+      </div>
+    </section>
   );
 }
 

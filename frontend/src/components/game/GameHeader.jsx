@@ -23,8 +23,8 @@ function GameHeader({
         <button
           className="hud-btn hud-history"
           onClick={onToggleHistory}
-          title="Historique des cartes supprimées"
-          aria-label="Historique des cartes supprimées"
+          title="Cartes retirées par le jeu"
+          aria-label="Historique : cartes retirées par le jeu"
         >
           <svg
             viewBox="0 0 24 24"
