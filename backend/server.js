@@ -1,7 +1,7 @@
 const express = require("express");
 const http = require("http");
+const path = require("path");
 const { Server } = require("socket.io");
-const cors = require("cors");
 const os = require("os");
 const { createDatabase } = require("./db/init");
 const { registerCryptoRoutes } = require("./routes/crypto");
@@ -9,18 +9,31 @@ const { registerScoreRoutes } = require("./routes/scores");
 const { registerRoomSockets } = require("./sockets/rooms");
 
 const app = express();
-app.use(cors());
 app.use(express.json());
 
 const server = http.createServer(app);
-const io = new Server(server, {
-  cors: { origin: "*" },
-});
+// Même origine que le frontend (servi par ce serveur, ou proxy Vite en dev) : pas de CORS.
+const io = new Server(server);
 
 const db = createDatabase();
 registerRoomSockets(io);
 registerCryptoRoutes(app);
 registerScoreRoutes(app, db);
+
+app.get("/api/health", (req, res) => res.json({ status: "ok" }));
+
+// Frontend buildé (copié dans ./public par deploy/build-frontend.sh).
+// Absent en développement : Vite sert alors le frontend.
+const publicDir = path.join(__dirname, "public");
+app.use(
+  "/assets",
+  express.static(path.join(publicDir, "assets"), { immutable: true, maxAge: "1y" }),
+);
+app.use(express.static(publicDir));
+// Fallback SPA pour react-router (hors API et socket.io)
+app.get(/^\/(?!api\/|socket\.io\/).*/, (req, res, next) => {
+  res.sendFile(path.join(publicDir, "index.html"), (err) => err && next());
+});
 
 function getLocalIp() {
   const interfaces = os.networkInterfaces();
@@ -34,16 +47,14 @@ function getLocalIp() {
   return "localhost";
 }
 
-const PORT = 3001;
-app.get("/", (req, res) => {
-  res.send("Serveur Backend Escape Game est en ligne !");
-});
+// PORT : fourni par Clever Cloud (8080). HOST : 127.0.0.1 derrière lighttpd.
+const PORT = Number(process.env.PORT) || 3001;
+const HOST = process.env.HOST || "0.0.0.0";
 
-server.listen(PORT, "0.0.0.0", () => {
-  const ip = getLocalIp();
+server.listen(PORT, HOST, () => {
   console.log("========================================");
-  console.log("Serveur Backend opérationnel !");
-  console.log(`Local:    http://localhost:${PORT}`);
-  console.log(`Réseau:   http://${ip}:${PORT}`);
+  console.log("Serveur Escape Game opérationnel !");
+  console.log(`Écoute:   http://${HOST}:${PORT}`);
+  if (HOST === "0.0.0.0") console.log(`Réseau:   http://${getLocalIp()}:${PORT}`);
   console.log("========================================");
 });

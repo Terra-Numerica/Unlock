@@ -3,7 +3,7 @@
 ## 1. Vue d’ensemble
 
 Ce projet est un escape game numérique reposant sur une architecture **multi-services**, combinant un **frontend web**, un **backend applicatif** et une **infrastructure de bases de données**. Les outils de cryptographie sont intégrés au frontend (route `/crypto`) et au backend (API).  
-L’ensemble des composants est orchestré à l’aide de **Docker** et **Docker Compose**, ce qui permet un déploiement cohérent, reproductible et isolé des différents services.
+L’application est servie par **un seul processus Node.js** (API, Socket.IO et frontend buildé en fichiers statiques). Le déploiement (Clever Cloud ou serveur interne derrière lighttpd) est décrit dans `deploy/README.md`. *(Les sections ci-dessous mentionnant Docker/Nginx sont historiques.)*
 
 L’architecture a été pensée pour séparer clairement :
 - l’interface utilisateur,

@@ -8,18 +8,11 @@ Leong Foc Sing Andhy Raharison ; Thiaw Khadidja
 L'objectif principal est de proposer une expérience ludique, mettant l'accent sur la découverte de diverses techniques de cryptographie pour la résolution d'énigmes. 
 
 ## Installation et lancement du jeu :
-- Cloner le dépôt suivant : [https://iut-git.unice.fr/gb302856/sae-s5-but3-escapegame.git](https://iut-git.unice.fr/gb302856/sae-s5-but3-escapegame.git)
-
-
-- Dans le chemin suivant : 
-     - C:\Users\etudiant\Documents\sae-s5-but3-escapegame> 
-     - lancer la commande : **docker-compose up --build**
-  
-  - Une fois la commande docker exécutée, : 
-- Accéder au jeu grâce au lien suivant :
-[http://localhost:8080/](http://localhost:8080/)
-
-- Les outils de l’« ordinateur du professeur » (Enigma, analyse fréquentielle, corrige) sont intégrés dans la même application : [http://localhost:8080/crypto](http://localhost:8080/crypto) (plus de service sur le port 8000).
+- Prérequis : Node.js ≥ 22.
+- `npm run install:all` puis, dans deux terminaux : `npm run dev:backend` (port 3001) et `npm run dev:frontend` (Vite, proxy vers le backend).
+- Version « production » locale : `make build && npm start` → [http://localhost:3001/](http://localhost:3001/) (le backend sert aussi le frontend).
+- Les outils de l’« ordinateur du professeur » (Enigma, analyse fréquentielle, corrige) sont intégrés dans la même application : `/crypto`.
+- Déploiement (Clever Cloud, serveur interne) : voir [deploy/README.md](deploy/README.md).
 
 ## Technologies employées :
 
@@ -33,7 +26,7 @@ Le projet est basé sur une architecture Client/Serveur afin de séparer les int
 
 - Temps Réel : Socket.io pour la synchronisation fluide du mode multijoueur.
 
-- Déploiement : Docker et Nginx pour l'orchestration et le service web.
+- Déploiement : un seul serveur Node (API + frontend statique) ; Clever Cloud (git subtree) et lighttpd + systemd en mode user.
 
 ## Fonctionnalités du projet :
 ### Gameplay et ergonomie
@@ -49,7 +42,7 @@ Le projet est basé sur une architecture Client/Serveur afin de séparer les int
 ### Modes de jeu et accessibilité
 
 - Deux modes, offrant la possibilité de jouer seul ou en équipe. Le mode multijoueur permet de synchroniser les actions en temps réel pour un nombre de joueurs compris entre 2 et 7.
-Pour se connecter en multijoueur, uns des joueurs doit héberger la partie en créant une room, le ou les autres joueurs doivent se connecter à son IP, sur le port 8080, puis entrer le code de la room transmis au premier joueur.
+Pour se connecter en multijoueur, uns des joueurs doit héberger la partie en créant une room, le ou les autres joueurs doivent se connecter à son IP, sur le port 3001, puis entrer le code de la room transmis au premier joueur.
 
 - Classement dynamique avec affichage du Top 50 des meilleurs scores et temps, filtrable par niveau de difficulté (fonctionnalité disponible dans les deux modes de jeu).
 

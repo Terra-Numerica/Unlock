@@ -1,3 +1,5 @@
+node_modules
 .secrets.mk
-.last-deployed
 .vscode
+.last-deployed
+dist

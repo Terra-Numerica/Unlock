@@ -1,0 +1,18 @@
+# ~apps/.config/systemd/user/unlock.service   (systemd user-mode service)
+[Unit]
+Description=Unlock – escape game (Terra Numerica)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/apps/unlock
+EnvironmentFile=%h/.config/apps/unlock.env
+ExecStart=/usr/bin/env node server.js
+Restart=on-failure
+RestartSec=3
+# Hardening (available in user mode)
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target
