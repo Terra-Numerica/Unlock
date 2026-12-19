@@ -1,0 +1,2 @@
+# Layered Gimp sources of the card images: heavy binaries, kept out of the regular history
+frontend/assets-src/**/*.xcf filter=lfs diff=lfs merge=lfs -text
