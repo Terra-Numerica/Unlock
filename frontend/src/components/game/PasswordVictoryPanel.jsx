@@ -7,7 +7,25 @@ function PasswordVictoryPanel({
 }) {
   return (
     <div className="password-victory-panel">
-      {!isGameComplete && (
+      {isGameComplete ? (
+        <button className="btn-finish-game" onClick={onFinish}>
+          <svg
+            className="btn-finish-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 13l4 4L19 7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          Terminer la partie
+        </button>
+      ) : (
         <div className="password-input-group">
           <input
             type="text"
@@ -17,19 +35,17 @@ function PasswordVictoryPanel({
               if (e.key === "Enter") onPasswordSubmit();
             }}
             placeholder="Dernier mot du texte décodé"
+            aria-label="Dernier mot du texte décodé"
           />
-          <button className="password-submit-btn" onClick={onPasswordSubmit}>
+          <button
+            className="password-submit-btn"
+            onClick={onPasswordSubmit}
+            aria-label="Valider"
+          >
             ✓
           </button>
         </div>
       )}
-      <button
-        className={`btn-finish-game ${isGameComplete ? "enabled" : "disabled"}`}
-        onClick={onFinish}
-        disabled={!isGameComplete}
-      >
-        {isGameComplete ? "🎉 Terminer la partie" : "🔒 Partie non terminée"}
-      </button>
     </div>
   );
 }

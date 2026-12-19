@@ -7,7 +7,6 @@ import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import PhoneModal from "../components/PhoneModal";
 import ClavierMorse from "../components/ClavierMorse";
-import CustomAlert from "../components/game/CustomAlert";
 import QuitModal from "../components/game/QuitModal";
 import GameOverModal from "../components/game/GameOverModal";
 import HintModal from "../components/game/HintModal";
@@ -323,23 +322,23 @@ function JeuCartes() {
 
   return (
     <div className="app">
-      <PasswordVictoryPanel
-        passwordInput={passwordInput}
-        isGameComplete={isGameComplete}
-        onPasswordChange={setPasswordInput}
-        onPasswordSubmit={handlePasswordSubmit}
-        onFinish={enregistrerFinDePartie}
-      />
-
-      <CustomAlert show={customAlert.show} message={customAlert.message} />
-
       <GameHeader
         temps={temps}
         isMuted={isMuted}
+        historyCount={deletedCards.length}
+        customAlert={customAlert}
         onToggleMute={() => setIsMuted(!isMuted)}
         onQuit={handleQuitRequest}
         onToggleHistory={() => setShowHistory(!showHistory)}
-      />
+      >
+        <PasswordVictoryPanel
+          passwordInput={passwordInput}
+          isGameComplete={isGameComplete}
+          onPasswordChange={setPasswordInput}
+          onPasswordSubmit={handlePasswordSubmit}
+          onFinish={enregistrerFinDePartie}
+        />
+      </GameHeader>
 
       <HistoryModal
         show={showHistory}

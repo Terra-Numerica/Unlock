@@ -2,6 +2,8 @@
 
 .app {
   --page-gutter: 24px; /* keeps game elements away from the window's side edges */
+  --hud-ctl: 40px; /* height of every control in the HUD */
+  padding-top: 35px; /* room above the cards, kept from the former top-centre mute button */
   height: 100vh;
   box-sizing: border-box;
   padding-inline: var(--page-gutter);
@@ -13,32 +15,39 @@
   align-items: center;
 }
 
-.custom-alert-box {
-  position: fixed;
-  top: -120px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 400px;
+/* Feedback pill, shown in the centre of the HUD (scoped: pageaccueil.css has its own global
+   .custom-alert-box, so the positioning properties it sets are reset here) */
+.hud-feedback .custom-alert-box {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: auto;
+  z-index: auto;
+  box-shadow: none;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 16px 10px;
   background-color: #ff9800;
-  color: #000000;
-  padding: 20px;
-  border-radius: 0 0 15px 15px;
-  font-weight: 800;
-  font-size: 1.3rem;
-  text-align: center;
-  z-index: 5000;
-  box-shadow: 0 5px 25px black;
-  transition: top 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  color: #000;
   border: 2px solid #e68a00;
-  border-top: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  text-align: center;
   overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.custom-alert-box.slide-down {
-  top: 0;
+.hud-feedback .custom-alert-box.slide-down {
+  opacity: 1;
+  transform: none;
 }
 
-.custom-alert-box::after {
+.hud-feedback .custom-alert-box::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -48,7 +57,7 @@
   width: 0%;
 }
 
-.custom-alert-box.slide-down::after {
+.hud-feedback .custom-alert-box.slide-down::after {
   animation: alert-timer 3s linear;
 }
 
@@ -61,30 +70,6 @@
   }
 }
 
-/* Mute button (GameHeader): top-centre, in flow. Same gutter from the top edge;
-   the negative bottom margin leaves the layout below it unchanged. */
-.app > .audio-control {
-  margin-top: var(--page-gutter);
-  margin-bottom: calc(-1 * var(--page-gutter));
-}
-
-.audio-control-jeu {
-  cursor: pointer;
-  position: absolute;
-  top: 75px;
-  left: 0px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
-  z-index: 100;
-}
-
-.audio-control-jeu:hover {
-  transform: scale(1.1);
-
-}
-
 .audio-icon {
   height: 35px;
   width: auto;
@@ -95,26 +80,6 @@
 .audio-icon.muted {
   opacity: 0.4;
   filter: grayscale(100%);
-}
-
-.chrono-container {
-  position: absolute;
-  top: 10px;
-  left: calc(var(--page-gutter) - 31px); /* -31px: the scaled badge's own offset */
-  z-index: 100;
-  transform: scale(0.6);
-  transform-origin: top-left;
-}
-
-.btn-abandon {
-  position: absolute;
-  top: 20px;
-  right: var(--page-gutter);
-  width: 30px;
-  height: auto;
-  z-index: 100;
-  cursor: pointer;
-  transition: transform 0.2s;
 }
 
 .quit-modal-overlay {
@@ -174,10 +139,6 @@
 .btn-oui:hover,
 .btn-non:hover {
   transform: scale(1.05);
-}
-
-.btn-abandon:hover {
-  transform: scale(1.1);
 }
 
 .cards-scroll {
@@ -1487,34 +1448,6 @@
 }
 
 
-/* Bouton historique */
-.btn-history {
-    position: fixed;
-    top: 170px;
-    width: 20px;
-    height: 20px;
-    left: calc(var(--page-gutter, 24px) + 21px); /* 20px-wide box, label (~62px) overflows centered */
-    background: none;
-    border: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-    z-index: 1000;
-}
-.history-icon {
-  font-size: 32px;
-}
-
-.history-text {
-  font-size: 12px;
-  color: #d4af37;
-  text-align: center;
-  line-height: 1.2;
-}
-
 .history-numbers-list {
   list-style: none;
   padding: 0;
@@ -1539,10 +1472,6 @@
   align-items: center;
   gap: 15px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.btn-history:hover {
-    transform: scale(1.05);
 }
 
 /* Overlay de la modale historique */
@@ -1860,64 +1789,219 @@
   opacity: 1;
 }
 
-.password-victory-panel {
+/* ---------- Game HUD: timer, journal, feedback, answer, sound, quit ---------- */
+.game-hud {
   position: fixed;
-  top: 20px;
-  right: 5%;
-  z-index: 9999;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  box-sizing: border-box;
+  padding: 12px var(--page-gutter);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "left msg answer tools";
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(rgba(8, 8, 12, 0.94), rgba(8, 8, 12, 0.78));
+  border-bottom: 1px solid rgba(0, 212, 255, 0.25);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.hud-left,
+.hud-tools {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-left { grid-area: left; gap: 12px; }
+.hud-feedback { grid-area: msg; display: flex; justify-content: center; min-width: 0; }
+.hud-answer { grid-area: answer; }
+.hud-tools {
+  grid-area: tools;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Timer: the shared badge, compacted to the HUD control height */
+.game-hud .chrono-badge {
+  margin: 0;
+  height: var(--hud-ctl);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  animation: none;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+}
+
+.hud-btn {
+  position: relative;
+  height: var(--hud-ctl);
+  min-width: var(--hud-ctl);
+  box-sizing: border-box;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8e8e8;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.hud-btn:hover,
+.hud-btn:focus-visible {
+  border-color: var(--color-accent);
+  background: rgba(0, 212, 255, 0.12);
+  color: #fff;
+  outline: none;
+}
+
+.hud-btn img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.hud-btn .audio-icon {
+  height: 22px;
+  filter: none;
+}
+
+.hud-btn .audio-icon.muted {
+  opacity: 0.4;
+  filter: grayscale(100%);
+}
+
+.hud-btn.hud-quit:hover,
+.hud-btn.hud-quit:focus-visible {
+  border-color: var(--color-warning);
+  background: rgba(255, 152, 0, 0.15);
+}
+
+.hud-history { padding: 0 12px; }
+.hud-history svg { width: 20px; height: 20px; flex: none; }
+
+.hud-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  background: var(--color-accent);
+  color: #0b1a1f;
+  border-radius: 9px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* Answer: input capsule while playing, call to action once the game is complete */
+.password-victory-panel {
+  display: flex;
+  align-items: center;
+  height: var(--hud-ctl);
 }
 
 .password-input-group {
   display: flex;
-  gap: 5px;
+  gap: 6px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 4px;
   background: rgba(0, 0, 0, 0.8);
-  padding: 10px;
-  border-radius: 5px;
-  border: 2px solid #fff;
+  border: 1px solid rgba(0, 212, 255, 0.6);
+  border-radius: 10px;
+}
+
+.password-input-group:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.35);
 }
 
 .password-input-group input {
-  padding: 8px 12px;
-  border-radius: 3px;
-  border: 1px solid #ccc;
+  width: 210px;
+  min-width: 0;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
   outline: none;
   font-size: 14px;
-  width: 210px;
-  min-width: 210px;
 }
+
+.password-input-group input::placeholder { color: rgba(255, 255, 255, 0.5); }
 
 .password-submit-btn {
-  background: #4caf50;
-  color: white;
+  width: 32px;
+  padding: 0;
+  background: var(--color-accent);
+  color: #0b1a1f;
   border: none;
-  padding: 5px 15px;
-  border-radius: 3px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: bold;
+  transition: filter 0.2s;
 }
+
+.password-submit-btn:hover { filter: brightness(1.15); }
 
 .btn-finish-game {
-  color: white;
-  padding: 10px;
-  border-radius: 5px;
-  font-weight: bold;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  background: linear-gradient(135deg, var(--color-accent), #00a19a);
+  color: #0b1a1f;
   border: none;
+  border-radius: 10px;
   font-size: 14px;
-}
-
-.btn-finish-game.enabled {
-  background: blue;
+  font-weight: 700;
   cursor: pointer;
-  opacity: 1;
+  animation: finish-glow 2s ease-in-out infinite;
+  transition: transform 0.2s;
 }
 
-.btn-finish-game.disabled {
-  background: gray;
-  cursor: not-allowed;
-  opacity: 0.5;
+.btn-finish-game:hover { transform: scale(1.04); }
+.btn-finish-icon { width: 18px; height: 18px; }
+
+@keyframes finish-glow {
+  0%, 100% { box-shadow: 0 0 6px rgba(0, 212, 255, 0.35); }
+  50% { box-shadow: 0 0 18px rgba(0, 212, 255, 0.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-finish-game { animation: none; }
+}
+
+/* Medium windows: journal button keeps only its icon */
+@media (max-width: 1100px) {
+  .hud-history-label { display: none; }
+  .hud-history { padding: 0; width: var(--hud-ctl); }
+}
+
+/* Narrow windows: the answer moves to a second row */
+@media (max-width: 900px) {
+  .game-hud {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "left msg tools"
+      "answer answer answer";
+  }
+  .hud-answer { justify-self: end; }
 }
