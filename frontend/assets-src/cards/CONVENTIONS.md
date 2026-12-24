@@ -190,7 +190,9 @@ vont de 523 à 1622 px, la plupart autour de 805 px.
 
 - **Police des chaînes à déchiffrer** (post-it des rotors, clés, messages
   chiffrés) : **FreeMono Bold**, police à chasse fixe. Le zoom HTML des post-it
-  (`.postit-zoom`) utilise la même, avec Courier New en repli.
+  (`.postit-zoom`) utilise la même, embarquée dans le jeu
+  (`src/assets/fonts/`, licence GPL avec exception pour les polices), avec
+  Courier New en repli.
 - **Police du texte courant (énoncés, légendes)** : À DÉCIDER, une seule
   famille libre de droits : `__________`.
 - **Tailles** : À DÉCIDER, un barème par type :
