@@ -1,8 +1,8 @@
 # Conventions pour les sources des cartes (Gimp)
 
-Les fichiers `.xcf` de ce dossier sont les **sources** des images de
-`frontend/src/assets/cards/`. Les PNG exportés sont des produits dérivés :
-on ne les retouche jamais directement.
+Les fichiers `.xcf` de ce dossier sont les **sources** des images des cartes.
+Les PNG exportés (`card-NNN.png`), qui sont lus par le jeu, en sont des produits
+dérivés : on ne les retouche jamais directement.
 
 > Les valeurs marquées **À DÉCIDER** sont des propositions à valider avant de
 > produire la première carte. Une fois fixées, les consigner ici.
@@ -64,6 +64,11 @@ Les positions des marqueurs et les dépendances de chaque carte sont dans
 ```yaml
 defaults:
   size: [800, 800]       # taille standard des images de carte, en pixels
+  malus:                 # valeurs par défaut des cartes pénalité
+    penalty: 5           # minutes
+    message:
+      fr: "Erreur : vous perdez {penalty} min."
+      en: "Error: you lose {penalty} min."
 
 cards:
   - id: 26
@@ -71,8 +76,33 @@ cards:
     needs: [23]          # cartes requises, affichées dans le header (sans position)
     markers:             # points cliquables, positionnés sur l'illustration
       - id: 37           # carte ouverte par le marqueur
-        type: clue       # scene | clue | malus : nature de la carte cible
-        pos: [698, 461]  # pixels, relevés dans Gimp
+        type: scene      # scene | clue | malus : nature de la carte cible
+        pos: [342, 649]  # pixels, relevés dans Gimp
+  - id: 4
+    markers:
+      - id: 50
+        type: clue
+        hidden: true     # aucun dessin : l'indice fait partie de l'énigme
+        pos: [467, 534]
+  - id: 13
+    needs: [78]
+    markers:
+      - id: 11
+        type: clue
+        free: true       # non verrouillé par les `needs` de la carte
+        pos: [169, 532]
+  - id: 11
+    markers:
+      - prop: rotor-2    # objet à agrandir, pas une carte
+        type: prop
+        pos: [220, 394]
+  - id: 59
+    label: "58-91"       # numéro affiché au joueur
+    merge: [58, 91]      # carte obtenue en fusionnant ces deux cartes
+  - id: 2
+    type: malus          # carte pénalité : pas d'image, rendue en HTML
+    # penalty: 10        # (facultatif) minutes, sinon defaults.malus.penalty
+    # message: {fr: "…", en: "…"}   # (facultatif) sinon defaults.malus.message
 ```
 
 - `size` est la taille du PNG tel qu'exporté : `defaults.size` (800×800) pour
@@ -80,15 +110,30 @@ cards:
   celle du fichier : si l'image est réexportée à une autre taille, le test échoue
   tant que les positions n'ont pas été relevées à nouveau. Les cartes sans image
   (pénalité) n'en ont pas.
-- `needs` n'a pas de position : seules les cartes requises sont listées.
+- `needs` n'a pas de position : seules les cartes requises sont listées. Tant
+  qu'elles ne sont pas obtenues, **les marqueurs de la carte sont verrouillés**
+  (sauf ceux marqués `free: true`). Une carte fusionnée compte pour ses deux
+  moitiés : avoir la 59 satisfait un `needs` sur 58 ou sur 91.
 - `pos` est le centre du marqueur, en **pixels de l'image exportée**, depuis le
   coin haut gauche : c'est la valeur affichée par Gimp sous le curseur. Le jeu la
   convertit en fraction de l'image (`pos / size`), donc la résolution d'affichage
   n'a aucune importance.
 - Règle d'or : **ne pas redimensionner l'image après avoir relevé les positions**.
   Si on change la taille d'export, il faut relever à nouveau.
-- Le `type` d'un marqueur doit correspondre au type de la carte cible
-  (`src/game/cardKinds.js`).
+- Tous les marqueurs ont le **même aspect**, quelle que soit la carte cible :
+  une couleur différente trahirait les cartes pénalité. Le `type` ne sert qu'à la
+  logique (un test vérifie qu'un marqueur est `malus` exactement quand sa cible
+  est une carte `malus`).
+- `hidden: true` : pas de pastille, seulement la lueur au survol (un nombre qui
+  fait partie de l'énigme, comme sur la carte 4).
+- `prop` : un objet de la scène qu'on peut agrandir (post-it des rotors). Il
+  reste **dans l'image** ; le marqueur est invisible et ouvre un zoom généré en
+  HTML (`src/game/props.js`), dont le texte vient du code (le câblage des rotors
+  de l'Enigma), jamais d'une image.
+- `label` : numéro montré au joueur quand il diffère de l'identifiant (59 → « 58-91 »).
+- `type: malus` sur une carte : pas d'image ; carte rouge avec le message
+  `defaults.malus.message` (ou le sien) dans la langue de la partie, et la
+  pénalité en minutes de `defaults.malus.penalty` (ou la sienne).
 
 ## 2. Fichiers et nommage
 
@@ -102,8 +147,8 @@ cards:
   est `card-back.png`.
 - Dans le YAML, l'identifiant reste un entier ; le nom du fichier se construit à
   partir de lui (`card-` + id sur 3 chiffres + `.png`), à un seul endroit du code.
-- Les fichiers qui ne sont pas des cartes (illustrations de jeu, rotors, etc.)
-  ne suivent pas cette règle.
+- Les fichiers qui ne sont pas des cartes (illustrations de jeu, etc.) ne suivent
+  pas cette règle. Les post-it des rotors ne sont plus des images : voir `prop`.
 
 ## 3. Calques
 
@@ -184,9 +229,9 @@ l'illustration. Restent les marqueurs HTML, qui se superposent à l'image :
 
 ## 8. Stockage des sources
 
-- Les `.xcf` pèsent plusieurs Mo : utiliser **Git LFS** pour
-  `frontend/assets-src/**/*.xcf` si la collection dépasse quelques dizaines de
-  fichiers.
+- Les `.xcf` pèsent plusieurs Mo : ils passent par **Git LFS**
+  (`frontend/assets-src/**/*.xcf`, règle dans `.gitattributes`). Il faut
+  `git-lfs` installé avant de commiter.
 - Ne jamais garder les sources uniquement sur un poste personnel : tout `.xcf`
   utilisé pour produire un PNG du jeu doit être dans le dépôt.
 - Noter l'origine de chaque fond (photo de stock, génération IA, création)
@@ -208,7 +253,7 @@ l'illustration. Restent les marqueurs HTML, qui se superposent à l'image :
 - [ ] Nommage des fichiers et des calques conforme
 - [ ] Texte en calques texte, police et tailles du barème
 - [ ] Cases barrées et cases vertes absentes de l'image
-- [ ] Marqueurs et cartes requises renseignés dans `cards.yml`
+- [ ] Marqueurs et cartes requises renseignés dans `cards.yml` (types cohérents avec les cartes cibles)
 - [ ] Image carrée 800×800 (ou taille déclarée dans `cards.yml`), sans bandeau ni marge ajoutés
 - [ ] Aucune information utile sous un marqueur ni dans la marge de 3 %
 - [ ] Format et poids respectés
