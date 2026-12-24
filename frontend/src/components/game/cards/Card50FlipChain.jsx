@@ -34,32 +34,14 @@ function Card50FlipChain({
       {isFlipped50 && <CardMarkers cardId={50} />}
       {isFlipped50 && (
         <button
-          className="btn-morse-help"
+          className="btn-open-keypad btn-open-keypad--morse"
+          title="Ouvrir le clavier Morse"
+          aria-label="Ouvrir le clavier Morse"
           onClick={(e) => {
             e.stopPropagation();
             setShowMorseHelp(true);
           }}
-          title="Ouvrir le clavier Morse"
-          style={{
-            position: "absolute",
-            top: "60px",
-            right: "10px",
-            background: "rgba(0,0,0,0.8)",
-            border: "2px solid #fff",
-            borderRadius: "50%",
-            width: "40px",
-            height: "40px",
-            cursor: "pointer",
-            fontSize: "20px",
-            zIndex: 999,
-            color: "white",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          ⌨️
-        </button>
+        ></button>
       )}
     </GameCard>
   );
