@@ -1,7 +1,8 @@
+import moonImage from "../assets/lune-telephone.png";
 import React, { useState, useRef, useEffect } from "react";
 import "../styles/PhoneModal.css";
 import audioTelephone from "../assets/audio/audio-telephone.mp3"; 
-const PhoneModal = ({ onClose, onVerify, getCardImage, isMuted }) => { 
+const PhoneModal = ({ onClose, onVerify, isMuted }) => { 
   const [inputValue, setInputValue] = useState("");
   const [tempLetter, setTempLetter] = useState("");
   const [lastKey, setLastKey] = useState(null);
@@ -104,7 +105,7 @@ const PhoneModal = ({ onClose, onVerify, getCardImage, isMuted }) => {
             <p>888444833</p>
           </div>
           <div className="hint-image" onClick={replaySound} style={{cursor: 'pointer'}} title="Rejouer le son">
-            <img src={getCardImage("lune-telephone.png")} alt="Lune" />
+            <img src={moonImage} alt="Lune" />
           </div>
         </div>
 

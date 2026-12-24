@@ -1,5 +1,5 @@
 import CardNeeds from "../CardNeeds";
-import { getCardImage } from "../../../utils/cardImages";
+import { getCardFront } from "../../../utils/cardImages";
 import { cardClassName } from "../../../game/cardKinds";
 
 function Card58DragDrop({
@@ -47,7 +47,7 @@ function Card58DragDrop({
               <span className="card-no">58</span>
             </div>
             <div className="card-face front">
-              <img src={getCardImage("card58-front.png")} alt="Face carte 58" />
+              <img src={getCardFront(58)} alt="Face carte 58" />
               <CardNeeds cardId={58} />
             </div>
           </div>
@@ -79,7 +79,7 @@ function Card58DragDrop({
               <span className="card-no">91</span>
             </div>
             <div className="card-face front">
-              <img src={getCardImage("card91-front.png")} alt="Face carte 91" />
+              <img src={getCardFront(91)} alt="Face carte 91" />
             </div>
           </div>
           {isFlipped91 && (

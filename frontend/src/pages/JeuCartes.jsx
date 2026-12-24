@@ -14,7 +14,6 @@ import HistoryModal, { HistoryZoomModal } from "../components/game/HistoryModal"
 import GameHeader from "../components/game/GameHeader";
 import PasswordVictoryPanel from "../components/game/PasswordVictoryPanel";
 import GameBoard from "../components/game/GameBoard";
-import { getCardImage } from "../utils/cardImages";
 import { GameContext } from "../game/GameContext";
 import PostItZoom from "../components/game/PostItZoom";
 import { getNeeds, isMalus, mergedInto } from "../game/cardsMeta";
@@ -596,7 +595,6 @@ function JeuCartes() {
         hasCard78={hasCard78}
         setShowPhone={setShowPhone}
         setShowMorseHelp={setShowMorseHelp}
-        getCardImage={getCardImage}
       />
 
       {zoomedProp && <PostItZoom name={zoomedProp} onClose={() => setZoomedProp(null)} />}
@@ -617,7 +615,6 @@ function JeuCartes() {
         <PhoneModal
           onClose={() => setShowPhone(false)}
           onVerify={handlePhoneVerify}
-          getCardImage={getCardImage}
           isMuted={isMuted}
         />
       )}

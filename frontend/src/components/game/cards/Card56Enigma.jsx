@@ -1,6 +1,6 @@
 import CardMarkers from "../CardMarkers";
 import CardNeeds from "../CardNeeds";
-import { getCardImage } from "../../../utils/cardImages";
+import { getCardFront } from "../../../utils/cardImages";
 import { cardClassName } from "../../../game/cardKinds";
 
 function Card56Enigma({
@@ -29,7 +29,7 @@ function Card56Enigma({
           <span className="card-no">56</span>
         </div>
         <div className="card-face front">
-          <img src={getCardImage("card56-front.png")} alt="Face carte 56" />
+          <img src={getCardFront(56)} alt="Face carte 56" />
           <CardNeeds cardId={56} />
           {isFlipped56 && <CardMarkers cardId={56} />}
         </div>

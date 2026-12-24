@@ -229,7 +229,6 @@ function GameBoard({
   hasCard78,
   setShowPhone,
   setShowMorseHelp,
-  getCardImage,
 }) {
   return (
       <div className="cards-scroll">
@@ -291,7 +290,7 @@ function GameBoard({
                 </div>
                 <div className="card-face front">
                   <img
-                    src={getCardImage("card37-front.png")}
+                    src={getCardFront(37)}
                     alt="Face carte 37"
                   />
                   {/* Hotspots pour votre partie */}
@@ -400,7 +399,7 @@ function GameBoard({
                   <span className="card-no">16</span>
                 </div>
                 <div className="card-face front">
-                  <img src={getCardImage("card16-front.png")} alt="Face 16" />
+                  <img src={getCardFront(16)} alt="Face 16" />
 
                   {/*  HOTSPOTS */}
                   {isFlipped16 && (
@@ -464,7 +463,7 @@ function GameBoard({
                 </div>
                 <div className="card-face front">
                   <img
-                    src={getCardImage("card76-front.png")}
+                    src={getCardFront(76)}
                     alt="Face carte 76"
                   />
                   {isFlipped76 && (
@@ -692,7 +691,7 @@ function GameBoard({
                 </div>
                 <div className="card-face front">
                   <img
-                    src={getCardImage("card11-front.png")}
+                    src={getCardFront(11)}
                     alt="Face carte 11"
                   />
 
@@ -774,7 +773,7 @@ function GameBoard({
                   <span className="card-no">45</span>
                 </div>
                 <div className="card-face front">
-                  <img src={getCardImage("card45-front.png")} alt="Face 45" />
+                  <img src={getCardFront(45)} alt="Face 45" />
 
                   {isFlipped45 && (
                     <>
@@ -871,7 +870,7 @@ function GameBoard({
                 </div>
                 <div className="card-face front">
                   <img
-                    src={getCardImage("card62-front.png")}
+                    src={getCardFront(62)}
                     alt="Face carte 62"
                   />
                 </div>
@@ -980,7 +979,7 @@ function GameBoard({
                 </div>
                 <div className="card-face front">
                   <img
-                    src={getCardImage("card31-front.png")}
+                    src={getCardFront(31)}
                     alt="Face carte 31"
                   />
                   <CardNeeds cardId={31} />
@@ -1037,7 +1036,7 @@ function GameBoard({
                 </div>
                 <div className="card-face front">
                   <img
-                    src={getCardImage("card21-front.png")}
+                    src={getCardFront(21)}
                     alt="Face carte 21"
                   />
 
@@ -1216,7 +1215,7 @@ function GameBoard({
                 </div>
                 <div className="card-face front">
                   <img
-                    src={getCardImage("card88-front.png")}
+                    src={getCardFront(88)}
                     alt="Face carte 88"
                   />
                   {/* INFO-BULLE carte nécessités */}

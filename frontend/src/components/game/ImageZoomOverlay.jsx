@@ -1,4 +1,4 @@
-import { getCardImage } from "../../utils/cardImages";
+import { getCardFront } from "../../utils/cardImages";
 
 function ImageZoomOverlay({ imageSrc, alt = "Zoom", onClose }) {
   if (!imageSrc) return null;
@@ -20,7 +20,7 @@ export function HistoryZoomOverlay({ cardId, onClose }) {
 
   return (
     <ImageZoomOverlay
-      imageSrc={getCardImage(`card${cardId}-front.png`)}
+      imageSrc={getCardFront(cardId)}
       alt={`Carte ${cardId}`}
       onClose={onClose}
     />
