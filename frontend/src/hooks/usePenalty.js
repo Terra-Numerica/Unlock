@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import socket from "../socket";
+import { malusPenalty } from "../game/cardsMeta";
 
 export function usePenalty({
   roomId,
@@ -9,27 +10,32 @@ export function usePenalty({
   setTemps,
   triggerAlert,
 }) {
-  const handleMalus = useCallback(() => {
-    socket.emit("trigger-malus", roomId);
-  }, [roomId]);
+  const handleMalus = useCallback(
+    (minutes) => {
+      socket.emit("trigger-malus", roomId, minutes);
+    },
+    [roomId],
+  );
 
   const handlePenaltySequence = useCallback(
-    (setIsFlipped, setShowCard) => {
+    (setIsFlipped, setShowCard, minutes) => {
       setTimeout(() => {
         setIsFlipped(true);
       }, 150);
 
       setTimeout(() => {
         if (roomId) {
-          handleMalus();
+          handleMalus(minutes);
         } else {
-          setTemps((prev) => Math.max(0, prev - 300));
+          setTemps((prev) => Math.max(0, prev - minutes * 60));
         }
 
         setShowCard(false);
         setIsFlipped(false);
         triggerAlert(
-          currentLang === "fr" ? "Erreur : -5 minutes !" : "Error: -5 minutes!",
+          currentLang === "fr"
+            ? `Erreur : -${minutes} minutes !`
+            : `Error: -${minutes} minutes!`,
         );
       }, 2500);
     },
@@ -48,7 +54,7 @@ export function usePenalty({
       }
       setVisitedCards((prev) => [...prev, cardId]);
       setShow(true);
-      handlePenaltySequence(setIsFlipped, setShow);
+      handlePenaltySequence(setIsFlipped, setShow, malusPenalty(Number(cardId)));
     },
     [
       visitedCards,

@@ -1,6 +1,14 @@
-import { getCardImage } from "../../utils/cardImages";
 import { cardClassName, MALUS_CARD_IDS } from "../../game/cardKinds";
+import { malusMessage } from "../../game/cardsMeta";
+import { useGame } from "../../game/GameContext";
 
+/** Face of a penalty card: no picture, the message of cards.yml. */
+export function MalusMessage({ id }) {
+  const { lang } = useGame();
+  return <p className="malus-message">{malusMessage(id, lang)}</p>;
+}
+
+// A penalty card has no picture: a red card with the message of cards.yml
 function MalusCard({ id, visible, flipped, minimizedCards }) {
   if (!visible || minimizedCards.includes(id)) return null;
 
@@ -11,7 +19,7 @@ function MalusCard({ id, visible, flipped, minimizedCards }) {
           <span className="card-no">{id}</span>
         </div>
         <div className="card-face front">
-          <img src={getCardImage(`card${id}-front.png`)} alt={`Face ${id}`} />
+          <MalusMessage id={id} />
         </div>
       </div>
     </div>

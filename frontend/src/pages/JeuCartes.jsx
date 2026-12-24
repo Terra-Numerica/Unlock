@@ -380,7 +380,7 @@ function JeuCartes() {
         t={t}
       />
 
-      <GameContext.Provider value={{ openCard, openProp: setZoomedProp, hasCard, lockFor }}>
+      <GameContext.Provider value={{ lang: currentLang, openCard, openProp: setZoomedProp, hasCard, lockFor }}>
       <GameBoard
         showCard1={showCard1}
         isFlipped1={isFlipped1}

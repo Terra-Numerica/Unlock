@@ -65,3 +65,10 @@ export function mergedInto(id) {
 export function malusPenalty(id) {
   return getCardMeta(id)?.penalty ?? DEFAULTS.malus?.penalty ?? 5;
 }
+
+/** Message of a penalty card in a language ("fr" | "en"): its own, else the default, {penalty} replaced. */
+export function malusMessage(id, lang = "fr") {
+  const messages = getCardMeta(id)?.message ?? DEFAULTS.malus?.message ?? {};
+  const template = messages[lang] ?? messages.fr ?? "";
+  return template.replaceAll("{penalty}", String(malusPenalty(id)));
+}

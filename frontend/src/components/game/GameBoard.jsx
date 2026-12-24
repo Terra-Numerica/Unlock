@@ -1,5 +1,5 @@
 import GameCard from "./GameCard";
-import MalusCard from "./MalusCard";
+import MalusCard, { MalusMessage } from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
 import ImageZoomOverlay from "./ImageZoomOverlay";
 import Card1Start from "./cards/Card1Start";
@@ -331,7 +331,7 @@ function GameBoard({
 
       </div>
       <div className="card-face front">
-        <img src={getCardImage("card39-front.png")} alt="Face 39" />
+        <MalusMessage id={39} />
 
       </div>
     </div>
@@ -555,10 +555,7 @@ function GameBoard({
                   <span className="card-no">6</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card6-front.png")}
-                    alt="Face carte 6"
-                  />
+                  <MalusMessage id={6} />
                 </div>
               </div>
               {isFlipped6 && (
@@ -592,10 +589,7 @@ function GameBoard({
                   <span className="card-no">7</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card7-front.png")}
-                    alt="Face carte 7"
-                  />
+                  <MalusMessage id={7} />
                 </div>
               </div>
               {isFlipped7 && (
@@ -629,10 +623,7 @@ function GameBoard({
                   <span className="card-no">8</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card8-front.png")}
-                    alt="Face carte 8"
-                  />
+                  <MalusMessage id={8} />
                 </div>
               </div>
               {isFlipped8 && (
@@ -666,10 +657,7 @@ function GameBoard({
                   <span className="card-no">90</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card90-front.png")}
-                    alt="Face carte 90"
-                  />
+                  <MalusMessage id={90} />
                 </div>
               </div>
               {isFlipped90 && (
@@ -851,10 +839,7 @@ function GameBoard({
                   <span className="card-no">61</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card61-front.png")}
-                    alt="Face carte 61"
-                  />
+                  <MalusMessage id={61} />
                 </div>
               </div>
               {isFlipped61 && (
@@ -921,10 +906,7 @@ function GameBoard({
                   <span className="card-no">63</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card63-front.png")}
-                    alt="Face carte 63"
-                  />
+                  <MalusMessage id={63} />
                 </div>
               </div>
               {isFlipped63 && (
@@ -956,10 +938,7 @@ function GameBoard({
                   <span className="card-no">64</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card64-front.png")}
-                    alt="Face carte 64"
-                  />
+                  <MalusMessage id={64} />
                 </div>
               </div>
               {isFlipped64 && (
@@ -1115,10 +1094,7 @@ function GameBoard({
                   <span className="card-no">2</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card2-front.png")}
-                    alt="Face carte 2"
-                  />
+                  <MalusMessage id={2} />
                 </div>
               </div>
               {isFlipped2 && (
@@ -1151,10 +1127,7 @@ function GameBoard({
                   <span className="card-no">3</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card3-front.png")}
-                    alt="Face carte 3"
-                  />
+                  <MalusMessage id={3} />
                 </div>
               </div>
               {isFlipped3 && (
@@ -1301,10 +1274,7 @@ function GameBoard({
                   <span className="card-no">85</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card85-front.png")}
-                    alt="Face carte 85"
-                  />
+                  <MalusMessage id={85} />
                 </div>
               </div>
               {isFlipped85 && (
@@ -1339,10 +1309,7 @@ function GameBoard({
                   <span className="card-no">84</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card84-front.png")}
-                    alt="Face carte 84"
-                  />
+                  <MalusMessage id={84} />
                 </div>
               </div>
               {isFlipped84 && (
@@ -1377,10 +1344,7 @@ function GameBoard({
                   <span className="card-no">44</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card44-front.png")}
-                    alt="Face carte 44"
-                  />
+                  <MalusMessage id={44} />
                 </div>
               </div>
               {isFlipped44 && (
@@ -1433,10 +1397,7 @@ function GameBoard({
                   <span className="card-no">93</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card93-front.png")}
-                    alt="Face carte 93"
-                  />
+                  <MalusMessage id={93} />
                 </div>
               </div>
               {isFlipped93 && (
@@ -1481,10 +1442,7 @@ function GameBoard({
                   <span className="card-no">94</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card94-front.png")}
-                    alt="Face carte 94"
-                  />
+                  <MalusMessage id={94} />
                 </div>
               </div>
               {isFlipped94 && (
@@ -1518,10 +1476,7 @@ function GameBoard({
                   <span className="card-no">95</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card95-front.png")}
-                    alt="Face carte 95"
-                  />
+                  <MalusMessage id={95} />
                 </div>
               </div>
               {isFlipped95 && (
@@ -1554,10 +1509,7 @@ function GameBoard({
                   <span className="card-no">5</span>
                 </div>
                 <div className="card-face front">
-                  <img
-                    src={getCardImage("card5-front.png")}
-                    alt="Face carte 5"
-                  />
+                  <MalusMessage id={5} />
                 </div>
               </div>
               {isFlipped5 && (
