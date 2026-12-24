@@ -632,7 +632,8 @@
   outline: none;
 }
 
-.mini-card img {
+.mini-card img,
+.mini-card .card-picture--malus {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1043,6 +1044,34 @@
   to {
     opacity: 1;
   }
+}
+
+/* Penalty card in the lists: a red square with its message (no picture) */
+.card-picture--malus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  padding: 6%;
+  text-align: center;
+  color: #fff;
+  font: 700 13px / 1.25 "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(180deg, #b3141b, #7d0d12);
+}
+
+.card-picture--compact {
+  font-size: 12px;
+}
+
+.history-zoomed-image.card-picture--malus {
+  width: min(80vw, 420px);
+  font-size: clamp(18px, 4vw, 32px);
+}
+
+.history-card-thumbnail.card-picture--malus {
+  width: 80px;
+  font-size: 11px;
 }
 
 /* Miniature de la carte */

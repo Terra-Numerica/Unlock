@@ -342,6 +342,9 @@ function JeuCartes() {
   };
 
   return (
+    <GameContext.Provider
+      value={{ lang: currentLang, openCard, openProp: setZoomedProp, hasCard, lockFor }}
+    >
     <div className="app">
       <GameHeader
         temps={temps}
@@ -380,7 +383,6 @@ function JeuCartes() {
         t={t}
       />
 
-      <GameContext.Provider value={{ lang: currentLang, openCard, openProp: setZoomedProp, hasCard, lockFor }}>
       <GameBoard
         showCard1={showCard1}
         isFlipped1={isFlipped1}
@@ -596,7 +598,6 @@ function JeuCartes() {
         setShowMorseHelp={setShowMorseHelp}
         getCardImage={getCardImage}
       />
-      </GameContext.Provider>
 
       {zoomedProp && <PostItZoom name={zoomedProp} onClose={() => setZoomedProp(null)} />}
 
@@ -627,6 +628,7 @@ function JeuCartes() {
         />
       )}
     </div>
+    </GameContext.Provider>
   );
 }
 

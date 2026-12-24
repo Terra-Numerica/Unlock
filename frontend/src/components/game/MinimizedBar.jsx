@@ -1,4 +1,5 @@
-import { getCardImage, getCardDisplayId } from "../../utils/cardImages";
+import { getCardDisplayId } from "../../utils/cardImages";
+import CardPicture from "./CardPicture";
 
 // Cards the player put aside with the reduce button: a reversible tray (click = back on the board).
 // Cards removed by the game itself go to the history modal instead.
@@ -18,7 +19,7 @@ function MinimizedBar({ minimizedCards, onRestore }) {
             title={`Remettre la carte ${getCardDisplayId(id)} sur le plateau`}
             aria-label={`Remettre la carte ${getCardDisplayId(id)} sur le plateau`}
           >
-            <img src={getCardImage(`card${id}-front.png`)} alt="" />
+            <CardPicture id={id} alt="" compact />
             <span className="mini-card-id">{getCardDisplayId(id)}</span>
             <span className="mini-card-plus" aria-hidden="true">+</span>
           </button>

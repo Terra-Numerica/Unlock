@@ -1,4 +1,5 @@
-import { getCardImage, getCardDisplayId } from "../../utils/cardImages";
+import { getCardDisplayId } from "../../utils/cardImages";
+import CardPicture from "./CardPicture";
 
 function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
   if (!show) return null;
@@ -23,8 +24,8 @@ function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
             <ul className="history-numbers-list">
               {deletedCards.map((cardId, index) => (
                 <li key={index} className="history-number-item">
-                  <img
-                    src={getCardImage(`card${cardId}-front.png`)}
+                  <CardPicture
+                    id={cardId}
                     alt={`Carte ${getCardDisplayId(cardId)}`}
                     className="history-card-thumbnail"
                     onClick={(e) => {
@@ -57,8 +58,8 @@ export function HistoryZoomModal({ cardId, onClose }) {
         <button className="history-zoom-close" onClick={onClose}>
           ×
         </button>
-        <img
-          src={getCardImage(`card${cardId}-front.png`)}
+        <CardPicture
+          id={cardId}
           alt={`Carte ${getCardDisplayId(cardId)}`}
           className="history-zoomed-image"
         />
