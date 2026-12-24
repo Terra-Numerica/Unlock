@@ -6,3 +6,6 @@ dist
 
 # Old rotor zooms, replaced by PostItZoom (kept locally for reference)
 frontend/assets-src/props/
+
+# Solution of the game: not for the public repository
+walkthrough.md
