@@ -7,12 +7,8 @@ function Card1Start({
   minimizedCards,
   handleSafeCardClick,
   setIsFlipped1,
-  setShowCard23,
-  setShowCard26,
   setMinimizedCards,
 }) {
-  const OPEN = { 23: setShowCard23, 26: setShowCard26 };
-
   return (
     <GameCard
       id={1}
@@ -24,14 +20,7 @@ function Card1Start({
       }
       onMinimize={() => setMinimizedCards((prev) => [...prev, 1])}
     >
-      {isFlipped1 && (
-        <CardMarkers
-          cardId={1}
-          onOpen={(target) =>
-            handleSafeCardClick(`reveal-${target}`, () => OPEN[target]?.(true))
-          }
-        />
-      )}
+      {isFlipped1 && <CardMarkers cardId={1} />}
     </GameCard>
   );
 }

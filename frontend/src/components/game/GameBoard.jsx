@@ -13,27 +13,23 @@ import Card13Enigma from "./cards/Card13Enigma";
 import Card55Info from "./cards/Card55Info";
 import { cardClassName } from "../../game/cardKinds";
 import CardMarkers from "./CardMarkers";
+import CardNeeds from "./CardNeeds";
 import { getCardFront } from "../../utils/cardImages";
 
 function GameBoard({
   showCard1,
-  setShowCard1,
   isFlipped1,
   setIsFlipped1,
   showCard2,
-  setShowCard2,
   isFlipped2,
   setIsFlipped2,
   showCard3,
-  setShowCard3,
   isFlipped3,
   setIsFlipped3,
   showCard4,
-  setShowCard4,
   isFlipped4,
   setIsFlipped4,
   showCard5,
-  setShowCard5,
   isFlipped5,
   setIsFlipped5,
   showCard6,
@@ -49,35 +45,27 @@ function GameBoard({
   isFlipped8,
   setIsFlipped8,
   showCard9,
-  setShowCard9,
   isFlipped9,
   setIsFlipped9,
   showCard11,
   setShowCard11,
   isFlipped11,
-  setIsFlipped11,
   showCard13,
-  setShowCard13,
   isFlipped13,
   setIsFlipped13,
   showCard14,
-  setShowCard14,
   isFlipped14,
   setIsFlipped14,
   showCard16,
-  setShowCard16,
   isFlipped16,
   setIsFlipped16,
   showCard17,
-  setShowCard17,
   isFlipped17,
   setIsFlipped17,
   showCard18,
-  setShowCard18,
   isFlipped18,
   setIsFlipped18,
   showCard21,
-  setShowCard21,
   isFlipped21,
   setIsFlipped21,
   showCard22,
@@ -93,13 +81,11 @@ function GameBoard({
   isFlipped26,
   setIsFlipped26,
   showCard31,
-  setShowCard31,
   isFlipped31,
   setIsFlipped31,
   showCard37,
   setShowCard37,
   isFlipped37,
-  setIsFlipped37,
   showCard38,
   setShowCard38,
   isFlipped38,
@@ -129,7 +115,6 @@ function GameBoard({
   isFlipped44,
   setIsFlipped44,
   showCard45,
-  setShowCard45,
   isFlipped45,
   setIsFlipped45,
   showCard49,
@@ -137,15 +122,11 @@ function GameBoard({
   isFlipped49,
   setIsFlipped49,
   showCard50,
-  setShowCard50,
   isFlipped50,
-  setIsFlipped50,
   showCard55,
   setShowCard55,
   isFlipped55,
-  setIsFlipped55,
   showCard56,
-  setShowCard56,
   isFlipped56,
   setIsFlipped56,
   showCard58,
@@ -154,8 +135,6 @@ function GameBoard({
   setIsFlipped58,
   showCard59,
   setShowCard59,
-  isFlipped59,
-  setIsFlipped59,
   showCard61,
   setShowCard61,
   isFlipped61,
@@ -163,7 +142,6 @@ function GameBoard({
   showCard62,
   setShowCard62,
   isFlipped62,
-  setIsFlipped62,
   showCard63,
   setShowCard63,
   isFlipped63,
@@ -173,23 +151,18 @@ function GameBoard({
   isFlipped64,
   setIsFlipped64,
   showCard67,
-  setShowCard67,
   isFlipped67,
   setIsFlipped67,
   showCard71,
-  setShowCard71,
   isFlipped71,
   setIsFlipped71,
   showCard74,
-  setShowCard74,
   isFlipped74,
   setIsFlipped74,
   showCard75,
-  setShowCard75,
   isFlipped75,
   setIsFlipped75,
   showCard76,
-  setShowCard76,
   isFlipped76,
   setIsFlipped76,
   showCard77,
@@ -197,7 +170,6 @@ function GameBoard({
   isFlipped77,
   setIsFlipped77,
   showCard78,
-  setShowCard78,
   isFlipped78,
   setIsFlipped78,
   showCard84,
@@ -215,7 +187,6 @@ function GameBoard({
   showCard88,
   setShowCard88,
   isFlipped88,
-  setIsFlipped88,
   showCard90,
   setShowCard90,
   isFlipped90,
@@ -225,25 +196,19 @@ function GameBoard({
   isFlipped91,
   setIsFlipped91,
   showCard93,
-  setShowCard93,
   isFlipped93,
   setIsFlipped93,
   showCard94,
-  setShowCard94,
   isFlipped94,
   setIsFlipped94,
   showCard95,
-  setShowCard95,
   isFlipped95,
   setIsFlipped95,
   showCard96,
-  setShowCard96,
   isFlipped96,
-  setIsFlipped96,
   showCard97,
   setShowCard97,
   isFlipped97,
-  setIsFlipped97,
   minimizedCards,
   setMinimizedCards,
   handleSafeCardClick,
@@ -259,29 +224,11 @@ function GameBoard({
   handleFlip37,
   lock97,
   lock56,
-  lock31,
   lock50,
-  lock88,
   hasCard23,
   hasCard78,
-  hasCard67,
-  hasCard62,
-  hasCard74,
-  hasCard14,
-  hasCard75,
-  hasCard4,
-  hasCard17,
-  hasCard18,
-  hasCard71,
-  hasCard59,
   setShowPhone,
   setShowMorseHelp,
-  showRotorZoom,
-  setShowRotorZoom,
-  showRotor21Zoom,
-  setShowRotor21Zoom,
-  showRotor11Zoom,
-  setShowRotor11Zoom,
   getCardImage,
 }) {
   return (
@@ -350,33 +297,9 @@ function GameBoard({
                   {/* Hotspots pour votre partie */}
                   {isFlipped37 && (
                     <>
-                      <div
-                        className="hotspot hotspot-16"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-16", () =>
-                            setShowCard16(true),
-                          );
-                        }}
-                      />
-                      <div
-                        className="hotspot hotspot-45"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-45", () =>
-                            setShowCard45(true),
-                          );
-                        }}
-                      />
-                      <div
-                        className="hotspot hotspot-76"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-76", () =>
-                            setShowCard76(true),
-                          );
-                        }}
-                      />
+                      <CardMarkers cardId={37} />
+
+
                     </>
                   )}
                 </div>
@@ -482,42 +405,10 @@ function GameBoard({
                   {/*  HOTSPOTS */}
                   {isFlipped16 && (
                     <>
-                      <div
-                        className="hotspot hotspot-58"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-58", () =>
-                            setShowCard58(true),
-                          );
-                        }}
-                      />
-                      <div
-                        className="hotspot hotspot-13"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-13", () =>
-                            setShowCard13(true),
-                          );
-                        }}
-                      />
-                      <div
-                        className="hotspot hotspot-56"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-56", () =>
-                            setShowCard56(true),
-                          );
-                        }}
-                      />
-                      <div
-                        className="hotspot hotspot-78"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-78", () =>
-                            setShowCard78(true),
-                          );
-                        }}
-                      />
+                      <CardMarkers cardId={16} />
+
+
+
                     </>
                   )}
                 </div>
@@ -578,60 +469,15 @@ function GameBoard({
                   />
                   {isFlipped76 && (
                     <>
-                      {/* 74 */}
-                      <div
-                        className="hotspot hotspot-76-74"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-74", () =>
-                            setShowCard74(true),
-                          );
-                        }}
-                      />
+                      <CardMarkers cardId={76} />
 
-                      {/* 31 */}
-                      <div
-                        className="hotspot hotspot-76-31"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-31", () =>
-                            setShowCard31(true),
-                          );
-                        }}
-                      />
 
-                      {/* 21 */}
-                      <div
-                        className="hotspot hotspot-76-21"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-21", () =>
-                            setShowCard21(true),
-                          );
-                        }}
-                      />
 
-                      {/* 14 */}
-                      <div
-                        className="hotspot hotspot-76-14"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-14", () =>
-                            setShowCard14(true),
-                          );
-                        }}
-                      />
 
-                      {/* 75 */}
-                      <div
-                        className="hotspot hotspot-76-75"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-75", () =>
-                            setShowCard75(true),
-                          );
-                        }}
-                      />
+
+
+
+
                     </>
                   )}
                 </div>
@@ -865,25 +711,7 @@ function GameBoard({
 
                   {isFlipped11 && (
                     <>
-                      {/* HOTSPOT POUR LE 67 */}
-                      <div
-                        className="hotspot hotspot-67"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-67", () =>
-                            setShowCard67(true),
-                          );
-                        }}
-                      />
-
-                      {/* HOTSPOT POUR LE POST-IT (ROTOR 2) */}
-                      <div
-                        className="hotspot hotspot-rotor11"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setShowRotor11Zoom(true);
-                        }}
-                      />
+                      <CardMarkers cardId={11} />
                     </>
                   )}
                 </div>
@@ -940,13 +768,6 @@ function GameBoard({
             onMinimize={() => setMinimizedCards((prev) => [...prev, 78])}
           />
 
-          {showRotorZoom && (
-            <ImageZoomOverlay
-              imageSrc={getCardImage("card-rotor3.png")}
-              alt="Rotor en grand"
-              onClose={() => setShowRotorZoom(false)}
-            />
-          )}
 
           {/* ===== CARTE 45 ===== */}
           {showCard45 && !minimizedCards.includes(45) && (
@@ -969,69 +790,7 @@ function GameBoard({
 
                   {isFlipped45 && (
                     <>
-                      {/* Hotspot pour carte 18 (nombre en haut à gauche) */}
-                      <div
-                        className="hotspot hotspot-45-18"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-18", () =>
-                            setShowCard18(true),
-                          );
-                        }}
-                      />
-
-                      {/* Hotspot pour carte 9 (médaillon) */}
-                      <div
-                        className="hotspot hotspot-45-9"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-9", () =>
-                            setShowCard9(true),
-                          );
-                        }}
-                      />
-
-                      {/* Hotspot pour carte 17 (baleine) */}
-                      <div
-                        className="hotspot hotspot-45-17"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-17", () =>
-                            setShowCard17(true),
-                          );
-                        }}
-                      />
-
-                      {/* Hotspot pour carte 91 (lampe - déjà existant) */}
-                      <div
-                        className="hotspot hotspot-91"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-91", () =>
-                            setShowCard91(true),
-                          );
-                        }}
-                      />
-
-                      {/* Hotspot pour carte 71 (déjà existant) */}
-                      <div
-                        className="hotspot hotspot-71"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSafeCardClick("reveal-71", () =>
-                            setShowCard71(true),
-                          );
-                        }}
-                      />
-
-                      {/* Hotspot pour rotor 3 (déjà existant) */}
-                      <div
-                        className="hotspot hotspot-rotor3"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setShowRotorZoom(true);
-                        }}
-                      />
+                      <CardMarkers cardId={45} />
                     </>
                   )}
                 </div>
@@ -1059,27 +818,13 @@ function GameBoard({
             onSafeFlip={() => handleSafeCardClick("card18", () => setIsFlipped18(true))}
             onMinimize={() => setMinimizedCards((prev) => [...prev, 18])}
           />
-          {showCard59 && !minimizedCards.includes(59) && (
-            <div className="card card-static">
-              <div className="card-inner card-inner-static">
-                <img
-                  src={getCardImage("card59-front.png")}
-                  alt="Carte 59"
-                  className="card-static-img"
-                />
-
-                <button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 59]);
-                  }}
-                ></button>
-              </div>
-            </div>
-          )}
+          <GameCard
+            id={59}
+            visible={showCard59}
+            flipped
+            minimized={minimizedCards.includes(59)}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 59])}
+          />
 
           {/* ===== 71 ===== */}
           <GameCard
@@ -1259,11 +1004,7 @@ function GameBoard({
                     src={getCardImage("card31-front.png")}
                     alt="Face carte 31"
                   />
-                  <div className="hotspot hotspot-info">
-                    <span className="tooltip">
-                      Vous avez besoin de la 67 pour résoudre cette énigme
-                    </span>
-                  </div>
+                  <CardNeeds cardId={31} />
                   {isFlipped31 && (
                     <button
                       className="btn-hint-light"
@@ -1278,56 +1019,10 @@ function GameBoard({
                   {/* HOTSPOTS 2 / 3 / 4 / 5 */}
                   {isFlipped31 && (
                     <>
-                      <div
-                        className={`hotspot hotspot-31-2 ${lock31.locked ? "locked" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (lock31.locked) return;
-                          triggerMalusCard("2", setShowCard2, setIsFlipped2);
-                        }}
-                      >
-                        {lock31.locked && (
-                          <span className="tooltip">{lock31.message}</span>
-                        )}
-                      </div>
-                      <div
-                        className={`hotspot hotspot-31-3 ${lock31.locked ? "locked" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (lock31.locked) return;
-                          triggerMalusCard("3", setShowCard3, setIsFlipped3);
-                        }}
-                      >
-                        {lock31.locked && (
-                          <span className="tooltip">{lock31.message}</span>
-                        )}
-                      </div>
-                      <div
-                        className={`hotspot hotspot-31-4 ${lock31.locked ? "locked" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (lock31.locked) return;
-                          handleSafeCardClick("reveal-4", () =>
-                            setShowCard4(true),
-                          );
-                        }}
-                      >
-                        {lock31.locked && (
-                          <span className="tooltip">{lock31.message}</span>
-                        )}
-                      </div>
-                      <div
-                        className={`hotspot hotspot-31-5 ${lock31.locked ? "locked" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (lock31.locked) return;
-                          triggerMalusCard("5", setShowCard5, setIsFlipped5);
-                        }}
-                      >
-                        {lock31.locked && (
-                          <span className="tooltip">{lock31.message}</span>
-                        )}
-                      </div>
+                      <CardMarkers cardId={31} />
+
+
+
                     </>
                   )}
                 </div>
@@ -1368,15 +1063,7 @@ function GameBoard({
                   />
 
                   {/* HOTSPOT POUR LE POST-IT (ROTOR 1) */}
-                  {isFlipped21 && (
-                    <div
-                      className="hotspot hotspot-rotor21"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setShowRotor21Zoom(true);
-                      }}
-                    />
-                  )}
+                  {isFlipped21 && <CardMarkers cardId={21} />}
                 </div>
               </div>
               {isFlipped21 && (
@@ -1393,27 +1080,6 @@ function GameBoard({
             </div>
           )}
 
-          {showRotorZoom && (
-            <ImageZoomOverlay
-              imageSrc={getCardImage("card-rotor3.png")}
-              alt="Rotor en grand"
-              onClose={() => setShowRotorZoom(false)}
-            />
-          )}
-          {showRotor21Zoom && (
-            <ImageZoomOverlay
-              imageSrc={getCardImage("RotorCarte21.png")}
-              alt="Rotor carte 21 en grand"
-              onClose={() => setShowRotor21Zoom(false)}
-            />
-          )}
-          {showRotor11Zoom && (
-            <ImageZoomOverlay
-              imageSrc={getCardImage("RotorCarte11.png")}
-              alt="Rotor carte 11 en grand"
-              onClose={() => setShowRotor11Zoom(false)}
-            />
-          )}
 
           <GameCard
             id={14}
@@ -1523,16 +1189,7 @@ function GameBoard({
                 <div className="card-face front">
                   <img src={getCardFront(4)} alt="Face carte 4" />
 
-                  {isFlipped4 && (
-                    <CardMarkers
-                      cardId={4}
-                      onOpen={(target) =>
-                        handleSafeCardClick(`reveal-${target}`, () =>
-                          target === 50 && setShowCard50(true),
-                        )
-                      }
-                    />
-                  )}
+                  {isFlipped4 && <CardMarkers cardId={4} />}
                 </div>
               </div>
               {isFlipped4 && (
@@ -1590,11 +1247,7 @@ function GameBoard({
                     alt="Face carte 88"
                   />
                   {/* INFO-BULLE carte nécessités */}
-                  <div className="hotspot hotspot-need-88">
-                    <span className="tooltip">
-                      Vous avez besoin de ces cartes pour résoudre l'énigme
-                    </span>
-                  </div>
+                  <CardNeeds cardId={88} />
                   {isFlipped88 && (
                     <button
                       className="btn-hint-light"
@@ -1608,79 +1261,11 @@ function GameBoard({
                   )}
                   {isFlipped88 && (
                     <>
-                      {/* HOTSPOT POUR LE 55 */}
-                      {/*
-                <div
-                  className={`hotspot hotspot-88-55 ${lock88.locked ? "locked" : ""}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (lock88.locked) return;
-                    handleSafeCardClick('reveal-55', () => setShowCard55(true));
-                  }}
-                >
-                  {lock88.locked && (
-                    <span className="tooltip">
-                      {lock88.message}
-                    </span>
-                  )}
-                </div> 
-                */}
+                      <CardMarkers cardId={88} />
 
-                      {/* HOTSPOT POUR LE 96 */}
-                      <div
-                        className={`hotspot hotspot-88-96 ${lock88.locked ? "locked" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (lock88.locked) return;
-                          handleSafeCardClick("reveal-96", () =>
-                            setShowCard96(true),
-                          );
-                        }}
-                      >
-                        {lock88.locked && (
-                          <span className="tooltip">{lock88.message}</span>
-                        )}
-                      </div>
 
-                      {/* HOTSPOT POUR LE 93 */}
-                      <div
-                        className={`hotspot hotspot-88-93 ${lock88.locked ? "locked" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (lock88.locked) return;
-                          triggerMalusCard("93", setShowCard93, setIsFlipped93);
-                        }}
-                      >
-                        {lock88.locked && (
-                          <span className="tooltip">{lock88.message}</span>
-                        )}
-                      </div>
-                      {/* HOTSPOT POUR LE 94 */}
-                      <div
-                        className={`hotspot hotspot-88-94 ${lock88.locked ? "locked" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (lock88.locked) return;
-                          triggerMalusCard("94", setShowCard94, setIsFlipped94);
-                        }}
-                      >
-                        {lock88.locked && (
-                          <span className="tooltip">{lock88.message}</span>
-                        )}
-                      </div>
-                      {/* HOTSPOT POUR LE 95 */}
-                      <div
-                        className={`hotspot hotspot-88-95 ${lock88.locked ? "locked" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (lock88.locked) return;
-                          triggerMalusCard("95", setShowCard95, setIsFlipped95);
-                        }}
-                      >
-                        {lock88.locked && (
-                          <span className="tooltip">{lock88.message}</span>
-                        )}
-                      </div>
+
+
                     </>
                   )}
                 </div>

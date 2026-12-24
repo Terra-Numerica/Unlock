@@ -1,24 +1,15 @@
+import CardMarkers from "../CardMarkers";
 import GameCard from "../GameCard";
-import LockedHotspot from "../LockedHotspot";
 
 function Card26Enigma({
   showCard26,
   isFlipped26,
   minimizedCards,
-  hasCard23,
   handleSafeCardClick,
   setIsFlipped26,
-  setShowCard37,
-  setShowCard87,
-  setIsFlipped87,
-  setShowCard77,
-  setIsFlipped77,
-  setShowCard49,
-  setIsFlipped49,
   setMinimizedCards,
   openHintModal,
   setShowPhone,
-  triggerMalusCard,
 }) {
   return (
     <GameCard
@@ -31,11 +22,6 @@ function Card26Enigma({
       }
       onMinimize={() => setMinimizedCards((prev) => [...prev, 26])}
     >
-      <div className="hotspot hotspot-need-23">
-        <span className="tooltip">
-          Vous avez besoin de la 23 pour résoudre cette énigme
-        </span>
-      </div>
       {isFlipped26 && (
         <button
           className="btn-hint-light"
@@ -58,42 +44,7 @@ function Card26Enigma({
           }}
  ></button>
       )}
-      {isFlipped26 && (
-        <>
-          <LockedHotspot
-            className="hotspot hotspot-37"
-            locked={!hasCard23}
-            tooltip="Cette énigme nécessite la carte 23"
-            onClick={() =>
-              handleSafeCardClick("reveal-37", () => setShowCard37(true))
-            }
-          />
-          <LockedHotspot
-            className="hotspot hotspot-87"
-            locked={!hasCard23}
-            tooltip="Cette énigme nécessite la carte 23"
-            onClick={() =>
-              triggerMalusCard("87", setShowCard87, setIsFlipped87)
-            }
-          />
-          <LockedHotspot
-            className="hotspot hotspot-77"
-            locked={!hasCard23}
-            tooltip="Cette énigme nécessite la carte 23"
-            onClick={() =>
-              triggerMalusCard("77", setShowCard77, setIsFlipped77)
-            }
-          />
-          <LockedHotspot
-            className="hotspot hotspot-49"
-            locked={!hasCard23}
-            tooltip="Cette énigme nécessite la carte 23"
-            onClick={() =>
-              triggerMalusCard("49", setShowCard49, setIsFlipped49)
-            }
-          />
-        </>
-      )}
+      {isFlipped26 && <CardMarkers cardId={26} />}
     </GameCard>
   );
 }

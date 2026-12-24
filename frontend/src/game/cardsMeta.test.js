@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
-import { cardImageSize, getCardMeta, getMarkers, DEFAULTS } from "./cardsMeta";
+import { cardImageSize, getCardMeta, getMarkers, isMalus, DEFAULTS } from "./cardsMeta";
+import { getProp, rotorPostIt } from "./props";
 import cardsYml from "../../assets-src/cards/cards.yml";
+
+const cardsWithMarkers = () => cardsYml.cards.filter((c) => c.markers);
 
 const SOURCES = new URL("../../assets-src/cards/", import.meta.url);
 
@@ -33,7 +36,8 @@ describe("cards.yml", () => {
         expect(m.pos[0], `card ${card.id} marker ${m.id} x`).toBeLessThanOrEqual(w);
         expect(m.pos[1], `card ${card.id} marker ${m.id} y`).toBeGreaterThanOrEqual(0);
         expect(m.pos[1], `card ${card.id} marker ${m.id} y`).toBeLessThanOrEqual(h);
-        expect(typeof m.id, `card ${card.id}: a marker needs the id of its target`).toBe("number");
+        if (m.prop) expect(typeof m.prop).toBe("string");
+        else expect(typeof m.id, `card ${card.id}: a marker needs the id of its target`).toBe("number");
       }
     }
   });
@@ -55,5 +59,39 @@ describe("getMarkers", () => {
     expect(getMarkers(4)[0]).toMatchObject({ id: 50, hidden: true });
     expect(getMarkers(2)).toEqual([]);
     expect(getCardMeta(999)).toBeNull();
+  });
+});
+
+describe("markers vs target cards", () => {
+  it("a marker is typed malus exactly when its target card is a malus card", () => {
+    const wrong = [];
+    for (const card of cardsWithMarkers()) {
+      for (const marker of card.markers.filter((m) => !m.prop)) {
+        if ((marker.type === "malus") !== isMalus(marker.id)) wrong.push(`${card.id}->${marker.id}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it("every marker targets a declared card", () => {
+    for (const card of cardsWithMarkers()) {
+      for (const marker of card.markers.filter((m) => !m.prop)) expect(getCardMeta(marker.id), `${card.id}->${marker.id}`).toBeTruthy();
+    }
+  });
+});
+
+describe("props", () => {
+  it("every prop marker is a known prop", () => {
+    for (const card of cardsWithMarkers()) {
+      for (const marker of card.markers.filter((m) => m.prop)) {
+        expect(getProp(marker.prop), `${card.id}: ${marker.prop}`).toBeTruthy();
+      }
+    }
+  });
+
+  it("builds the post-its from the real rotor wirings", () => {
+    expect(rotorPostIt(2)).toEqual({ title: "Rotor 2 :", lines: ["AJDKSIRUXBL", "HWTMCQGZNP", "YFVOE"] });
+    expect(rotorPostIt(1).lines.join("")).toBe("EKMFLGDQVZNTOWYHXUSPAIBRCJ");
+    expect(rotorPostIt(3).lines.join("")).toBe("BDFHJLCPRTXVZNYEIWGAKMUSQO");
   });
 });

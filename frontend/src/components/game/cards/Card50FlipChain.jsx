@@ -1,24 +1,15 @@
+import CardMarkers from "../CardMarkers";
 import GameCard from "../GameCard";
-import LockedHotspot from "../LockedHotspot";
 
 function Card50FlipChain({
   showCard50,
   isFlipped50,
   minimizedCards,
-  lock50,
   handleSafeCardClick,
   handleFlip50,
-  setShowCard88,
-  setShowCard85,
-  setIsFlipped85,
-  setShowCard84,
-  setIsFlipped84,
-  setShowCard44,
-  setIsFlipped44,
   setMinimizedCards,
   openHintModal,
   setShowMorseHelp,
-  triggerMalusCard,
 }) {
   return (
     <GameCard
@@ -29,11 +20,6 @@ function Card50FlipChain({
       onSafeFlip={() => handleSafeCardClick("card50", handleFlip50)}
       onMinimize={() => setMinimizedCards((prev) => [...prev, 50])}
     >
-      <div className="hotspot hotspot-need-50">
-        <span className="tooltip">
-          Vous avez besoin de ces cartes pour résoudre l'énigme
-        </span>
-      </div>
       {isFlipped50 && (
         <button
           className="btn-hint-light"
@@ -45,42 +31,7 @@ function Card50FlipChain({
           }}
  ></button>
       )}
-      {isFlipped50 && (
-        <>
-          <LockedHotspot
-            className="hotspot hotspot-50-88"
-            locked={lock50.locked}
-            tooltip={lock50.message}
-            onClick={() =>
-              handleSafeCardClick("reveal-88", () => setShowCard88(true))
-            }
-          />
-          <LockedHotspot
-            className="hotspot hotspot-50-85"
-            locked={lock50.locked}
-            tooltip={lock50.message}
-            onClick={() =>
-              triggerMalusCard("85", setShowCard85, setIsFlipped85)
-            }
-          />
-          <LockedHotspot
-            className="hotspot hotspot-50-84"
-            locked={lock50.locked}
-            tooltip={lock50.message}
-            onClick={() =>
-              triggerMalusCard("84", setShowCard84, setIsFlipped84)
-            }
-          />
-          <LockedHotspot
-            className="hotspot hotspot-50-44"
-            locked={lock50.locked}
-            tooltip={lock50.message}
-            onClick={() =>
-              triggerMalusCard("44", setShowCard44, setIsFlipped44)
-            }
-          />
-        </>
-      )}
+      {isFlipped50 && <CardMarkers cardId={50} />}
       {isFlipped50 && (
         <button
           className="btn-morse-help"

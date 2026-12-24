@@ -1,0 +1,17 @@
+import { createContext, useContext } from "react";
+
+/**
+ * What cards need from the game, without threading it through every component:
+ *  - openCard(id): put a card on the board (a penalty card triggers its penalty);
+ *  - openProp(name): zoom on a prop image (not a card);
+ *  - hasCard(id): does the player have this card (flipped, or merged into another one);
+ *  - lockFor(id): { locked, message } for the markers of card `id`.
+ */
+export const GameContext = createContext({
+  openCard: () => {},
+  openProp: () => {},
+  hasCard: () => false,
+  lockFor: () => ({ locked: false, message: null }),
+});
+
+export const useGame = () => useContext(GameContext);

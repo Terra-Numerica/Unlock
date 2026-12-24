@@ -1,3 +1,4 @@
+import CardMarkers from "../CardMarkers";
 import GameCard from "../GameCard";
 
 function Card55Info({
@@ -6,7 +7,6 @@ function Card55Info({
   minimizedCards,
   handleSafeCardClick,
   handleFlip55,
-  setShowCard22,
   setMinimizedCards,
 }) {
   return (
@@ -18,15 +18,7 @@ function Card55Info({
       onSafeFlip={() => handleSafeCardClick("card55", handleFlip55)}
       onMinimize={() => setMinimizedCards((prev) => [...prev, 55])}
     >
-      {isFlipped55 && (
-        <div
-          className="hotspot hotspot-55-22"
-          onClick={(e) => {
-            e.stopPropagation();
-            handleSafeCardClick("reveal-22", () => setShowCard22(true));
-          }}
-        />
-      )}
+      {isFlipped55 && <CardMarkers cardId={55} />}
     </GameCard>
   );
 }

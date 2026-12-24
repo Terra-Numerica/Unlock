@@ -3,3 +3,6 @@ node_modules
 .vscode
 .last-deployed
 dist
+
+# Old rotor zooms, replaced by PostItZoom (kept locally for reference)
+frontend/assets-src/props/

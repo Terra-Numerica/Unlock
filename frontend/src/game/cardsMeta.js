@@ -20,7 +20,7 @@ export function cardImageSize(card) {
 
 /**
  * Markers of a card with their position as a fraction of the image (0..1), from its top-left
- * corner: [{ id, type, hidden, x, y }].
+ * corner: [{ id, prop, type, hidden, free, x, y }] (`prop`: name of a zoomable image instead of a card `id`). `free` markers ignore the card's needs.
  */
 export function getMarkers(id) {
   const card = getCardMeta(id);
@@ -28,9 +28,40 @@ export function getMarkers(id) {
   const [width, height] = cardImageSize(card);
   return card.markers.map((marker) => ({
     id: marker.id,
+    prop: marker.prop ?? null,
     type: marker.type,
     hidden: Boolean(marker.hidden),
+    free: Boolean(marker.free),
     x: marker.pos[0] / width,
     y: marker.pos[1] / height,
   }));
+}
+
+/** Number shown to the player for a card (a merged card, like 59, has its own label: "58-91"). */
+export function getCardLabel(id) {
+  return getCardMeta(id)?.label ?? String(id);
+}
+
+/** Cards the player must have to solve this one: [ids], possibly empty. */
+export function getNeeds(id) {
+  return getCardMeta(id)?.needs ?? [];
+}
+
+export function isMalus(id) {
+  return getCardMeta(id)?.type === "malus";
+}
+
+/** Ids of all the penalty cards. */
+export function malusCardIds() {
+  return [...byId.values()].filter((card) => card.type === "malus").map((card) => card.id);
+}
+
+/** The card made by merging this one with another (58 and 91 give 59), if any. */
+export function mergedInto(id) {
+  return [...byId.values()].find((card) => card.merge?.includes(id))?.id ?? null;
+}
+
+/** Penalty, in minutes, of a malus card: its own, else the default. */
+export function malusPenalty(id) {
+  return getCardMeta(id)?.penalty ?? DEFAULTS.malus?.penalty ?? 5;
 }

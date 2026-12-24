@@ -8,3 +8,10 @@ export const ROTOR_OPTIONS = [
 ];
 
 export const DEFAULT_REFLECTOR = "yruhqsldpxngokmiebfzcwvjat";
+
+// Rotors of the machine as the cards show them (Rotor 1, 2, 3 of the post-its)
+export const CARD_ROTORS = {
+  1: ROTOR_OPTIONS[5],
+  2: ROTOR_OPTIONS[0],
+  3: ROTOR_OPTIONS[2],
+};

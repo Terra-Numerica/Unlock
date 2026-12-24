@@ -1,3 +1,4 @@
+import CardNeeds from "../CardNeeds";
 import { getCardImage } from "../../../utils/cardImages";
 import { cardClassName } from "../../../game/cardKinds";
 
@@ -47,11 +48,7 @@ function Card58DragDrop({
             </div>
             <div className="card-face front">
               <img src={getCardImage("card58-front.png")} alt="Face carte 58" />
-              <div className="hotspot hotspot-info">
-                <span className="tooltip">
-                  Vous avez besoin de la 91 pour résoudre cette énigme
-                </span>
-              </div>
+              <CardNeeds cardId={58} />
             </div>
           </div>
           {isFlipped58 && (

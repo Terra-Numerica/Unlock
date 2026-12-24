@@ -1,5 +1,7 @@
 import { getCardFront } from "../../utils/cardImages";
 import { cardClassName } from "../../game/cardKinds";
+import CardNeeds from "./CardNeeds";
+import { getCardLabel } from "../../game/cardsMeta";
 
 function GameCard({
   id,
@@ -20,7 +22,7 @@ function GameCard({
   return (
     <div
       className={cardClassName(id, flipped, className)}
-      data-card={id}
+      data-card={getCardLabel(id)}
       onClick={handleClick}
     >
       <div className="card-inner">
@@ -29,6 +31,7 @@ function GameCard({
         </div>
         <div className="card-face front">
           <img src={getCardFront(id)} alt={`Carte ${id}`} />
+          <CardNeeds cardId={id} />
           {children}
         </div>
       </div>
