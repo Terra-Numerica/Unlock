@@ -34,4 +34,273 @@ cards:
   - id: 8
     type: malus
   - id: 9
-
+  - id: 11
+    markers:
+      - id: 67
+        type: clue
+        pos: [729, 486]
+      - prop: rotor-2
+        type: prop
+        pos: [220, 394]
+  - id: 13
+    needs: [78]
+    markers:
+      - id: 6
+        type: malus
+        pos: [340, 486]
+      - id: 7
+        type: malus
+        pos: [340, 583]
+      - id: 8
+        type: malus
+        pos: [169, 439]
+      - id: 90
+        type: malus
+        pos: [169, 634]
+      - id: 11
+        type: clue
+        pos: [169, 532]
+        free: true   # not locked by the needs of the card
+  - id: 14
+  - id: 16
+    markers:
+      - id: 58
+        type: clue
+        pos: [83, 252]
+      - id: 13
+        type: clue
+        pos: [128, 448]
+      - id: 56
+        type: clue
+        pos: [121, 566]
+      - id: 78
+        type: clue
+        pos: [712, 678] 
+  - id: 17
+  - id: 18
+  - id: 21
+    markers:
+      - prop: rotor-1
+        type: prop
+        pos: [268, 381]
+  - id: 22
+  - id: 23
+  - id: 26
+    needs: [23]
+    markers:
+      - id: 37
+        type: scene
+        pos: [342, 649] 
+      - id: 87
+        type: malus
+        pos: [655, 649]
+      - id: 77
+        type: malus
+        pos: [342, 714]
+      - id: 49
+        type: malus
+        pos: [655, 714] 
+  - id: 31
+    needs: [67]
+    markers:
+      - id: 2
+        type: malus
+        pos: [687, 208] 
+      - id: 3
+        type: malus
+        pos: [687, 262]
+      - id: 4
+        type: clue
+        pos: [687, 314]
+      - id: 5
+        type: malus
+        pos: [687, 366] 
+  - id: 35
+    type: malus
+  - id: 37
+    markers:
+      - id: 16
+        type: scene
+        pos: [665, 60]  
+      - id: 45
+        type: scene
+        pos: [141, 332]  
+      - id: 76
+        type: scene
+        pos: [749, 539]
+  - id: 38
+    type: malus
+  - id: 39
+    type: malus
+  - id: 40
+    type: malus
+  - id: 41
+    type: malus
+  - id: 42
+    type: malus
+  - id: 43
+    type: malus
+  - id: 44
+    type: malus
+  - id: 45
+    markers:
+      - id: 18
+        type: clue
+        pos: [182, 111]
+      - id: 9
+        type: clue
+        pos: [177, 296]
+      - id: 17
+        type: clue
+        pos: [523, 580] 
+      - id: 91
+        type: clue
+        pos: [144, 555]  
+      - id: 71
+        type: clue
+        pos: [630, 112]   
+      - prop: rotor-3
+        type: prop
+        pos: [533, 302]
+  - id: 49
+    type: malus
+  - id: 50
+    needs: [4, 75]
+    markers:
+      - id: 88
+        type: clue
+        pos: [207, 687]
+      - id: 85
+        type: malus
+        pos: [415, 687]
+      - id: 84
+        type: malus
+        pos: [207, 755]
+      - id: 44
+        type: malus
+        pos: [415, 755]
+  - id: 55
+    markers:
+      - id: 22
+        type: clue
+        pos: [520, 512]   
+  - id: 56
+    needs: [74]
+    markers:
+      - id: 61
+        pos: [209, 694]
+        type: malus
+      - id: 62
+        pos: [424, 694]
+        type: clue
+      - id: 63
+        pos: [209, 751]
+        type: malus
+      - id: 64
+        pos: [424, 751]
+        type: malus
+  - id: 58
+    needs: [91]
+  - id: 59
+    label: "58-91"      # number shown to the player instead of 59
+    merge: [58, 91]     # obtained by dragging card 91 onto card 58
+  - id: 61
+    type: malus
+  - id: 62
+    # no markers
+  - id: 63
+    type: malus
+  - id: 64
+    type: malus
+  - id: 67
+    needs: [62]
+    # no markers
+  - id: 71
+    # no markers
+  - id: 74
+    needs: [71]
+    # no markers
+  - id: 75
+    # no markers
+  - id: 76
+    markers:
+      - id: 74
+        type: clue
+        pos: [70, 273]   
+      - id: 31
+        type: clue
+        pos: [289, 352] 
+      - id: 21
+        type: clue
+        pos: [712, 265]  
+      - id: 14
+        type: clue
+        pos: [597, 458]
+      - id: 75
+        type: clue
+        pos: [102, 415]
+  - id: 77
+    type: malus
+  - id: 78
+    # no markers
+  - id: 84
+    type: malus
+  - id: 85
+    type: malus
+  - id: 87
+    type: malus
+  - id: 88
+    needs: [14, 58, 91]
+    markers:
+      - id: 93
+        type: malus
+        pos: [207, 686]
+      - id: 94
+        type: malus
+        pos: [207, 748]
+      - id: 95
+        type: malus
+        pos: [424, 686]  
+      - id: 96
+        type: clue
+        pos: [424, 748]
+  - id: 90
+    type: malus
+  - id: 91
+    # no markers
+  - id: 93
+    type: malus
+  - id: 94
+    type: malus
+  - id: 95
+    type: malus
+  - id: 96
+    needs: [9]
+    markers:
+      - id: 39
+        type: malus
+        pos: [67, 634]
+      - id: 42
+        type: malus
+        pos: [67, 704]
+      - id: 97
+        type: clue
+        pos: [471, 634]
+      - id: 43
+        type: malus
+        pos: [471, 704]
+  - id: 97
+    needs: [17, 18]
+    markers:
+      - id: 38
+        type: malus
+        pos: [118, 661]
+      - id: 40
+        type: malus
+        pos: [510, 661]
+      - id: 55
+        type: clue
+        pos: [118, 748]
+      - id: 41
+        type: malus
+        pos: [510, 748]
