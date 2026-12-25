@@ -13,6 +13,8 @@ function GameHeader({
   onToggleMute,
   onQuit,
   onToggleHistory,
+  backLabel,
+  onBack,
   children,
 }) {
   return (
@@ -24,7 +26,7 @@ function GameHeader({
           className="hud-btn hud-history"
           onClick={onToggleHistory}
           title="Cartes retirées par le jeu"
-          aria-label="Historique : cartes retirées par le jeu"
+          aria-label="Cartes retirées par le jeu"
         >
           <svg
             viewBox="0 0 24 24"
@@ -39,8 +41,29 @@ function GameHeader({
             <path d="M4 20a2 2 0 0 0 2 2h13v-4" />
             <path d="M9 8h6M9 12h6" />
           </svg>
-          <span className="hud-history-label">Historique</span>
+          <span className="hud-history-label">Cartes retirées</span>
           {historyCount > 0 && <span className="hud-badge">{historyCount}</span>}
+        </button>
+
+        <button
+          className="hud-btn hud-back"
+          onClick={onBack}
+          disabled={backLabel === null}
+          title={backLabel === null ? "Retour (aucune carte précédente)" : `Revenir à la carte ${backLabel}`}
+          aria-label={backLabel === null ? "Retour : aucune carte précédente" : `Revenir à la carte ${backLabel}`}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          <span className="hud-history-label">Retour</span>
         </button>
       </div>
 

@@ -215,12 +215,18 @@ function JeuCartes() {
   // Bring an owned card to the player's eyes: scroll to it on the board (taking it out of the reduced
   // tray if needed) and make it pulse. A card the game removed, or merged into another one, shows
   // its picture (or the merged one) instead.
-  const focusCard = (id) => {
+  // Navigation from card to card (a "needs" pastille, a marker to a card the player already has):
+  // the card the player leaves is remembered, and the back button of the header goes back to it.
+  const [navStack, setNavStack] = useState([]);
+
+  // Is the card (or the merged card it went into) on the board, whether or not it is reduced?
+  const boardTarget = (id) => {
     const target = registry.isCardVisible(id) ? id : mergedInto(id);
-    if (target === null || !registry.isCardVisible(target)) {
-      setZoomedCardId(id);
-      return;
-    }
+    return target !== null && registry.isCardVisible(target) ? target : null;
+  };
+
+  // Scroll to a card of the board and make it pulse (taking it out of the reduced tray if needed)
+  const showCard = (target) => {
     setMinimizedCards((prev) => prev.filter((other) => other !== target));
     setFrontCard(target);
     setTimeout(() => {
@@ -232,6 +238,29 @@ function JeuCartes() {
       el.classList.add("card--ping");
       setTimeout(() => el.classList.remove("card--ping"), 1800);
     }, 60);
+  };
+
+  // Bring an owned card to the player's eyes (`from`: the card the player comes from, to go back to
+  // it). A card the game removed, or merged into another one, shows its picture (or the merged one).
+  const focusCard = (id, from = null) => {
+    const target = boardTarget(id);
+    if (target === null) {
+      setZoomedCardId(id);
+      return;
+    }
+    if (from !== null && from !== target) {
+      setNavStack((prev) => (prev[prev.length - 1] === from ? prev : [...prev.slice(-49), from]));
+    }
+    showCard(target);
+  };
+
+  // Back to the card the player left last that is still on the board
+  const backTarget = navStack.map(boardTarget).findLast((target) => target !== null) ?? null;
+  const goBack = () => {
+    if (backTarget === null) return;
+    const index = navStack.map(boardTarget).lastIndexOf(backTarget);
+    setNavStack(navStack.slice(0, index));
+    showCard(backTarget);
   };
 
   // Markers are locked until the card's needs are met; three cards add a "solve it first" step
@@ -252,7 +281,7 @@ function JeuCartes() {
           (value) => setCardFlipped(id, value),
         );
       } else if (registry.isCardVisible(id) || visitedCards.includes(`reveal-${id}`)) {
-        focusCard(id);
+        focusCard(id, from);
       } else {
         handleSafeCardClick(`reveal-${id}`, () => setCardVisible(id, true));
       }
@@ -332,6 +361,8 @@ function JeuCartes() {
         onToggleMute={() => setIsMuted(!isMuted)}
         onQuit={handleQuitRequest}
         onToggleHistory={() => setShowHistory(!showHistory)}
+        backLabel={backTarget === null ? null : getCardLabel(backTarget)}
+        onBack={goBack}
       >
         <PasswordVictoryPanel
           passwordInput={passwordInput}

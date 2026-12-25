@@ -9,7 +9,8 @@ import { createContext, useContext } from "react";
  *  - sequence: the cards in the order of discovery (game/boardOrder.js), which is the order of the board;
  *  - isFront(id) / bringToFront(id): the card the player last clicked is drawn above its neighbours;
  *  - isSpent(id): a penalty card that already struck (its markers become inert);
- *  - focusCard(id): bring an owned card into view on the board (or show its picture if it left it);
+ *  - focusCard(id, from): bring an owned card into view on the board (or show its picture if it left it);
+ *    `from` is the card the player comes from, so that the back button can return to it;
  *  - hasCard(id): does the player have this card (flipped, or merged into another one);
  *  - lockFor(id): { locked, message } for the markers of card `id`.
  *

@@ -34,7 +34,7 @@ function CardNeeds({ cardId }) {
             aria-label={`Montrer la carte ${label}`}
             onClick={(e) => {
               e.stopPropagation();
-              focusCard(id);
+              focusCard(id, cardId);
             }}
           >
             {label}

@@ -1132,9 +1132,7 @@
 .history-number-item:hover .history-card-thumbnail,
 .history-number-item:focus-visible .history-card-thumbnail,
 .history-card-thumbnail:hover {
-  transform: scale(1.1);
   box-shadow: 0 4px 12px rgba(74, 163, 255, 0.6);
-  border-color: #d4af37;
 }
 
 /* Contenu de la modale historique */
@@ -1306,8 +1304,20 @@
   background: rgba(255, 152, 0, 0.15);
 }
 
-.hud-history { padding: 0 12px; }
-.hud-history svg { width: 20px; height: 20px; flex: none; }
+.hud-history,
+.hud-back { padding: 0 12px; }
+.hud-history svg,
+.hud-back svg { width: 20px; height: 20px; flex: none; }
+
+/* Nothing to go back to */
+.hud-btn:disabled,
+.hud-btn:disabled:hover {
+  opacity: 0.4;
+  cursor: default;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8e8e8;
+}
 
 .hud-badge {
   position: absolute;
