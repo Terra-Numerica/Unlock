@@ -1,7 +1,6 @@
-import { useCallback, useMemo, useReducer } from "react";
+import { useCallback, useReducer } from "react";
 import {
   CARD_IDS,
-  buildCardCompat,
   createInitialCards,
 } from "../game/cardRegistry";
 
@@ -42,18 +41,12 @@ export function useCardRegistry() {
   const isCardVisible = useCallback((id) => cards[id]?.visible ?? false, [cards]);
   const isCardFlipped = useCallback((id) => cards[id]?.flipped ?? false, [cards]);
 
-  const compat = useMemo(
-    () => buildCardCompat(cards, setCardVisible, setCardFlipped),
-    [cards, setCardVisible, setCardFlipped],
-  );
-
   return {
     cards,
     setCardVisible,
     setCardFlipped,
     isCardVisible,
     isCardFlipped,
-    ...compat,
   };
 }
 

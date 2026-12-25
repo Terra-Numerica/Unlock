@@ -43,34 +43,4 @@ export function createCardFlip(actions) {
   };
 }
 
-/** handleFlipN() for each card with removals (kept for the components not yet on the generic API). */
-export function createCardFlipHandlers(actions) {
-  const flipCard = createCardFlip(actions);
-  return Object.fromEntries(
-    Object.keys(FLIP_REMOVES).map((id) => [`handleFlip${id}`, () => flipCard(Number(id))]),
-  );
-}
-
-export function buildCardCompat(cards, setCardVisible, setCardFlipped) {
-  const compat = {};
-  for (const id of CARD_IDS) {
-    const state = cards[id] ?? { visible: false, flipped: false };
-    compat[`showCard${id}`] = state.visible;
-    compat[`isFlipped${id}`] = state.flipped;
-    compat[`setShowCard${id}`] = (value) => {
-      setCardVisible(
-        id,
-        typeof value === "function" ? value(state.visible) : value,
-      );
-    };
-    compat[`setIsFlipped${id}`] = (value) => {
-      setCardFlipped(
-        id,
-        typeof value === "function" ? value(state.flipped) : value,
-      );
-    };
-  }
-  return compat;
-}
-
 export { createInitialCards };
