@@ -50,7 +50,6 @@ function JeuCartes() {
     showCard6, isFlipped6,
     showCard7, isFlipped7,
     showCard8, isFlipped8,
-    isFlipped9,
     setIsFlipped13,
     isFlipped17,
     isFlipped18,
@@ -59,11 +58,11 @@ function JeuCartes() {
     setIsFlipped31,
     setShowCard37,
     showCard38, setShowCard38, isFlipped38, setIsFlipped38,
-    showCard39, setShowCard39, isFlipped39, setIsFlipped39,
+    showCard39, setShowCard39, isFlipped39,
     showCard40, setShowCard40, isFlipped40, setIsFlipped40,
     showCard41, setShowCard41, isFlipped41, setIsFlipped41,
-    showCard42, setShowCard42, isFlipped42, setIsFlipped42,
-    showCard43, setShowCard43, isFlipped43, setIsFlipped43,
+    showCard42, isFlipped42,
+    showCard43, isFlipped43,
     showCard44, isFlipped44,
     showCard49, isFlipped49,
     setIsFlipped50,
@@ -88,7 +87,7 @@ function JeuCartes() {
     showCard93, isFlipped93,
     showCard94, isFlipped94,
     showCard95, isFlipped95,
-    showCard96, isFlipped96, setIsFlipped96,
+    setIsFlipped96,
     showCard97, setShowCard97, isFlipped97, setIsFlipped97,
     setCardVisible,
     setCardFlipped,
@@ -202,7 +201,6 @@ function JeuCartes() {
 
   const {
     handleFlip11,
-    handleFlip96,
     handleFlip97,
   } = useMemo(
     () =>
@@ -399,15 +397,12 @@ function JeuCartes() {
         isFlipped7={isFlipped7}
         showCard8={showCard8}
         isFlipped8={isFlipped8}
-        isFlipped9={isFlipped9}
         showCard38={showCard38}
         setShowCard38={setShowCard38}
         isFlipped38={isFlipped38}
         setIsFlipped38={setIsFlipped38}
         showCard39={showCard39}
-        setShowCard39={setShowCard39}
         isFlipped39={isFlipped39}
-        setIsFlipped39={setIsFlipped39}
         showCard40={showCard40}
         setShowCard40={setShowCard40}
         isFlipped40={isFlipped40}
@@ -417,13 +412,9 @@ function JeuCartes() {
         isFlipped41={isFlipped41}
         setIsFlipped41={setIsFlipped41}
         showCard42={showCard42}
-        setShowCard42={setShowCard42}
         isFlipped42={isFlipped42}
-        setIsFlipped42={setIsFlipped42}
         showCard43={showCard43}
-        setShowCard43={setShowCard43}
         isFlipped43={isFlipped43}
-        setIsFlipped43={setIsFlipped43}
         showCard44={showCard44}
         isFlipped44={isFlipped44}
         showCard49={showCard49}
@@ -470,17 +461,13 @@ function JeuCartes() {
         isFlipped94={isFlipped94}
         showCard95={showCard95}
         isFlipped95={isFlipped95}
-        showCard96={showCard96}
-        isFlipped96={isFlipped96}
         showCard97={showCard97}
-        setShowCard97={setShowCard97}
         isFlipped97={isFlipped97}
         minimizedCards={minimizedCards}
         setMinimizedCards={setMinimizedCards}
         handleSafeCardClick={handleSafeCardClick}
         triggerMalusCard={triggerMalusCard}
         openHintModal={openHintModal}
-        handleFlip96={handleFlip96}
         handleFlip97={handleFlip97}
         lock97={lock97}
         lock56={lock56}

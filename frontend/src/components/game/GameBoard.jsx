@@ -2,7 +2,6 @@ import Card from "./Card";
 import MalusCard from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
 import Card97Choices from "./cards/Card97Choices";
-import Card96Choices from "./cards/Card96Choices";
 import Card56Enigma from "./cards/Card56Enigma";
 import Card58DragDrop from "./cards/Card58DragDrop";
 
@@ -19,15 +18,12 @@ function GameBoard({
   isFlipped7,
   showCard8,
   isFlipped8,
-  isFlipped9,
   showCard38,
   setShowCard38,
   isFlipped38,
   setIsFlipped38,
   showCard39,
-  setShowCard39,
   isFlipped39,
-  setIsFlipped39,
   showCard40,
   setShowCard40,
   isFlipped40,
@@ -37,13 +33,9 @@ function GameBoard({
   isFlipped41,
   setIsFlipped41,
   showCard42,
-  setShowCard42,
   isFlipped42,
-  setIsFlipped42,
   showCard43,
-  setShowCard43,
   isFlipped43,
-  setIsFlipped43,
   showCard44,
   isFlipped44,
   showCard49,
@@ -90,17 +82,13 @@ function GameBoard({
   isFlipped94,
   showCard95,
   isFlipped95,
-  showCard96,
-  isFlipped96,
   showCard97,
-  setShowCard97,
   isFlipped97,
   minimizedCards,
   setMinimizedCards,
   handleSafeCardClick,
   triggerMalusCard,
   openHintModal,
-  handleFlip96,
   handleFlip97,
   lock97,
   lock56,
@@ -253,24 +241,7 @@ function GameBoard({
 
 <MalusCard id={44} visible={showCard44} flipped={isFlipped44} minimizedCards={minimizedCards} />
 
-          <Card96Choices
-            showCard96={showCard96}
-            isFlipped96={isFlipped96}
-            isFlipped9={isFlipped9}
-            minimizedCards={minimizedCards}
-            handleSafeCardClick={handleSafeCardClick}
-            handleFlip96={handleFlip96}
-            setShowCard39={setShowCard39}
-            setIsFlipped39={setIsFlipped39}
-            setShowCard42={setShowCard42}
-            setIsFlipped42={setIsFlipped42}
-            setShowCard43={setShowCard43}
-            setIsFlipped43={setIsFlipped43}
-            setShowCard97={setShowCard97}
-            setMinimizedCards={setMinimizedCards}
-            openHintModal={openHintModal}
-            triggerMalusCard={triggerMalusCard}
-          />
+          <Card id={96} />
 
           <MalusCard id={93} visible={showCard93} flipped={isFlipped93} minimizedCards={minimizedCards} />
 
