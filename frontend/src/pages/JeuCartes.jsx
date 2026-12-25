@@ -44,12 +44,6 @@ function JeuCartes() {
   const registry = useCardRegistry();
   const {
     setIsFlipped1,
-    showCard2, isFlipped2,
-    showCard3, isFlipped3,
-    showCard5, isFlipped5,
-    showCard6, isFlipped6,
-    showCard7, isFlipped7,
-    showCard8, isFlipped8,
     setIsFlipped13,
     isFlipped17,
     isFlipped18,
@@ -57,36 +51,15 @@ function JeuCartes() {
     setIsFlipped26,
     setIsFlipped31,
     setShowCard37,
-    showCard38, isFlipped38,
-    showCard39, setShowCard39, isFlipped39,
-    showCard40, isFlipped40,
-    showCard41, isFlipped41,
-    showCard42, isFlipped42,
-    showCard43, isFlipped43,
-    showCard44, isFlipped44,
-    showCard49, isFlipped49,
+    setShowCard39,
     setIsFlipped50,
     setShowCard55,
     setIsFlipped56,
-
-
-    showCard61, isFlipped61,
     setShowCard62, isFlipped62,
-    showCard63, isFlipped63,
-    showCard64, isFlipped64,
     isFlipped67,
     isFlipped71,
     isFlipped74,
-    showCard77, isFlipped77,
-    showCard84, isFlipped84,
-    showCard85, isFlipped85,
-    showCard87, isFlipped87,
     setShowCard88, setIsFlipped88,
-    showCard90, isFlipped90,
-
-    showCard93, isFlipped93,
-    showCard94, isFlipped94,
-    showCard95, isFlipped95,
     setIsFlipped96,
     setShowCard97, setIsFlipped97,
     setCardVisible,
@@ -392,59 +365,8 @@ function JeuCartes() {
       />
 
       <GameBoard
-        showCard2={showCard2}
-        isFlipped2={isFlipped2}
-        showCard3={showCard3}
-        isFlipped3={isFlipped3}
-        showCard5={showCard5}
-        isFlipped5={isFlipped5}
-        showCard6={showCard6}
-        isFlipped6={isFlipped6}
-        showCard7={showCard7}
-        isFlipped7={isFlipped7}
-        showCard8={showCard8}
-        isFlipped8={isFlipped8}
-        showCard38={showCard38}
-        isFlipped38={isFlipped38}
-        showCard39={showCard39}
-        isFlipped39={isFlipped39}
-        showCard40={showCard40}
-        isFlipped40={isFlipped40}
-        showCard41={showCard41}
-        isFlipped41={isFlipped41}
-        showCard42={showCard42}
-        isFlipped42={isFlipped42}
-        showCard43={showCard43}
-        isFlipped43={isFlipped43}
-        showCard44={showCard44}
-        isFlipped44={isFlipped44}
-        showCard49={showCard49}
-        isFlipped49={isFlipped49}
-        showCard61={showCard61}
-        isFlipped61={isFlipped61}
-        showCard63={showCard63}
-        isFlipped63={isFlipped63}
-        showCard64={showCard64}
-        isFlipped64={isFlipped64}
-        showCard77={showCard77}
-        isFlipped77={isFlipped77}
-        showCard84={showCard84}
-        isFlipped84={isFlipped84}
-        showCard85={showCard85}
-        isFlipped85={isFlipped85}
-        showCard87={showCard87}
-        isFlipped87={isFlipped87}
-        showCard90={showCard90}
-        isFlipped90={isFlipped90}
-        showCard93={showCard93}
-        isFlipped93={isFlipped93}
-        showCard94={showCard94}
-        isFlipped94={isFlipped94}
-        showCard95={showCard95}
-        isFlipped95={isFlipped95}
         minimizedCards={minimizedCards}
         setMinimizedCards={setMinimizedCards}
-        setShowMorseHelp={setShowMorseHelp}
       />
 
       {zoomedProp && <PostItZoom name={zoomedProp} onClose={() => setZoomedProp(null)} />}

@@ -9,8 +9,10 @@ export function MalusMessage({ id }) {
 }
 
 // A penalty card has no picture: a red card with the message of cards.yml
-function MalusCard({ id, visible, flipped, minimizedCards }) {
-  if (!visible || minimizedCards.includes(id)) return null;
+function MalusCard({ id }) {
+  const game = useGame();
+  if (!game.isVisible(id) || game.isMinimized(id)) return null;
+  const flipped = game.isFlipped(id);
 
   return (
     <div className={cardClassName(id, flipped)} style={{ order: cardOrder(id) }} data-card={id}>

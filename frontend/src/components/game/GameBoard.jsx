@@ -1,185 +1,28 @@
 import Card from "./Card";
 import MalusCard from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
+import { CARD_IDS } from "../../game/cardRegistry";
+import { isMalus } from "../../game/cardsMeta";
 
-function GameBoard({
-  showCard2,
-  isFlipped2,
-  showCard3,
-  isFlipped3,
-  showCard5,
-  isFlipped5,
-  showCard6,
-  isFlipped6,
-  showCard7,
-  isFlipped7,
-  showCard8,
-  isFlipped8,
-  showCard38,
-  isFlipped38,
-  showCard39,
-  isFlipped39,
-  showCard40,
-  isFlipped40,
-  showCard41,
-  isFlipped41,
-  showCard42,
-  isFlipped42,
-  showCard43,
-  isFlipped43,
-  showCard44,
-  isFlipped44,
-  showCard49,
-  isFlipped49,
-  showCard61,
-  isFlipped61,
-  showCard63,
-  isFlipped63,
-  showCard64,
-  isFlipped64,
-  showCard77,
-  isFlipped77,
-  showCard84,
-  isFlipped84,
-  showCard85,
-  isFlipped85,
-  showCard87,
-  isFlipped87,
-  showCard90,
-  isFlipped90,
-  showCard93,
-  isFlipped93,
-  showCard94,
-  isFlipped94,
-  showCard95,
-  isFlipped95,
-  minimizedCards,
-  setMinimizedCards,
-}) {
+/**
+ * The desk: one grid with every card of the game. A card that is not on the board (not revealed yet,
+ * reduced, or removed by the game) renders nothing; the grid order is the number of the card (CSS
+ * `order`, see cardOrder in game/cardKinds.js), not the order of this list.
+ */
+function GameBoard({ minimizedCards, setMinimizedCards }) {
   return (
-      <div className="cards-scroll">
-        <div className="cards-row">
-          <Card id={1} />
-
-          <Card id={26} />
-
-          {/* ===== CARTE 23 ===== */}
-          <Card id={23} />
-          <Card id={37} />
-
-<MalusCard id={39} visible={showCard39} flipped={isFlipped39} minimizedCards={minimizedCards} />
-
-<MalusCard id={42} visible={showCard42} flipped={isFlipped42} minimizedCards={minimizedCards} />
-<MalusCard id={43} visible={showCard43} flipped={isFlipped43} minimizedCards={minimizedCards} />
-          <Card id={97} />
-
-          <MalusCard id={38} visible={showCard38} flipped={isFlipped38} minimizedCards={minimizedCards} />
-          <MalusCard id={40} visible={showCard40} flipped={isFlipped40} minimizedCards={minimizedCards} />
-          <MalusCard id={41} visible={showCard41} flipped={isFlipped41} minimizedCards={minimizedCards} />
-
-          <Card id={55} />
-
-          <Card id={16} />
-
-          {/* ===== CARTE 9 ===== */}
-          <Card id={9} />
-
-          {/* ===== CARTE 17 ===== */}
-          <Card id={17} />
-
-          <Card id={76} />
-
-          <MalusCard id={87} visible={showCard87} flipped={isFlipped87} minimizedCards={minimizedCards} />
-
-          <MalusCard id={77} visible={showCard77} flipped={isFlipped77} minimizedCards={minimizedCards} />
-
-          <MalusCard id={49} visible={showCard49} flipped={isFlipped49} minimizedCards={minimizedCards} />
-
-          <Card id={58} />
-          <Card id={91} />
-
-                    <Card id={13} />
-
-          <MalusCard id={6} visible={showCard6} flipped={isFlipped6} minimizedCards={minimizedCards} />
-
-<MalusCard id={7} visible={showCard7} flipped={isFlipped7} minimizedCards={minimizedCards} />
-
-<MalusCard id={8} visible={showCard8} flipped={isFlipped8} minimizedCards={minimizedCards} />
-
-<MalusCard id={90} visible={showCard90} flipped={isFlipped90} minimizedCards={minimizedCards} />
-
-          <Card id={11} />
-
-          {/* CARTE 67 */}
-          <Card id={67} />
-
-          <Card id={56} />
-
-          <Card id={78} />
-
-
-          <Card id={45} />
-
-          {/* ===== CARTE 18 ===== */}
-          <Card id={18} />
-          <Card id={59} />
-
-          {/* ===== 71 ===== */}
-          <Card id={71} />
-<MalusCard id={61} visible={showCard61} flipped={isFlipped61} minimizedCards={minimizedCards} />
-          <Card id={62} />
-
-<MalusCard id={63} visible={showCard63} flipped={isFlipped63} minimizedCards={minimizedCards} />
-<MalusCard id={64} visible={showCard64} flipped={isFlipped64} minimizedCards={minimizedCards} />
-          <Card id={74} />
-
-          <Card id={31} />
-
-          <Card id={21} />
-
-
-          <Card id={14} />
-
-          <Card id={75} />
-
-<MalusCard id={2} visible={showCard2} flipped={isFlipped2} minimizedCards={minimizedCards} />
-
-<MalusCard id={3} visible={showCard3} flipped={isFlipped3} minimizedCards={minimizedCards} />
-
-          <Card id={4} />
-
-          <Card id={50} />
-
-          <Card id={88} />
-
-<MalusCard id={85} visible={showCard85} flipped={isFlipped85} minimizedCards={minimizedCards} />
-
-<MalusCard id={84} visible={showCard84} flipped={isFlipped84} minimizedCards={minimizedCards} />
-
-<MalusCard id={44} visible={showCard44} flipped={isFlipped44} minimizedCards={minimizedCards} />
-
-          <Card id={96} />
-
-          <MalusCard id={93} visible={showCard93} flipped={isFlipped93} minimizedCards={minimizedCards} />
-
-          {/* ===== CARTE 22 ===== */}
-          <Card id={22} />
-
-
-<MalusCard id={94} visible={showCard94} flipped={isFlipped94} minimizedCards={minimizedCards} />
-
-<MalusCard id={95} visible={showCard95} flipped={isFlipped95} minimizedCards={minimizedCards} />
-
-<MalusCard id={5} visible={showCard5} flipped={isFlipped5} minimizedCards={minimizedCards} />
-        </div>
-
-        <MinimizedBar
-          minimizedCards={minimizedCards}
-          onRestore={(id) =>
-            setMinimizedCards((prev) => prev.filter((c) => c !== id))
-          }
-        />
+    <div className="cards-scroll">
+      <div className="cards-row">
+        {CARD_IDS.map((id) =>
+          isMalus(id) ? <MalusCard key={id} id={id} /> : <Card key={id} id={id} />,
+        )}
       </div>
+
+      <MinimizedBar
+        minimizedCards={minimizedCards}
+        onRestore={(id) => setMinimizedCards((prev) => prev.filter((c) => c !== id))}
+      />
+    </div>
   );
 }
 
