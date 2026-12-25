@@ -1,3 +1,5 @@
+@import "./tokens.css";
+
 @font-face {
   font-family: "FreeMono";
   font-weight: 700;
@@ -5,8 +7,6 @@
   font-display: swap;
   src: url("../assets/fonts/FreeMonoBold-subset.woff2") format("woff2");
 }
-
-@import "./tokens.css";
 
 .app {
   --page-gutter: 24px; /* keeps game elements away from the window's side edges */
