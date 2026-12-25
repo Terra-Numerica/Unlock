@@ -1,3 +1,4 @@
+import CardZoomButton from "./CardZoomButton";
 import { getCardFront } from "../../utils/cardImages";
 import { cardClassName } from "../../game/cardKinds";
 import CardNeeds from "./CardNeeds";
@@ -36,7 +37,9 @@ function GameCard({
         </div>
       </div>
       {flipped && onMinimize && (
-        <button
+        <>
+<CardZoomButton cardId={id} />
+<button
           className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -45,6 +48,7 @@ function GameCard({
             onMinimize();
           }}
         ></button>
+</>
       )}
     </div>
   );

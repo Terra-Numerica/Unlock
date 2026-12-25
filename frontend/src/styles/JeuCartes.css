@@ -211,15 +211,6 @@
   z-index: 1000;
 }
 
-.card.zoomed {
-  z-index: 10;
-  --card-w: var(--card-zoom-size);
-  width: var(--card-w);
-  aspect-ratio: 5 / 7;
-  transform: none;
-  cursor: zoom-out;
-}
-
 .card-inner {
   width: 100%;
   height: 100%;
@@ -588,6 +579,34 @@
   box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
 }
 
+/* Magnifier: header, next to the reduce button (like window controls) */
+.btn-zoom-card {
+  position: absolute;
+  top: 8px;
+  right: 42px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  box-sizing: border-box;
+  background: rgba(8, 8, 12, 0.8)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5.5 5.5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E")
+    center / 18px 18px no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  cursor: zoom-in;
+  z-index: 30;
+  outline: none;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-zoom-card:hover,
+.btn-zoom-card:focus-visible {
+  transform: scale(1.1);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+}
+
 /* Tray of cards the player put aside; same glass look as the HUD */
 .minimized-zone {
   position: fixed;
@@ -791,7 +810,7 @@
 
 .btn-hint-light,
 .btn-open-keypad {
-  --ctl-right: 42px;
+  --ctl-right: 76px;
   --ctl-tint: 255, 200, 60;
   position: absolute;
   top: 8px;
@@ -832,7 +851,7 @@
 
 /* Action: opens the code keypad (not a help button) */
 .btn-open-keypad {
-  --ctl-right: 76px;
+  --ctl-right: 110px;
   --ctl-tint: 0, 212, 255;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300d4ff'%3E%3Ccircle cx='6' cy='6' r='2'/%3E%3Ccircle cx='12' cy='6' r='2'/%3E%3Ccircle cx='18' cy='6' r='2'/%3E%3Ccircle cx='6' cy='12' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='18' cy='12' r='2'/%3E%3Ccircle cx='6' cy='18' r='2'/%3E%3Ccircle cx='12' cy='18' r='2'/%3E%3Ccircle cx='18' cy='18' r='2'/%3E%3C/svg%3E");
 }

@@ -1,3 +1,4 @@
+import CardZoomButton from "../CardZoomButton";
 import CardNeeds from "../CardNeeds";
 import { getCardFront } from "../../../utils/cardImages";
 import { cardClassName } from "../../../game/cardKinds";
@@ -52,7 +53,9 @@ function Card58DragDrop({
             </div>
           </div>
           {isFlipped58 && (
-            <button
+            <>
+<CardZoomButton cardId={58} />
+<button
               className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -61,6 +64,7 @@ function Card58DragDrop({
                 setMinimizedCards((prev) => [...prev, 58]);
               }}
             ></button>
+</>
           )}
         </div>
       )}
@@ -83,7 +87,9 @@ function Card58DragDrop({
             </div>
           </div>
           {isFlipped91 && (
-            <button
+            <>
+<CardZoomButton cardId={91} />
+<button
               className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -92,6 +98,7 @@ function Card58DragDrop({
                 setMinimizedCards((prev) => [...prev, 91]);
               }}
             ></button>
+</>
           )}
         </div>
       )}

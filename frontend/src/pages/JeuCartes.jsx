@@ -342,7 +342,7 @@ function JeuCartes() {
 
   return (
     <GameContext.Provider
-      value={{ lang: currentLang, openCard, openProp: setZoomedProp, hasCard, lockFor }}
+      value={{ lang: currentLang, openCard, openProp: setZoomedProp, zoomCard: setZoomedCardId, hasCard, lockFor }}
     >
     <div className="app">
       <GameHeader

@@ -1,3 +1,4 @@
+import CardZoomButton from "../CardZoomButton";
 import CardMarkers from "../CardMarkers";
 import CardNeeds from "../CardNeeds";
 import { getCardFront } from "../../../utils/cardImages";
@@ -46,7 +47,9 @@ function Card56Enigma({
  ></button>
       )}
       {isFlipped56 && (
-        <button
+        <>
+<CardZoomButton cardId={56} />
+<button
           className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -55,6 +58,7 @@ function Card56Enigma({
             setMinimizedCards((prev) => [...prev, 56]);
           }}
         ></button>
+</>
       )}
     </div>
   );

@@ -1,3 +1,4 @@
+import CardZoomButton from "./CardZoomButton";
 import GameCard from "./GameCard";
 import MalusCard, { MalusMessage } from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
@@ -304,7 +305,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped37 && (
-                <button
+                <>
+<CardZoomButton cardId={37} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -313,6 +316,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 37]); // ← ID de la carte
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -335,7 +339,9 @@ function GameBoard({
       </div>
     </div>
     {isFlipped39 && (
-      <button
+      <>
+<CardZoomButton cardId={39} />
+<button
         className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -344,6 +350,7 @@ function GameBoard({
           setMinimizedCards((prev) => [...prev, 39]);
         }}
       ></button>
+</>
     )}
   </div>
 )}
@@ -413,7 +420,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped16 && (
-                <button
+                <>
+<CardZoomButton cardId={16} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -422,6 +431,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 16]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -482,7 +492,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped76 && (
-                <button
+                <>
+<CardZoomButton cardId={76} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -491,6 +503,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 76]); // ← ID de la carte
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -558,7 +571,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped6 && (
-                <button
+                <>
+<CardZoomButton cardId={6} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -567,6 +582,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 6]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -592,7 +608,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped7 && (
-                <button
+                <>
+<CardZoomButton cardId={7} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -601,6 +619,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 7]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -626,7 +645,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped8 && (
-                <button
+                <>
+<CardZoomButton cardId={8} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -635,6 +656,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 8]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -660,7 +682,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped90 && (
-                <button
+                <>
+<CardZoomButton cardId={90} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -669,6 +693,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 90]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -704,7 +729,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped11 && (
-                <button
+                <>
+<CardZoomButton cardId={11} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -713,6 +740,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 11]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -783,7 +811,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped45 && (
-                <button
+                <>
+<CardZoomButton cardId={45} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -792,6 +822,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 45]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -842,7 +873,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped61 && (
-                <button
+                <>
+<CardZoomButton cardId={61} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -851,6 +884,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 61]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -876,7 +910,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped62 && (
-                <button
+                <>
+<CardZoomButton cardId={62} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -885,6 +921,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 62]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -909,7 +946,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped63 && (
-                <button
+                <>
+<CardZoomButton cardId={63} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -918,6 +957,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 63]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -941,7 +981,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped64 && (
-                <button
+                <>
+<CardZoomButton cardId={64} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -950,6 +992,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 64]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1006,7 +1049,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped31 && (
-                <button
+                <>
+<CardZoomButton cardId={31} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1015,6 +1060,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 31]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1045,7 +1091,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped21 && (
-                <button
+                <>
+<CardZoomButton cardId={21} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1054,6 +1102,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 21]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1097,7 +1146,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped2 && (
-                <button
+                <>
+<CardZoomButton cardId={2} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1106,6 +1157,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 2]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1130,7 +1182,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped3 && (
-                <button
+                <>
+<CardZoomButton cardId={3} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1139,6 +1193,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 3]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1165,7 +1220,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped4 && (
-                <button
+                <>
+<CardZoomButton cardId={4} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1174,6 +1231,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 4]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1243,7 +1301,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped88 && (
-                <button
+                <>
+<CardZoomButton cardId={88} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1252,6 +1312,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 88]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1277,7 +1338,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped85 && (
-                <button
+                <>
+<CardZoomButton cardId={85} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1287,6 +1350,7 @@ function GameBoard({
                     triggerMalusCard("85", setShowCard85, setIsFlipped85);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1312,7 +1376,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped84 && (
-                <button
+                <>
+<CardZoomButton cardId={84} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1322,6 +1388,7 @@ function GameBoard({
                     triggerMalusCard("84", setShowCard84, setIsFlipped84);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1347,7 +1414,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped44 && (
-                <button
+                <>
+<CardZoomButton cardId={44} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1356,6 +1425,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 44]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1400,7 +1470,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped93 && (
-                <button
+                <>
+<CardZoomButton cardId={93} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1409,6 +1481,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 93]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1445,7 +1518,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped94 && (
-                <button
+                <>
+<CardZoomButton cardId={94} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1454,6 +1529,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 94]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1479,7 +1555,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped95 && (
-                <button
+                <>
+<CardZoomButton cardId={95} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1488,6 +1566,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 95]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
@@ -1512,7 +1591,9 @@ function GameBoard({
                 </div>
               </div>
               {isFlipped5 && (
-                <button
+                <>
+<CardZoomButton cardId={5} />
+<button
                   className="minimize-btn"
           title="Réduire la carte"
           aria-label="Réduire la carte"
@@ -1521,6 +1602,7 @@ function GameBoard({
                     setMinimizedCards((prev) => [...prev, 5]);
                   }}
                 ></button>
+</>
               )}
             </div>
           )}
