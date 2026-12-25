@@ -86,7 +86,7 @@ Fichiers concernés :
   pastille de carte déjà acquise ramène à cette carte (`focusCard`).
 - `components/game/CardZoomButton.jsx` : bouton loupe (ouvre la modale de zoom).
 - `game/cardKinds.js` : classe CSS `card--scene | clue | malus` selon la carte
-  (`SCENE_CARD_IDS` est écrit en dur) et `cardOrder` (ordre d'affichage, voir §4).
+  (`SCENE_CARD_IDS` est écrit en dur). `game/boardOrder.js` : ordre d'affichage, voir §4.
 - `styles/JeuCartes.css` : presque tout le style de la page ; `styles/tokens.css` :
   variables (couleurs, tailles, polices `--font-card`, `--font-card-mono`).
 - Polices des éléments de carte : Liberation Sans (« Card Sans ») et FreeMono Bold,
@@ -97,33 +97,57 @@ Fichiers concernés :
 
 ## 4. Le « bureau » : quelles cartes, dans quel ordre
 
-### 4.1 La grille
+### 4.1 Les rangées
 
-Les cartes sont dans `<div className="cards-row">` (`GameBoard.jsx`), une
-**grille CSS de 4 colonnes** (`.cards-row` dans `JeuCartes.css`) :
+`GameBoard.jsx` découpe la séquence des cartes présentes en **rangées : une par scène**. Une
+rangée (`.cards-section`) contient la scène puis les cartes découvertes après elle ; la première
+colonne ne contient donc que des scènes (contour jaune). Seule la première rangée peut
+commencer sans scène (si une scène a été retirée par le jeu, ses cartes restantes rejoignent la
+rangée précédente).
 
-- taille d'une carte : `--card-size = clamp(120px, (100cqw − 3×40px) / 4, 350px)`,
-  c'est-à-dire qu'elle s'adapte à la largeur de la fenêtre, plafonnée à 350 px ;
-- écart de 40 px ; la zone défile verticalement (`.cards-scroll`).
+Les cartes d'une rangée **se chevauchent légèrement**, comme une main de cartes : la scène reste à
+gauche, la première carte se place à côté d'elle, puis chacune recouvre `OVERLAP` (15 %) de la
+précédente. Le calcul est dans `game/boardLayout.js` (`layoutLines`, testé), appelé par `GameBoard.jsx`
+avec la largeur de la zone (suivie par un `ResizeObserver`) :
+
+- le chevauchement **augmente quand la rangée ne tient pas** dans la largeur de la fenêtre ;
+- il ne descend jamais sous un **plancher** : la partie visible d'une carte recouverte doit contenir la
+  moitié de la carte et la moitié de la pastille de son numéro (centrée en pied de carte), pour que le
+  numéro reste entièrement visible (`PASTILLE`) ;
+- les cartes qui ne tiennent pas, même avec ce plancher, passent sur une **ligne suivante** de la rangée, qui commence sous la première carte de la ligne du dessus (deuxième emplacement, sous rien : la place de la scène reste vide).
+
+La carte sur laquelle le joueur clique passe au premier plan (classe `card--front`, `z-index`) pour que
+tous ses éléments soient accessibles ; elle le reste jusqu'au clic sur une autre. Taille d'une carte :
+`--card-size = clamp(120px, (100cqw − 3×40px) / 4, 350px)` (`cardSize` en JavaScript, qui doit rester
+identique). Le CSS (`.cards-row`, `.cards-section`, `.cards-line`, `.card--front` de `JeuCartes.css`)
+reçoit de `GameBoard` la largeur visible d'une carte dans `--clue-step` ; la zone défile verticalement
+(`.cards-scroll`).
 
 ### 4.2 L'ordre des cartes
 
-`GameBoard.jsx` fait une boucle sur `CARD_IDS` (`game/cardRegistry.js`) ; chaque
-composant porte un `order` CSS égal à son **numéro affiché** (`cardOrder(id)` dans
-`game/cardKinds.js`). L'ordre d'affichage est donc l'ordre des numéros, quel que soit
-l'ordre d'apparition ; l'ordre de la liste `CARD_IDS` n'a aucune importance. Cela permet de
-retrouver facilement une carte requise déjà découverte. Une carte fusionnée a son propre
-numéro (`label`, par exemple « 58-91 ») : on prend le premier nombre.
+L'ordre est celui de la **découverte** : les nouvelles cartes s'ajoutent à la suite de la séquence,
+quel que soit leur numéro. La règle est dans `game/boardOrder.js` (`placeCard`, testée) :
 
-Une carte qui n'est pas sur le bureau (pas encore révélée, réduite, ou retirée par le jeu)
-ne produit rien : la grille se **compacte** autour des cartes présentes, et une carte qui
-apparaît s'insère à sa place numérique.
+- une carte révélée s'ajoute à la fin ;
+- une **scène** (cartes 1, 16, 37, 45, 76 : `SCENE_CARD_IDS`) ouvre une nouvelle rangée et
+  s'ajoute toujours à la fin ;
+- si le joueur **revient sur une carte** dont un marqueur n'avait pas été exploré, la carte
+  trouvée se place à la fin de la rangée de cette carte, juste avant la scène suivante, au
+  lieu de tomber après tout le reste.
+
+`JeuCartes.jsx` tient la séquence (`boardSequence`, exposée dans le contexte sous le nom `sequence`) :
+toute apparition passe par `setCardVisible`, et la carte d'origine du marqueur cliqué est transmise
+par `openCard(id, from)`. Les révélations sans marqueur (indices, téléphone, fusion) s'ajoutent
+à la fin.
+
+Une carte qui n'est pas sur le bureau (pas encore révélée, réduite, ou retirée par le jeu) est
+simplement absente des rangées.
 
 ### 4.3 Modifier l'affichage
 
-- **Changer l'ordre** : `cardOrder` dans `game/cardKinds.js` (par exemple y mettre
-  l'ordre d'arrivée au lieu du numéro).
-- **Changer le nombre de colonnes ou la taille** : `.cards-row` dans `JeuCartes.css`.
+- **Changer l'ordre** : `placeCard` dans `game/boardOrder.js` (par exemple remettre l'ordre des
+  numéros : `order` = numéro de la carte).
+- **Changer le chevauchement** : `OVERLAP` et `PASTILLE` dans `game/boardLayout.js` ; **la taille** : `--card-size` (CSS) et `cardSize` (JavaScript).
 
 ---
 
@@ -178,7 +202,7 @@ Trois mécanismes distincts, à ne pas confondre :
 
 Les composants de carte ne reçoivent rien en paramètre : ils lisent l'état du jeu et
 agissent dessus par un **contexte React** (`game/GameContext.js`, `useGame()`) :
-`lang`, `openCard`, `openProp`, `zoomCard`, `focusCard`, `hasCard`, `lockFor`,
+`lang`, `openCard`, `openProp`, `zoomCard`, `focusCard`, `sequence`, `isFront`, `bringToFront`, `hasCard`, `lockFor`,
 `isSpent`, `isVisible`, `isFlipped`, `isMinimized`, `flip`, `minimize`, `hasHint`,
 `openHint`, `openTool`, `merge`. Le fournisseur englobe toute la page dans
 `JeuCartes.jsx` (objet `gameContext`) ; c'est le **seul endroit** où ces fonctions
@@ -241,7 +265,7 @@ analyse fréquentielle, rotors (le serveur calcule l'Enigma, `backend/routes/cry
 | Changer l'apparence des marqueurs (taille, halo, survol, marqueur épuisé) | `.marker*` dans `JeuCartes.css` ; taille : `--marker-size` ; comportement : `components/game/CardMarkers.jsx` |
 | Changer le cadre des cartes (bandeaux marine, pastille du numéro, ombre) | `.card*` dans `JeuCartes.css`, couleurs dans `tokens.css` |
 | Changer les boutons d'une carte (loupe, réduire) | `.btn-zoom-card`, `.minimize-btn`, `.modal-close` dans `JeuCartes.css` |
-| Changer l'ordre ou la disposition des cartes | §4 ci-dessus : `cardOrder` dans `game/cardKinds.js` (ordre), `.cards-row` (grille) |
+| Changer l'ordre ou la disposition des cartes | §4 ci-dessus : `placeCard` dans `game/boardOrder.js` (ordre), `game/boardLayout.js` (chevauchement), `.cards-row` / `.cards-line` (rangées) |
 | Changer quelles cartes disparaissent quand une autre est retournée | table `FLIP_REMOVES` dans `game/cardRegistry.js` |
 | Rendre cliquable le clavier dessiné sur une carte | `tool` et `tool_area` dans `cards.yml` (voir `CONVENTIONS.md`) |
 | Changer une réponse d'énigme | `pages/JeuCartes.jsx` (téléphone, morse), `data/hintsData.js`, `utils/cardLocks.js` |
