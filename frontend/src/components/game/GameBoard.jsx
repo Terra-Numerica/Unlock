@@ -5,7 +5,6 @@ import Card97Choices from "./cards/Card97Choices";
 import Card96Choices from "./cards/Card96Choices";
 import Card56Enigma from "./cards/Card56Enigma";
 import Card58DragDrop from "./cards/Card58DragDrop";
-import Card55Info from "./cards/Card55Info";
 
 function GameBoard({
   showCard2,
@@ -21,7 +20,6 @@ function GameBoard({
   showCard8,
   isFlipped8,
   isFlipped9,
-  setShowCard22,
   showCard38,
   setShowCard38,
   isFlipped38,
@@ -50,9 +48,7 @@ function GameBoard({
   isFlipped44,
   showCard49,
   isFlipped49,
-  showCard55,
   setShowCard55,
-  isFlipped55,
   showCard56,
   isFlipped56,
   setIsFlipped56,
@@ -104,7 +100,6 @@ function GameBoard({
   handleSafeCardClick,
   triggerMalusCard,
   openHintModal,
-  handleFlip55,
   handleFlip96,
   handleFlip97,
   lock97,
@@ -148,15 +143,7 @@ function GameBoard({
           <MalusCard id={40} visible={showCard40} flipped={isFlipped40} minimizedCards={minimizedCards} />
           <MalusCard id={41} visible={showCard41} flipped={isFlipped41} minimizedCards={minimizedCards} />
 
-          <Card55Info
-            showCard55={showCard55}
-            isFlipped55={isFlipped55}
-            minimizedCards={minimizedCards}
-            handleSafeCardClick={handleSafeCardClick}
-            handleFlip55={handleFlip55}
-            setShowCard22={setShowCard22}
-            setMinimizedCards={setMinimizedCards}
-          />
+          <Card id={55} />
 
           <Card id={16} />
 
