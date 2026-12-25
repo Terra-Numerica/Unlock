@@ -13,50 +13,42 @@ function createInitialCards() {
   return cards;
 }
 
-export function createCardFlipHandlers(actions) {
+/**
+ * Cards the game takes off the board when a card is flipped (they end up in the history):
+ * flipping the key card removes the listed ones.
+ */
+export const FLIP_REMOVES = {
+  11: [13, 78],
+  37: [1, 23, 26],
+  50: [31, 62, 67],
+  55: [14, 16, 17, 18, 37, 59, 76, 97, 91],
+  62: [56, 71, 74],
+  88: [4, 50, 75],
+  96: [88],
+  97: [9, 96],
+};
+
+/** Returns flipCard(id): flip a card and apply the removals attached to it, if any. */
+export function createCardFlip(actions) {
   const { setCardVisible, setCardFlipped, setMinimizedCards, setDeletedCards } =
     actions;
 
-  const hideAndDelete = (ids) => {
-    ids.forEach((id) => setCardVisible(id, false));
-    setMinimizedCards((prev) => prev.filter((cardId) => !ids.includes(cardId)));
-    setDeletedCards((prev) => [...prev, ...ids]);
+  return (id) => {
+    setCardFlipped(id, true);
+    const removed = FLIP_REMOVES[id];
+    if (!removed) return;
+    removed.forEach((removedId) => setCardVisible(removedId, false));
+    setMinimizedCards((prev) => prev.filter((cardId) => !removed.includes(cardId)));
+    setDeletedCards((prev) => [...prev, ...removed]);
   };
+}
 
-  return {
-    handleFlip11: () => {
-      setCardFlipped(11, true);
-      hideAndDelete([13, 78]);
-    },
-    handleFlip62: () => {
-      setCardFlipped(62, true);
-      hideAndDelete([56, 71, 74]);
-    },
-    handleFlip50: () => {
-      setCardFlipped(50, true);
-      hideAndDelete([31, 62, 67]);
-    },
-    handleFlip88: () => {
-      setCardFlipped(88, true);
-      hideAndDelete([4, 50, 75]);
-    },
-    handleFlip55: () => {
-      setCardFlipped(55, true);
-      hideAndDelete([14, 16, 17, 18, 37, 59, 76, 97, 91]);
-    },
-    handleFlip96: () => {
-      setCardFlipped(96, true);
-      hideAndDelete([88]);
-    },
-    handleFlip37: () => {
-      setCardFlipped(37, true);
-      hideAndDelete([1, 23, 26]);
-    },
-    handleFlip97: () => {
-      setCardFlipped(97, true);
-      hideAndDelete([9, 96]);
-    },
-  };
+/** handleFlipN() for each card with removals (kept for the components not yet on the generic API). */
+export function createCardFlipHandlers(actions) {
+  const flipCard = createCardFlip(actions);
+  return Object.fromEntries(
+    Object.keys(FLIP_REMOVES).map((id) => [`handleFlip${id}`, () => flipCard(Number(id))]),
+  );
 }
 
 export function buildCardCompat(cards, setCardVisible, setCardFlipped) {

@@ -8,6 +8,13 @@ import { createContext, useContext } from "react";
  *  - zoomCard(id): show the picture of a card full screen;
  *  - hasCard(id): does the player have this card (flipped, or merged into another one);
  *  - lockFor(id): { locked, message } for the markers of card `id`.
+ *
+ * Board state and actions of a card, so that a card component only needs its id:
+ *  - isVisible(id) / isFlipped(id) / isMinimized(id);
+ *  - flip(id): the player flips the card (once per card), with the removals attached to it;
+ *  - minimize(id): put the card in the reduced tray;
+ *  - hasHint(id) / openHint(id): the hint modal of the puzzle of this card;
+ *  - openTool(kind): the keypad of the card ("phone" | "morse").
  */
 export const GameContext = createContext({
   lang: "fr",
@@ -16,6 +23,14 @@ export const GameContext = createContext({
   zoomCard: () => {},
   hasCard: () => false,
   lockFor: () => ({ locked: false, message: null }),
+  isVisible: () => false,
+  isFlipped: () => false,
+  isMinimized: () => false,
+  flip: () => {},
+  minimize: () => {},
+  hasHint: () => false,
+  openHint: () => {},
+  openTool: () => {},
 });
 
 export const useGame = () => useContext(GameContext);

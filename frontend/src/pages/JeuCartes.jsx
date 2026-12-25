@@ -31,7 +31,7 @@ import { useGameTimer } from "../hooks/useGameTimer";
 import { usePenalty } from "../hooks/usePenalty";
 import { useHints } from "../hooks/useHints";
 import { useVictoryFlow } from "../hooks/useVictoryFlow";
-import { createCardFlipHandlers } from "../game/cardRegistry";
+import { createCardFlip, createCardFlipHandlers } from "../game/cardRegistry";
 import { createHintsData } from "../data/hintsData";
 
 function JeuCartes() {
@@ -234,6 +234,17 @@ function JeuCartes() {
     [setCardVisible, setCardFlipped],
   );
 
+  const flipCard = useMemo(
+    () =>
+      createCardFlip({
+        setCardVisible,
+        setCardFlipped,
+        setMinimizedCards,
+        setDeletedCards,
+      }),
+    [setCardVisible, setCardFlipped],
+  );
+
   useEffect(() => {
     if (isFlipped22) {
       const timer = setTimeout(() => {
@@ -340,10 +351,26 @@ function JeuCartes() {
     }
   };
 
+  // What a card component needs from the board (see GameContext.js)
+  const gameContext = {
+    lang: currentLang,
+    openCard,
+    openProp: setZoomedProp,
+    zoomCard: setZoomedCardId,
+    hasCard,
+    lockFor,
+    isVisible: registry.isCardVisible,
+    isFlipped: registry.isCardFlipped,
+    isMinimized: (id) => minimizedCards.includes(id),
+    flip: (id) => handleSafeCardClick(`card${id}`, () => flipCard(id)),
+    minimize: (id) => setMinimizedCards((prev) => [...prev, id]),
+    hasHint: (id) => `card${id}` in hintsData,
+    openHint: (id) => openHintModal(`card${id}`),
+    openTool: (kind) => (kind === "phone" ? setShowPhone(true) : setShowMorseHelp(true)),
+  };
+
   return (
-    <GameContext.Provider
-      value={{ lang: currentLang, openCard, openProp: setZoomedProp, zoomCard: setZoomedCardId, hasCard, lockFor }}
-    >
+    <GameContext.Provider value={gameContext}>
     <div className="app">
       <GameHeader
         temps={temps}
