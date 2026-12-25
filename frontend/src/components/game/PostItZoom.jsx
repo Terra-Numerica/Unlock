@@ -8,9 +8,7 @@ function PostItZoom({ name, onClose }) {
   return (
     <div className="overlay-postit" onClick={onClose}>
       <div className="postit-zoom" role="dialog" aria-label={postIt.title} onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="close-btn" onClick={onClose} aria-label="Fermer">
-          ×
-        </button>
+        <button type="button" className="modal-close" onClick={onClose} aria-label="Fermer"></button>
         <p className="postit-title">{postIt.title}</p>
         {postIt.lines.map((line) => (
           <p key={line} className="postit-line">

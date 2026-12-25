@@ -14,28 +14,34 @@ function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
         <p className="history-subtitle">
           Ces cartes ont été retirées du plateau au fil de la partie.
         </p>
-        <button className="close-btn" onClick={onClose}>
-          ×
-        </button>
+        <button
+          type="button"
+          className="modal-close"
+          onClick={onClose}
+          aria-label="Fermer"
+        ></button>
         <div className="history-cards-list">
           {deletedCards.length === 0 ? (
             <p className="no-history">Aucune carte retirée pour le moment</p>
           ) : (
             <ul className="history-numbers-list">
               {deletedCards.map((cardId, index) => (
-                <li key={index} className="history-number-item">
-                  <CardPicture
-                    id={cardId}
-                    alt={`Carte ${getCardDisplayId(cardId)}`}
-                    className="history-card-thumbnail"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onZoomCard(cardId);
-                    }}
-                  />
-                  <span className="history-card-label">
-                    Carte {getCardDisplayId(cardId)}
-                  </span>
+                <li key={index}>
+                  <button
+                    type="button"
+                    className="history-number-item"
+                    onClick={() => onZoomCard(cardId)}
+                    title="Agrandir la carte"
+                  >
+                    <CardPicture
+                      id={cardId}
+                      alt=""
+                      className="history-card-thumbnail"
+                    />
+                    <span className="history-card-label">
+                      Carte {getCardDisplayId(cardId)}
+                    </span>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -55,9 +61,12 @@ export function HistoryZoomModal({ cardId, onClose }) {
         className="history-zoom-container"
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="history-zoom-close" onClick={onClose}>
-          ×
-        </button>
+        <button
+          type="button"
+          className="modal-close"
+          onClick={onClose}
+          aria-label="Fermer"
+        ></button>
         <CardPicture
           id={cardId}
           alt={`Carte ${getCardDisplayId(cardId)}`}
