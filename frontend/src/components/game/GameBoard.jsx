@@ -1,7 +1,6 @@
 import Card from "./Card";
 import MalusCard from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
-import Card1Start from "./cards/Card1Start";
 import Card26Enigma from "./cards/Card26Enigma";
 import Card97Choices from "./cards/Card97Choices";
 import Card96Choices from "./cards/Card96Choices";
@@ -12,9 +11,6 @@ import Card13Enigma from "./cards/Card13Enigma";
 import Card55Info from "./cards/Card55Info";
 
 function GameBoard({
-  showCard1,
-  isFlipped1,
-  setIsFlipped1,
   showCard2,
   isFlipped2,
   showCard3,
@@ -39,9 +35,7 @@ function GameBoard({
   isFlipped13,
   setIsFlipped13,
   setShowCard22,
-  setShowCard23,
   showCard26,
-  setShowCard26,
   isFlipped26,
   setIsFlipped26,
   setShowCard37,
@@ -159,16 +153,7 @@ function GameBoard({
   return (
       <div className="cards-scroll">
         <div className="cards-row">
-          <Card1Start
-            showCard1={showCard1}
-            isFlipped1={isFlipped1}
-            minimizedCards={minimizedCards}
-            handleSafeCardClick={handleSafeCardClick}
-            setIsFlipped1={setIsFlipped1}
-            setShowCard23={setShowCard23}
-            setShowCard26={setShowCard26}
-            setMinimizedCards={setMinimizedCards}
-          />
+          <Card id={1} />
 
           <Card26Enigma
             showCard26={showCard26}

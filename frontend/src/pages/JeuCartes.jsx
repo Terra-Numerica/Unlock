@@ -43,7 +43,7 @@ function JeuCartes() {
 
   const registry = useCardRegistry();
   const {
-    showCard1, isFlipped1, setIsFlipped1,
+    setIsFlipped1,
     showCard2, isFlipped2,
     showCard3, isFlipped3,
     isFlipped4,
@@ -57,8 +57,8 @@ function JeuCartes() {
     isFlipped17,
     isFlipped18,
     setShowCard22, isFlipped22,
-    setShowCard23, isFlipped23,
-    showCard26, setShowCard26, isFlipped26, setIsFlipped26,
+    isFlipped23,
+    showCard26, isFlipped26, setIsFlipped26,
     setIsFlipped31,
     setShowCard37,
     showCard38, setShowCard38, isFlipped38, setIsFlipped38,
@@ -402,9 +402,6 @@ function JeuCartes() {
       />
 
       <GameBoard
-        showCard1={showCard1}
-        isFlipped1={isFlipped1}
-        setIsFlipped1={setIsFlipped1}
         showCard2={showCard2}
         isFlipped2={isFlipped2}
         showCard3={showCard3}
@@ -429,9 +426,7 @@ function JeuCartes() {
         isFlipped13={isFlipped13}
         setIsFlipped13={setIsFlipped13}
         setShowCard22={setShowCard22}
-        setShowCard23={setShowCard23}
         showCard26={showCard26}
-        setShowCard26={setShowCard26}
         isFlipped26={isFlipped26}
         setIsFlipped26={setIsFlipped26}
         setShowCard37={setShowCard37}
