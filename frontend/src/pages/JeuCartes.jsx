@@ -31,7 +31,7 @@ import { useGameTimer } from "../hooks/useGameTimer";
 import { usePenalty } from "../hooks/usePenalty";
 import { useHints } from "../hooks/useHints";
 import { useVictoryFlow } from "../hooks/useVictoryFlow";
-import { createCardFlip, createCardFlipHandlers } from "../game/cardRegistry";
+import { createCardFlip } from "../game/cardRegistry";
 import { createHintsData } from "../data/hintsData";
 
 function JeuCartes() {
@@ -42,36 +42,16 @@ function JeuCartes() {
   const t = currentLang === "en" ? en : fr;
 
   const registry = useCardRegistry();
-  const {
-    setIsFlipped1,
-    setIsFlipped13,
-    isFlipped17,
-    isFlipped18,
-    isFlipped22,
-    setIsFlipped26,
-    setIsFlipped31,
-    setShowCard37,
-    setShowCard39,
-    setIsFlipped50,
-    setShowCard55,
-    setIsFlipped56,
-    setShowCard62, isFlipped62,
-    isFlipped67,
-    isFlipped71,
-    isFlipped74,
-    setShowCard88, setIsFlipped88,
-    setIsFlipped96,
-    setShowCard97, setIsFlipped97,
-    setCardVisible,
-    setCardFlipped,
-  } = registry;
+  const { setCardVisible, setCardFlipped } = registry;
+  const flipped = registry.isCardFlipped;
 
-  const hasCard71 = isFlipped71;
-  const hasCard67 = isFlipped67;
-  const hasCard62 = isFlipped62;
-  const hasCard74 = isFlipped74;
-  const hasCard17 = isFlipped17;
-  const hasCard18 = isFlipped18;
+  const hasCard71 = flipped(71);
+  const hasCard67 = flipped(67);
+  const hasCard62 = flipped(62);
+  const hasCard74 = flipped(74);
+  const hasCard17 = flipped(17);
+  const hasCard18 = flipped(18);
+  const isFlipped22 = flipped(22);
 
   const [showMorseHelp, setShowMorseHelp] = useState(false);
   const [showPhone, setShowPhone] = useState(false);
@@ -133,7 +113,7 @@ function JeuCartes() {
   const cancelQuit = () => setShowQuitModal(false);
 
   const handleMorseSuccess = () => {
-    setShowCard88(true);
+    setCardVisible(88, true);
     triggerAlert("Code Morse correct ! La carte 88 est apparue.");
   };
 
@@ -172,20 +152,6 @@ function JeuCartes() {
     }
   };
 
-  const {
-    handleFlip11,
-    handleFlip97,
-  } = useMemo(
-    () =>
-      createCardFlipHandlers({
-        setCardVisible,
-        setCardFlipped,
-        setMinimizedCards,
-        setDeletedCards,
-      }),
-    [setCardVisible, setCardFlipped],
-  );
-
   const flipCard = useMemo(
     () =>
       createCardFlip({
@@ -194,7 +160,7 @@ function JeuCartes() {
         setMinimizedCards,
         setDeletedCards,
       }),
-    [setCardVisible, setCardFlipped],
+    [setCardVisible, setCardFlipped, setMinimizedCards, setDeletedCards],
   );
 
   useEffect(() => {
@@ -206,7 +172,7 @@ function JeuCartes() {
     }
   }, [isFlipped22]);
 
-  const lock97 = getLockInfoForCard97(hasCard17, hasCard18, isFlipped17, isFlipped18);
+  const lock97 = getLockInfoForCard97(hasCard17, hasCard18, flipped(17), flipped(18));
   const lock56 = getLockInfoForCard56(hasCard74, hasCard71);
   const lock31 = getLockInfoForCard31(hasCard67, hasCard62);
 
@@ -239,45 +205,12 @@ function JeuCartes() {
   const hintsData = useMemo(
     () =>
       createHintsData({
-        setShowCard37,
-        setIsFlipped1,
-        setIsFlipped26,
-        handleFlip11,
-        setIsFlipped13,
-        setShowCard62,
-        setIsFlipped56,
-        setIsFlipped31,
-        setShowCard88,
-        setIsFlipped50,
-        setShowCard55,
-        setIsFlipped88,
+        setCardVisible,
+        setCardFlipped,
+        flipCard,
         handleSafeCardClick,
-        setShowCard39,
-        setShowCard97,
-        setIsFlipped96,
-        setIsFlipped97,
-        handleFlip97,
       }),
-    [
-      setShowCard37,
-      setIsFlipped1,
-      setIsFlipped26,
-      handleFlip11,
-      setIsFlipped13,
-      setShowCard62,
-      setIsFlipped56,
-      setIsFlipped31,
-      setShowCard88,
-      setIsFlipped50,
-      setShowCard55,
-      setIsFlipped88,
-      handleSafeCardClick,
-      setShowCard39,
-      setShowCard97,
-      setIsFlipped96,
-      setIsFlipped97,
-      handleFlip97,
-    ],
+    [setCardVisible, setCardFlipped, flipCard, handleSafeCardClick],
   );
 
   const {
@@ -292,7 +225,7 @@ function JeuCartes() {
   const handlePhoneVerify = (code) => {
     if (code === "LUNE") {
       setShowPhone(false);
-      handleSafeCardClick("reveal-37", () => setShowCard37(true));
+      handleSafeCardClick("reveal-37", () => setCardVisible(37, true));
       triggerAlert("Accès autorisé : Bureau déverrouillé !");
     } else {
       triggerAlert("Essayez encore !");

@@ -1,24 +1,7 @@
 export function createHintsData(actions) {
-  const {
-    setShowCard37,
-    setIsFlipped1,
-    setIsFlipped26,
-    handleFlip11,
-    setIsFlipped13,
-    setShowCard62,
-    setIsFlipped56,
-    setIsFlipped31,
-    setShowCard88,
-    setIsFlipped50,
-    setShowCard55,
-    setIsFlipped88,
-    handleSafeCardClick,
-    setShowCard39,
-    setShowCard97,
-    setIsFlipped96,
-    setIsFlipped97,
-    handleFlip97,
-  } = actions;
+  // setCardVisible(id, bool) / setCardFlipped(id, bool): put a card on the board / flip it;
+  // flipCard(id): flip it with the removals attached to it; handleSafeCardClick: once-per-card guard
+  const { setCardVisible, setCardFlipped, flipCard, handleSafeCardClick } = actions;
 
   return {
     card26: {
@@ -29,9 +12,9 @@ export function createHintsData(actions) {
         "Pour chaque lettre, appuyez sur la touche correspondante autant de fois que sa position (ex: pour 'C', appuyez 3 fois sur le '2').",
       ],
       solve: () => {
-        setShowCard37(true);
-        setIsFlipped1(true);
-        setIsFlipped26(true);
+        setCardVisible(37, true);
+        setCardFlipped(1, true);
+        setCardFlipped(26, true);
       },
     },
     card13: {
@@ -42,8 +25,8 @@ export function createHintsData(actions) {
         "Traduisez les 4 caractères un par un pour former un code à 4 chiffres.",
       ],
       solve: () => {
-        handleFlip11();
-        setIsFlipped13(true);
+        flipCard(11);
+        setCardFlipped(13, true);
       },
     },
     card56: {
@@ -54,8 +37,8 @@ export function createHintsData(actions) {
         "Décalez chaque lettre du message vers l'arrière dans l'alphabet pour trouver le mot de passe.",
       ],
       solve: () => {
-        setShowCard62(true);
-        setIsFlipped56(true);
+        setCardVisible(62, true);
+        setCardFlipped(56, true);
       },
     },
     card31: {
@@ -66,7 +49,7 @@ export function createHintsData(actions) {
         "Le résultat vous indique une page précise du livre 'Océan Sauvage'.",
       ],
       solve: () => {
-        setIsFlipped31(true);
+        setCardFlipped(31, true);
       },
     },
     card50: {
@@ -77,8 +60,8 @@ export function createHintsData(actions) {
         "Comptez précisément le nombre de points présents entre chaque tiret pour obtenir une suite de chiffres.",
       ],
       solve: () => {
-        setShowCard88(true);
-        setIsFlipped50(true);
+        setCardVisible(88, true);
+        setCardFlipped(50, true);
       },
     },
     card88: {
@@ -89,8 +72,8 @@ export function createHintsData(actions) {
         "Assemblez les nombres des animaux dans l'ordre de leur apparition pour créer le code final.",
       ],
       solve: () => {
-        setShowCard55(true);
-        setIsFlipped88(true);
+        setCardVisible(55, true);
+        setCardFlipped(88, true);
       },
     },
     card96: {
@@ -101,9 +84,9 @@ export function createHintsData(actions) {
         "Cherchez parmi les propositions le nom d'un célèbre diplomate français connu pour ce type de chiffre.",
       ],
       solve: () => {
-        handleSafeCardClick("reveal-39", () => setShowCard39(true));
-        handleSafeCardClick("reveal-97", () => setShowCard97(true));
-        setIsFlipped96(true);
+        handleSafeCardClick("reveal-39", () => setCardVisible(39, true));
+        handleSafeCardClick("reveal-97", () => setCardVisible(97, true));
+        setCardFlipped(96, true);
       },
     },
     card97: {
@@ -114,9 +97,9 @@ export function createHintsData(actions) {
         "Un seul de ces codes correspond à un mot de passe logique lié à la sécurité ou au système.",
       ],
       solve: () => {
-        handleSafeCardClick("reveal-55", () => setShowCard55(true));
-        setIsFlipped97(true);
-        handleFlip97();
+        handleSafeCardClick("reveal-55", () => setCardVisible(55, true));
+        setCardFlipped(97, true);
+        flipCard(97);
       },
     },
   };
