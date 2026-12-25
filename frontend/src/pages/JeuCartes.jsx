@@ -46,24 +46,21 @@ function JeuCartes() {
     showCard1, isFlipped1, setIsFlipped1,
     showCard2, isFlipped2,
     showCard3, isFlipped3,
-    showCard4, isFlipped4, setIsFlipped4,
+    isFlipped4,
     showCard5, isFlipped5,
     showCard6, setShowCard6, isFlipped6, setIsFlipped6,
     showCard7, setShowCard7, isFlipped7, setIsFlipped7,
     showCard8, setShowCard8, isFlipped8, setIsFlipped8,
-    showCard9, isFlipped9, setIsFlipped9,
-    showCard11, setShowCard11, isFlipped11, 
+    isFlipped9,
+    setShowCard11,
     showCard13, isFlipped13, setIsFlipped13,
-    showCard14, isFlipped14, setIsFlipped14,
-    showCard16, isFlipped16, setIsFlipped16,
-    showCard17, isFlipped17, setIsFlipped17,
-    showCard18, isFlipped18, setIsFlipped18,
-    showCard21, isFlipped21, setIsFlipped21,
-    showCard22, setShowCard22, isFlipped22, setIsFlipped22,
-    showCard23, setShowCard23, isFlipped23, setIsFlipped23,
+    isFlipped17,
+    isFlipped18,
+    setShowCard22, isFlipped22,
+    setShowCard23, isFlipped23,
     showCard26, setShowCard26, isFlipped26, setIsFlipped26,
-    showCard31, isFlipped31, setIsFlipped31,
-    showCard37, setShowCard37, isFlipped37, 
+    setIsFlipped31,
+    setShowCard37,
     showCard38, setShowCard38, isFlipped38, setIsFlipped38,
     showCard39, setShowCard39, isFlipped39, setIsFlipped39,
     showCard40, setShowCard40, isFlipped40, setIsFlipped40,
@@ -71,28 +68,26 @@ function JeuCartes() {
     showCard42, setShowCard42, isFlipped42, setIsFlipped42,
     showCard43, setShowCard43, isFlipped43, setIsFlipped43,
     showCard44, setShowCard44, isFlipped44, setIsFlipped44,
-    showCard45, isFlipped45, setIsFlipped45,
     showCard49, setShowCard49, isFlipped49, setIsFlipped49,
     showCard50, isFlipped50, setIsFlipped50,
-    showCard55, setShowCard55, isFlipped55, 
+    showCard55, setShowCard55, isFlipped55,
     showCard56, isFlipped56, setIsFlipped56,
     showCard58, setShowCard58, isFlipped58, setIsFlipped58,
-    showCard59, setShowCard59, 
+    setShowCard59,
     showCard61, setShowCard61, isFlipped61, setIsFlipped61,
-    showCard62, setShowCard62, isFlipped62, 
+    setShowCard62, isFlipped62,
     showCard63, setShowCard63, isFlipped63, setIsFlipped63,
     showCard64, setShowCard64, isFlipped64, setIsFlipped64,
-    showCard67, isFlipped67, setIsFlipped67,
-    showCard71, isFlipped71, setIsFlipped71,
-    showCard74, isFlipped74, setIsFlipped74,
-    showCard75, isFlipped75, setIsFlipped75,
-    showCard76, isFlipped76, setIsFlipped76,
+    isFlipped67,
+    isFlipped71,
+    isFlipped74,
+    isFlipped75,
     showCard77, setShowCard77, isFlipped77, setIsFlipped77,
-    showCard78, isFlipped78, setIsFlipped78,
+    isFlipped78,
     showCard84, setShowCard84, isFlipped84, setIsFlipped84,
     showCard85, setShowCard85, isFlipped85, setIsFlipped85,
     showCard87, setShowCard87, isFlipped87, setIsFlipped87,
-    showCard88, setShowCard88, isFlipped88, setIsFlipped88,
+    setShowCard88, setIsFlipped88,
     showCard90, setShowCard90, isFlipped90, setIsFlipped90,
     showCard91, setShowCard91, isFlipped91, setIsFlipped91,
     showCard93, isFlipped93,
@@ -216,12 +211,9 @@ function JeuCartes() {
 
   const {
     handleFlip11,
-    handleFlip62,
     handleFlip50,
-    handleFlip88,
     handleFlip55,
     handleFlip96,
-    handleFlip37,
     handleFlip97,
   } = useMemo(
     () =>
@@ -417,9 +409,6 @@ function JeuCartes() {
         isFlipped2={isFlipped2}
         showCard3={showCard3}
         isFlipped3={isFlipped3}
-        showCard4={showCard4}
-        isFlipped4={isFlipped4}
-        setIsFlipped4={setIsFlipped4}
         showCard5={showCard5}
         isFlipped5={isFlipped5}
         showCard6={showCard6}
@@ -434,48 +423,18 @@ function JeuCartes() {
         setShowCard8={setShowCard8}
         isFlipped8={isFlipped8}
         setIsFlipped8={setIsFlipped8}
-        showCard9={showCard9}
         isFlipped9={isFlipped9}
-        setIsFlipped9={setIsFlipped9}
-        showCard11={showCard11}
         setShowCard11={setShowCard11}
-        isFlipped11={isFlipped11}
         showCard13={showCard13}
         isFlipped13={isFlipped13}
         setIsFlipped13={setIsFlipped13}
-        showCard14={showCard14}
-        isFlipped14={isFlipped14}
-        setIsFlipped14={setIsFlipped14}
-        showCard16={showCard16}
-        isFlipped16={isFlipped16}
-        setIsFlipped16={setIsFlipped16}
-        showCard17={showCard17}
-        isFlipped17={isFlipped17}
-        setIsFlipped17={setIsFlipped17}
-        showCard18={showCard18}
-        isFlipped18={isFlipped18}
-        setIsFlipped18={setIsFlipped18}
-        showCard21={showCard21}
-        isFlipped21={isFlipped21}
-        setIsFlipped21={setIsFlipped21}
-        showCard22={showCard22}
         setShowCard22={setShowCard22}
-        isFlipped22={isFlipped22}
-        setIsFlipped22={setIsFlipped22}
-        showCard23={showCard23}
         setShowCard23={setShowCard23}
-        isFlipped23={isFlipped23}
-        setIsFlipped23={setIsFlipped23}
         showCard26={showCard26}
         setShowCard26={setShowCard26}
         isFlipped26={isFlipped26}
         setIsFlipped26={setIsFlipped26}
-        showCard31={showCard31}
-        isFlipped31={isFlipped31}
-        setIsFlipped31={setIsFlipped31}
-        showCard37={showCard37}
         setShowCard37={setShowCard37}
-        isFlipped37={isFlipped37}
         showCard38={showCard38}
         setShowCard38={setShowCard38}
         isFlipped38={isFlipped38}
@@ -504,9 +463,6 @@ function JeuCartes() {
         setShowCard44={setShowCard44}
         isFlipped44={isFlipped44}
         setIsFlipped44={setIsFlipped44}
-        showCard45={showCard45}
-        isFlipped45={isFlipped45}
-        setIsFlipped45={setIsFlipped45}
         showCard49={showCard49}
         setShowCard49={setShowCard49}
         isFlipped49={isFlipped49}
@@ -523,15 +479,12 @@ function JeuCartes() {
         setShowCard58={setShowCard58}
         isFlipped58={isFlipped58}
         setIsFlipped58={setIsFlipped58}
-        showCard59={showCard59}
         setShowCard59={setShowCard59}
         showCard61={showCard61}
         setShowCard61={setShowCard61}
         isFlipped61={isFlipped61}
         setIsFlipped61={setIsFlipped61}
-        showCard62={showCard62}
         setShowCard62={setShowCard62}
-        isFlipped62={isFlipped62}
         showCard63={showCard63}
         setShowCard63={setShowCard63}
         isFlipped63={isFlipped63}
@@ -540,28 +493,10 @@ function JeuCartes() {
         setShowCard64={setShowCard64}
         isFlipped64={isFlipped64}
         setIsFlipped64={setIsFlipped64}
-        showCard67={showCard67}
-        isFlipped67={isFlipped67}
-        setIsFlipped67={setIsFlipped67}
-        showCard71={showCard71}
-        isFlipped71={isFlipped71}
-        setIsFlipped71={setIsFlipped71}
-        showCard74={showCard74}
-        isFlipped74={isFlipped74}
-        setIsFlipped74={setIsFlipped74}
-        showCard75={showCard75}
-        isFlipped75={isFlipped75}
-        setIsFlipped75={setIsFlipped75}
-        showCard76={showCard76}
-        isFlipped76={isFlipped76}
-        setIsFlipped76={setIsFlipped76}
         showCard77={showCard77}
         setShowCard77={setShowCard77}
         isFlipped77={isFlipped77}
         setIsFlipped77={setIsFlipped77}
-        showCard78={showCard78}
-        isFlipped78={isFlipped78}
-        setIsFlipped78={setIsFlipped78}
         showCard84={showCard84}
         setShowCard84={setShowCard84}
         isFlipped84={isFlipped84}
@@ -574,9 +509,7 @@ function JeuCartes() {
         setShowCard87={setShowCard87}
         isFlipped87={isFlipped87}
         setIsFlipped87={setIsFlipped87}
-        showCard88={showCard88}
         setShowCard88={setShowCard88}
-        isFlipped88={isFlipped88}
         showCard90={showCard90}
         setShowCard90={setShowCard90}
         isFlipped90={isFlipped90}
@@ -601,14 +534,10 @@ function JeuCartes() {
         handleSafeCardClick={handleSafeCardClick}
         triggerMalusCard={triggerMalusCard}
         openHintModal={openHintModal}
-        handleFlip11={handleFlip11}
-        handleFlip62={handleFlip62}
         handleFlip50={handleFlip50}
-        handleFlip88={handleFlip88}
         handleFlip55={handleFlip55}
         handleFlip96={handleFlip96}
         handleFlip97={handleFlip97}
-        handleFlip37={handleFlip37}
         lock97={lock97}
         lock56={lock56}
         lock50={lock50}

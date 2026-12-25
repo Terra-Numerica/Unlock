@@ -1,4 +1,4 @@
-import GameCard from "./GameCard";
+import Card from "./Card";
 import MalusCard from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
 import Card1Start from "./cards/Card1Start";
@@ -19,9 +19,6 @@ function GameBoard({
   isFlipped2,
   showCard3,
   isFlipped3,
-  showCard4,
-  isFlipped4,
-  setIsFlipped4,
   showCard5,
   isFlipped5,
   showCard6,
@@ -36,48 +33,18 @@ function GameBoard({
   setShowCard8,
   isFlipped8,
   setIsFlipped8,
-  showCard9,
   isFlipped9,
-  setIsFlipped9,
-  showCard11,
   setShowCard11,
-  isFlipped11,
   showCard13,
   isFlipped13,
   setIsFlipped13,
-  showCard14,
-  isFlipped14,
-  setIsFlipped14,
-  showCard16,
-  isFlipped16,
-  setIsFlipped16,
-  showCard17,
-  isFlipped17,
-  setIsFlipped17,
-  showCard18,
-  isFlipped18,
-  setIsFlipped18,
-  showCard21,
-  isFlipped21,
-  setIsFlipped21,
-  showCard22,
   setShowCard22,
-  isFlipped22,
-  setIsFlipped22,
-  showCard23,
   setShowCard23,
-  isFlipped23,
-  setIsFlipped23,
   showCard26,
   setShowCard26,
   isFlipped26,
   setIsFlipped26,
-  showCard31,
-  isFlipped31,
-  setIsFlipped31,
-  showCard37,
   setShowCard37,
-  isFlipped37,
   showCard38,
   setShowCard38,
   isFlipped38,
@@ -106,9 +73,6 @@ function GameBoard({
   setShowCard44,
   isFlipped44,
   setIsFlipped44,
-  showCard45,
-  isFlipped45,
-  setIsFlipped45,
   showCard49,
   setShowCard49,
   isFlipped49,
@@ -125,15 +89,12 @@ function GameBoard({
   setShowCard58,
   isFlipped58,
   setIsFlipped58,
-  showCard59,
   setShowCard59,
   showCard61,
   setShowCard61,
   isFlipped61,
   setIsFlipped61,
-  showCard62,
   setShowCard62,
-  isFlipped62,
   showCard63,
   setShowCard63,
   isFlipped63,
@@ -142,28 +103,10 @@ function GameBoard({
   setShowCard64,
   isFlipped64,
   setIsFlipped64,
-  showCard67,
-  isFlipped67,
-  setIsFlipped67,
-  showCard71,
-  isFlipped71,
-  setIsFlipped71,
-  showCard74,
-  isFlipped74,
-  setIsFlipped74,
-  showCard75,
-  isFlipped75,
-  setIsFlipped75,
-  showCard76,
-  isFlipped76,
-  setIsFlipped76,
   showCard77,
   setShowCard77,
   isFlipped77,
   setIsFlipped77,
-  showCard78,
-  isFlipped78,
-  setIsFlipped78,
   showCard84,
   setShowCard84,
   isFlipped84,
@@ -176,9 +119,7 @@ function GameBoard({
   setShowCard87,
   isFlipped87,
   setIsFlipped87,
-  showCard88,
   setShowCard88,
-  isFlipped88,
   showCard90,
   setShowCard90,
   isFlipped90,
@@ -203,14 +144,10 @@ function GameBoard({
   handleSafeCardClick,
   triggerMalusCard,
   openHintModal,
-  handleFlip11,
-  handleFlip62,
   handleFlip50,
-  handleFlip88,
   handleFlip55,
   handleFlip96,
   handleFlip97,
-  handleFlip37,
   lock97,
   lock56,
   lock50,
@@ -254,22 +191,8 @@ function GameBoard({
           />
 
           {/* ===== CARTE 23 ===== */}
-          <GameCard
-            id={23}
-            visible={showCard23}
-            flipped={isFlipped23}
-            minimized={minimizedCards.includes(23)}
-            onSafeFlip={() => handleSafeCardClick("card23", () => setIsFlipped23(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 23])}
-          />
-          <GameCard
-            id={37}
-            visible={showCard37}
-            flipped={isFlipped37}
-            minimized={minimizedCards.includes(37)}
-            onSafeFlip={() => handleSafeCardClick("card37", handleFlip37)}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 37])}
-          />
+          <Card id={23} />
+          <Card id={37} />
 
 <MalusCard id={39} visible={showCard39} flipped={isFlipped39} minimizedCards={minimizedCards} />
 
@@ -308,43 +231,15 @@ function GameBoard({
             setMinimizedCards={setMinimizedCards}
           />
 
-          <GameCard
-            id={16}
-            visible={showCard16}
-            flipped={isFlipped16}
-            minimized={minimizedCards.includes(16)}
-            onSafeFlip={() => handleSafeCardClick("card16", () => setIsFlipped16(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 16])}
-          />
+          <Card id={16} />
 
           {/* ===== CARTE 9 ===== */}
-          <GameCard
-            id={9}
-            visible={showCard9}
-            flipped={isFlipped9}
-            minimized={minimizedCards.includes(9)}
-            onSafeFlip={() => handleSafeCardClick("card9", () => setIsFlipped9(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 9])}
-          />
+          <Card id={9} />
 
           {/* ===== CARTE 17 ===== */}
-          <GameCard
-            id={17}
-            visible={showCard17}
-            flipped={isFlipped17}
-            minimized={minimizedCards.includes(17)}
-            onSafeFlip={() => handleSafeCardClick("card17", () => setIsFlipped17(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 17])}
-          />
+          <Card id={17} />
 
-          <GameCard
-            id={76}
-            visible={showCard76}
-            flipped={isFlipped76}
-            minimized={minimizedCards.includes(76)}
-            onSafeFlip={() => handleSafeCardClick("card76", () => setIsFlipped76(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 76])}
-          />
+          <Card id={76} />
 
           <MalusCard id={87} visible={showCard87} flipped={isFlipped87} minimizedCards={minimizedCards} />
 
@@ -396,24 +291,10 @@ function GameBoard({
 
 <MalusCard id={90} visible={showCard90} flipped={isFlipped90} minimizedCards={minimizedCards} />
 
-          <GameCard
-            id={11}
-            visible={showCard11}
-            flipped={isFlipped11}
-            minimized={minimizedCards.includes(11)}
-            onSafeFlip={() => handleSafeCardClick("card11", handleFlip11)}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 11])}
-          />
+          <Card id={11} />
 
           {/* CARTE 67 */}
-          <GameCard
-            id={67}
-            visible={showCard67}
-            flipped={isFlipped67}
-            minimized={minimizedCards.includes(67)}
-            onSafeFlip={() => handleSafeCardClick("card67", () => setIsFlipped67(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 67])}
-          />
+          <Card id={67} />
 
           <Card56Enigma
             showCard56={showCard56}
@@ -434,123 +315,38 @@ function GameBoard({
             triggerMalusCard={triggerMalusCard}
           />
 
-          <GameCard
-            id={78}
-            visible={showCard78}
-            flipped={isFlipped78}
-            minimized={minimizedCards.includes(78)}
-            onSafeFlip={() => handleSafeCardClick("card78", () => setIsFlipped78(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 78])}
-          />
+          <Card id={78} />
 
 
-          <GameCard
-            id={45}
-            visible={showCard45}
-            flipped={isFlipped45}
-            minimized={minimizedCards.includes(45)}
-            onSafeFlip={() => handleSafeCardClick("card45", () => setIsFlipped45(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 45])}
-          />
+          <Card id={45} />
 
           {/* ===== CARTE 18 ===== */}
-          <GameCard
-            id={18}
-            visible={showCard18}
-            flipped={isFlipped18}
-            minimized={minimizedCards.includes(18)}
-            onSafeFlip={() => handleSafeCardClick("card18", () => setIsFlipped18(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 18])}
-          />
-          <GameCard
-            id={59}
-            visible={showCard59}
-            flipped
-            minimized={minimizedCards.includes(59)}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 59])}
-          />
+          <Card id={18} />
+          <Card id={59} />
 
           {/* ===== 71 ===== */}
-          <GameCard
-            id={71}
-            visible={showCard71}
-            flipped={isFlipped71}
-            minimized={minimizedCards.includes(71)}
-            onSafeFlip={() => handleSafeCardClick("card71", () => setIsFlipped71(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 71])}
-          />
+          <Card id={71} />
 <MalusCard id={61} visible={showCard61} flipped={isFlipped61} minimizedCards={minimizedCards} />
-          <GameCard
-            id={62}
-            visible={showCard62}
-            flipped={isFlipped62}
-            minimized={minimizedCards.includes(62)}
-            onSafeFlip={() => handleSafeCardClick("card62", handleFlip62)}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 62])}
-          />
+          <Card id={62} />
 
 <MalusCard id={63} visible={showCard63} flipped={isFlipped63} minimizedCards={minimizedCards} />
 <MalusCard id={64} visible={showCard64} flipped={isFlipped64} minimizedCards={minimizedCards} />
-          <GameCard
-            id={74}
-            visible={showCard74}
-            flipped={isFlipped74}
-            minimized={minimizedCards.includes(74)}
-            onSafeFlip={() => handleSafeCardClick("card74", () => setIsFlipped74(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 74])}
-          />
+          <Card id={74} />
 
-          <GameCard
-            id={31}
-            visible={showCard31}
-            flipped={isFlipped31}
-            minimized={minimizedCards.includes(31)}
-            onSafeFlip={() => handleSafeCardClick("card31", () => setIsFlipped31(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 31])}
-            hintId="card31"
-            onHint={openHintModal}
-          />
+          <Card id={31} />
 
-          <GameCard
-            id={21}
-            visible={showCard21}
-            flipped={isFlipped21}
-            minimized={minimizedCards.includes(21)}
-            onSafeFlip={() => handleSafeCardClick("card21", () => setIsFlipped21(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 21])}
-          />
+          <Card id={21} />
 
 
-          <GameCard
-            id={14}
-            visible={showCard14}
-            flipped={isFlipped14}
-            minimized={minimizedCards.includes(14)}
-            onSafeFlip={() => handleSafeCardClick("card14", () => setIsFlipped14(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 14])}
-          />
+          <Card id={14} />
 
-          <GameCard
-            id={75}
-            visible={showCard75}
-            flipped={isFlipped75}
-            minimized={minimizedCards.includes(75)}
-            onSafeFlip={() => handleSafeCardClick("card75", () => setIsFlipped75(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 75])}
-          />
+          <Card id={75} />
 
 <MalusCard id={2} visible={showCard2} flipped={isFlipped2} minimizedCards={minimizedCards} />
 
 <MalusCard id={3} visible={showCard3} flipped={isFlipped3} minimizedCards={minimizedCards} />
 
-          <GameCard
-            id={4}
-            visible={showCard4}
-            flipped={isFlipped4}
-            minimized={minimizedCards.includes(4)}
-            onSafeFlip={() => handleSafeCardClick("card4", () => setIsFlipped4(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 4])}
-          />
+          <Card id={4} />
 
           <Card50FlipChain
             showCard50={showCard50}
@@ -572,16 +368,7 @@ function GameBoard({
             triggerMalusCard={triggerMalusCard}
           />
 
-          <GameCard
-            id={88}
-            visible={showCard88}
-            flipped={isFlipped88}
-            minimized={minimizedCards.includes(88)}
-            onSafeFlip={() => handleSafeCardClick("card88", handleFlip88)}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 88])}
-            hintId="card88"
-            onHint={openHintModal}
-          />
+          <Card id={88} />
 
 <MalusCard id={85} visible={showCard85} flipped={isFlipped85} minimizedCards={minimizedCards} />
 
@@ -611,14 +398,7 @@ function GameBoard({
           <MalusCard id={93} visible={showCard93} flipped={isFlipped93} minimizedCards={minimizedCards} />
 
           {/* ===== CARTE 22 ===== */}
-          <GameCard
-            id={22}
-            visible={showCard22}
-            flipped={isFlipped22}
-            minimized={minimizedCards.includes(22)}
-            onSafeFlip={() => handleSafeCardClick("card22", () => setIsFlipped22(true))}
-            onMinimize={() => setMinimizedCards((prev) => [...prev, 22])}
-          />
+          <Card id={22} />
 
 
 <MalusCard id={94} visible={showCard94} flipped={isFlipped94} minimizedCards={minimizedCards} />

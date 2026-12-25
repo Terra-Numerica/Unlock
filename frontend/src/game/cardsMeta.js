@@ -42,6 +42,16 @@ export function getCardLabel(id) {
   return getCardMeta(id)?.label ?? String(id);
 }
 
+/** Keypad the card opens, if any: "phone" | "morse". */
+export function getTool(id) {
+  return getCardMeta(id)?.tool ?? null;
+}
+
+/** A card that comes face up (a card obtained by merging, like 59). */
+export function startsFaceUp(id) {
+  return Boolean(getCardMeta(id)?.face_up);
+}
+
 /** Cards the player must have to solve this one: [ids], possibly empty. */
 export function getNeeds(id) {
   return getCardMeta(id)?.needs ?? [];

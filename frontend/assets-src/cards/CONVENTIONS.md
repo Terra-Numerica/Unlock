@@ -99,6 +99,7 @@ cards:
   - id: 59
     label: "58-91"       # numéro affiché au joueur
     merge: [58, 91]      # carte obtenue en fusionnant ces deux cartes
+    face_up: true        # apparaît déjà retournée (rien à retourner)
   - id: 2
     type: malus          # carte pénalité : pas d'image, rendue en HTML
     # penalty: 10        # (facultatif) minutes, sinon defaults.malus.penalty

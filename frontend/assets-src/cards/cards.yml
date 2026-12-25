@@ -204,6 +204,7 @@ cards:
   - id: 59
     label: "58-91"      # number shown to the player instead of 59
     merge: [58, 91]     # obtained by dragging card 91 onto card 58
+    face_up: true       # comes face up: there is nothing to flip
   - id: 61
     type: malus
   - id: 62
