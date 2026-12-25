@@ -3,9 +3,11 @@ import { createContext, useContext } from "react";
 /**
  * What cards need from the game, without threading it through every component:
  *  - lang: "fr" | "en";
- *  - openCard(id): put a card on the board (a penalty card triggers its penalty);
+ *  - openCard(id, from): put a card on the board (`from`: the card whose marker was clicked) (a penalty card triggers its penalty);
  *  - openProp(name): zoom on a prop image (not a card);
  *  - zoomCard(id): show the picture of a card full screen;
+ *  - sequence: the cards in the order of discovery (game/boardOrder.js), which is the order of the board;
+ *  - isFront(id) / bringToFront(id): the card the player last clicked is drawn above its neighbours;
  *  - isSpent(id): a penalty card that already struck (its markers become inert);
  *  - focusCard(id): bring an owned card into view on the board (or show its picture if it left it);
  *  - hasCard(id): does the player have this card (flipped, or merged into another one);
@@ -25,6 +27,9 @@ export const GameContext = createContext({
   openProp: () => {},
   zoomCard: () => {},
   focusCard: () => {},
+  sequence: [],
+  isFront: () => false,
+  bringToFront: () => {},
   isSpent: () => false,
   hasCard: () => false,
   lockFor: () => ({ locked: false, message: null }),

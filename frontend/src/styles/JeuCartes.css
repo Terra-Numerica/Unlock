@@ -570,18 +570,56 @@
 }
 
 .cards-row {
-  /* 4 columns + 3 gaps (side gutters come from .app padding), capped at the default card size */
+  /* 4 columns + 3 gaps (side gutters come from .app padding), capped at the default card size;
+     game/boardLayout.js (cardSize) computes the same value */
   --card-size: clamp(120px, calc((100cqw - 3 * 40px) / 4), 350px);
-  display: grid;
-  grid-template-columns: repeat(4, var(--card-size));
-  gap: 40px;
-  justify-items: center;
-  align-items: start;
-  max-width: calc(4 * var(--card-size) + 3 * 40px);
-  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap); /* between two rows, on top of the 20px of margin above and below each card */
+  margin: 0; /* rows start at the left of the window, they are not centred */
   scroll-behavior: smooth;
-  padding-top: 120px; 
+  /* The scroller starts 30px above the bottom of the page banner: 50px + the 20px margin of the cards
+     leave the same distance (40px) between the banner and the first row as between two rows. */
+  padding-top: 50px;
   padding-bottom: 100px;
+  --row-gap: 0px;
+}
+
+/* A row (a scene and its cards) is made of lines when its cards do not fit on one */
+.cards-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Overlapping cards are laid out by GameBoard (game/boardLayout.js), which gives each line the
+   visible width of a card in --clue-step */
+.cards-line {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* A line that continues a row starts under the first card of the line above, not under the scene */
+.cards-line--indented {
+  padding-left: calc(var(--card-size) + 40px);
+}
+
+.cards-line > .card {
+  margin: 20px 0;
+  flex: none;
+}
+
+/* The scene is on the left and the first card next to it; each following card overlaps the previous one */
+.cards-line > .card--scene + .card {
+  margin-left: 40px;
+}
+
+.cards-line > .card:not(.card--scene) + .card {
+  margin-left: calc(var(--clue-step) - var(--card-size));
+}
+
+/* The card the player clicked is drawn above its neighbours, to reach all of its controls */
+.card--front {
+  z-index: 20;
 }
 
 /* Reduce button: top-right corner, half outside the card, "minimise" glyph (no close cross) */

@@ -35,7 +35,7 @@ function CardMarkers({ cardId }) {
           e.stopPropagation();
           if (locked || spent) return;
           if (marker.prop) openProp(marker.prop);
-          else openCard(marker.id);
+          else openCard(marker.id, cardId);
         }}
       >
         {invisible ? null : marker.id}

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import socket from "../socket";
 import "../styles/JeuCartes.css";
@@ -15,6 +15,8 @@ import GameHeader from "../components/game/GameHeader";
 import PasswordVictoryPanel from "../components/game/PasswordVictoryPanel";
 import GameBoard from "../components/game/GameBoard";
 import { GameContext } from "../game/GameContext";
+import { placeCard } from "../game/boardOrder";
+import { cardKind } from "../game/cardKinds";
 import PostItZoom from "../components/game/PostItZoom";
 import { getCardLabel, getNeeds, isMalus, mergedInto, mergeParts } from "../game/cardsMeta";
 import {
@@ -31,7 +33,7 @@ import { useGameTimer } from "../hooks/useGameTimer";
 import { usePenalty } from "../hooks/usePenalty";
 import { useHints } from "../hooks/useHints";
 import { useVictoryFlow } from "../hooks/useVictoryFlow";
-import { createCardFlip } from "../game/cardRegistry";
+import { CARD_IDS, createCardFlip } from "../game/cardRegistry";
 import { createHintsData } from "../data/hintsData";
 
 function JeuCartes() {
@@ -42,7 +44,34 @@ function JeuCartes() {
   const t = currentLang === "en" ? en : fr;
 
   const registry = useCardRegistry();
-  const { setCardVisible, setCardFlipped } = registry;
+  const { setCardFlipped } = registry;
+
+  // Order of the cards on the board (see game/boardOrder.js). Every card that appears goes through
+  // setCardVisible; the marker it was found on, if any, is held in originRef while openCard runs.
+  const originRef = useRef(null);
+  const [frontCard, setFrontCard] = useState(null); // last card clicked: drawn above its neighbours
+  const [boardSequence, setBoardSequence] = useState(() =>
+    CARD_IDS.filter((id) => registry.isCardVisible(id)),
+  );
+  const registrySetVisible = registry.setCardVisible;
+  const setCardVisible = useCallback(
+    (id, value) => {
+      if (value === true) {
+        const origin = originRef.current;
+        setBoardSequence((prev) => placeCard(prev, id, origin));
+        // A new scene opens a new row, possibly below the visible part of the board: scroll to it
+        if (cardKind(id) === "scene") {
+          setTimeout(() => {
+            document
+              .querySelector(`.card[data-card="${getCardLabel(id)}"]`)
+              ?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 100);
+        }
+      }
+      registrySetVisible(id, value);
+    },
+    [registrySetVisible],
+  );
   const flipped = registry.isCardFlipped;
 
   const hasCard71 = flipped(71);
@@ -193,6 +222,7 @@ function JeuCartes() {
       return;
     }
     setMinimizedCards((prev) => prev.filter((other) => other !== target));
+    setFrontCard(target);
     setTimeout(() => {
       const el = document.querySelector(`.card[data-card="${getCardLabel(target)}"]`);
       if (!el) return;
@@ -210,19 +240,24 @@ function JeuCartes() {
     specialLocks[cardId] ??
     getLockInfo(getNeeds(cardId).map((id) => ({ id, has: hasCard(id) })));
 
-  // Open the card a marker points to: a penalty card triggers its penalty, any other one is revealed,
-  // or shown again if the player already has it
-  const openCard = (id) => {
-    if (isMalus(id)) {
-      triggerMalusCard(
-        String(id),
-        (value) => setCardVisible(id, value),
-        (value) => setCardFlipped(id, value),
-      );
-    } else if (registry.isCardVisible(id) || visitedCards.includes(`reveal-${id}`)) {
-      focusCard(id);
-    } else {
-      handleSafeCardClick(`reveal-${id}`, () => setCardVisible(id, true));
+  // Open the card a marker points to (`from`: the card the marker is on): a penalty card triggers its
+  // penalty, any other one is revealed, or shown again if the player already has it
+  const openCard = (id, from = null) => {
+    originRef.current = from;
+    try {
+      if (isMalus(id)) {
+        triggerMalusCard(
+          String(id),
+          (value) => setCardVisible(id, value),
+          (value) => setCardFlipped(id, value),
+        );
+      } else if (registry.isCardVisible(id) || visitedCards.includes(`reveal-${id}`)) {
+        focusCard(id);
+      } else {
+        handleSafeCardClick(`reveal-${id}`, () => setCardVisible(id, true));
+      }
+    } finally {
+      originRef.current = null;
     }
   };
 
@@ -263,6 +298,9 @@ function JeuCartes() {
     openProp: setZoomedProp,
     zoomCard: setZoomedCardId,
     focusCard,
+    sequence: boardSequence,
+    isFront: (id) => id === frontCard,
+    bringToFront: setFrontCard,
     isSpent: (id) => visitedCards.includes(String(id)),
     hasCard,
     lockFor,

@@ -2,7 +2,7 @@ import CardZoomButton from "./CardZoomButton";
 import CardMarkers from "./CardMarkers";
 import CardNeeds from "./CardNeeds";
 import { getCardFront } from "../../utils/cardImages";
-import { cardClassName, cardOrder } from "../../game/cardKinds";
+import { cardClassName } from "../../game/cardKinds";
 import { getCardLabel, getTool, getToolArea, mergeRole, startsFaceUp } from "../../game/cardsMeta";
 import { useGame } from "../../game/GameContext";
 
@@ -30,8 +30,8 @@ function Card({ id }) {
 
   return (
     <div
-      className={cardClassName(id, flipped)}
-      style={{ order: cardOrder(id) }}
+      className={cardClassName(id, flipped, game.isFront(id) ? "card--front" : "")}
+      onClickCapture={() => game.bringToFront(id)}
       data-card={getCardLabel(id)}
       onClick={flipped ? undefined : () => game.flip(id)}
       draggable={merge?.role === "dragged" || undefined}

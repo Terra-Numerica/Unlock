@@ -1,4 +1,4 @@
-import { cardClassName, cardOrder, MALUS_CARD_IDS } from "../../game/cardKinds";
+import { cardClassName, MALUS_CARD_IDS } from "../../game/cardKinds";
 import { malusMessage } from "../../game/cardsMeta";
 import { useGame } from "../../game/GameContext";
 
@@ -15,7 +15,11 @@ function MalusCard({ id }) {
   const flipped = game.isFlipped(id);
 
   return (
-    <div className={cardClassName(id, flipped)} style={{ order: cardOrder(id) }} data-card={id}>
+    <div
+      className={cardClassName(id, flipped, game.isFront(id) ? "card--front" : "")}
+      onClickCapture={() => game.bringToFront(id)}
+      data-card={id}
+    >
       <div className="card-inner">
         <div className="card-face back">
           <span className="card-no">{id}</span>
