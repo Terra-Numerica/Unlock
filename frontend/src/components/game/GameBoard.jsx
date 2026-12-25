@@ -1,4 +1,3 @@
-import CardZoomButton from "./CardZoomButton";
 import GameCard from "./GameCard";
 import MalusCard from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
@@ -11,10 +10,6 @@ import Card56Enigma from "./cards/Card56Enigma";
 import Card58DragDrop from "./cards/Card58DragDrop";
 import Card13Enigma from "./cards/Card13Enigma";
 import Card55Info from "./cards/Card55Info";
-import { cardClassName, cardOrder } from "../../game/cardKinds";
-import CardMarkers from "./CardMarkers";
-import CardNeeds from "./CardNeeds";
-import { getCardFront } from "../../utils/cardImages";
 
 function GameBoard({
   showCard1,
@@ -267,52 +262,14 @@ function GameBoard({
             onSafeFlip={() => handleSafeCardClick("card23", () => setIsFlipped23(true))}
             onMinimize={() => setMinimizedCards((prev) => [...prev, 23])}
           />
-          {/* ===== 37 ===== */}
-          {showCard37 && !minimizedCards.includes(37) && (
-            <div
-              className={cardClassName(37, isFlipped37)} style={{ order: cardOrder(37) }}
-              data-card={37}
-              onClick={
-                !isFlipped37
-                  ? () => handleSafeCardClick("card37", handleFlip37)
-                  : undefined
-              }
-            >
-              <div className="card-inner">
-                <div className="card-face back">
-                  <span className="card-no">37</span>
-                </div>
-                <div className="card-face front">
-                  <img
-                    src={getCardFront(37)}
-                    alt="Face carte 37"
-                  />
-                  {/* Hotspots pour votre partie */}
-                  {isFlipped37 && (
-                    <>
-                      <CardMarkers cardId={37} />
-
-
-                    </>
-                  )}
-                </div>
-              </div>
-              {isFlipped37 && (
-                <>
-<CardZoomButton cardId={37} />
-<button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 37]); // ← ID de la carte
-                  }}
-                ></button>
-</>
-              )}
-            </div>
-          )}
+          <GameCard
+            id={37}
+            visible={showCard37}
+            flipped={isFlipped37}
+            minimized={minimizedCards.includes(37)}
+            onSafeFlip={() => handleSafeCardClick("card37", handleFlip37)}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 37])}
+          />
 
 <MalusCard id={39} visible={showCard39} flipped={isFlipped39} minimizedCards={minimizedCards} />
 
@@ -351,51 +308,14 @@ function GameBoard({
             setMinimizedCards={setMinimizedCards}
           />
 
-                    {showCard16 && !minimizedCards.includes(16) && (
-            <div
-              className={cardClassName(16, isFlipped16)} style={{ order: cardOrder(16) }}
-              data-card={16}
-              onClick={
-                !isFlipped16
-                  ? () =>
-                      handleSafeCardClick("card16", () => setIsFlipped16(true))
-                  : undefined
-              }
-            >
-              <div className="card-inner">
-                <div className="card-face back">
-                  <span className="card-no">16</span>
-                </div>
-                <div className="card-face front">
-                  <img src={getCardFront(16)} alt="Face 16" />
-
-                  {/*  HOTSPOTS */}
-                  {isFlipped16 && (
-                    <>
-                      <CardMarkers cardId={16} />
-
-
-
-                    </>
-                  )}
-                </div>
-              </div>
-              {isFlipped16 && (
-                <>
-<CardZoomButton cardId={16} />
-<button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 16]);
-                  }}
-                ></button>
-</>
-              )}
-            </div>
-          )}
+          <GameCard
+            id={16}
+            visible={showCard16}
+            flipped={isFlipped16}
+            minimized={minimizedCards.includes(16)}
+            onSafeFlip={() => handleSafeCardClick("card16", () => setIsFlipped16(true))}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 16])}
+          />
 
           {/* ===== CARTE 9 ===== */}
           <GameCard
@@ -417,57 +337,14 @@ function GameBoard({
             onMinimize={() => setMinimizedCards((prev) => [...prev, 17])}
           />
 
-          {showCard76 && !minimizedCards.includes(76) && (
-            <div
-              className={cardClassName(76, isFlipped76)} style={{ order: cardOrder(76) }}
-              data-card={76}
-              onClick={
-                !isFlipped76
-                  ? () =>
-                      handleSafeCardClick("card76", () => setIsFlipped76(true))
-                  : undefined
-              }
-            >
-              <div className="card-inner">
-                <div className="card-face back">
-                  <span className="card-no">76</span>
-                </div>
-                <div className="card-face front">
-                  <img
-                    src={getCardFront(76)}
-                    alt="Face carte 76"
-                  />
-                  {isFlipped76 && (
-                    <>
-                      <CardMarkers cardId={76} />
-
-
-
-
-
-
-
-
-                    </>
-                  )}
-                </div>
-              </div>
-              {isFlipped76 && (
-                <>
-<CardZoomButton cardId={76} />
-<button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 76]); // ← ID de la carte
-                  }}
-                ></button>
-</>
-              )}
-            </div>
-          )}
+          <GameCard
+            id={76}
+            visible={showCard76}
+            flipped={isFlipped76}
+            minimized={minimizedCards.includes(76)}
+            onSafeFlip={() => handleSafeCardClick("card76", () => setIsFlipped76(true))}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 76])}
+          />
 
           <MalusCard id={87} visible={showCard87} flipped={isFlipped87} minimizedCards={minimizedCards} />
 
@@ -519,52 +396,14 @@ function GameBoard({
 
 <MalusCard id={90} visible={showCard90} flipped={isFlipped90} minimizedCards={minimizedCards} />
 
-          {/* CARTE 11 -  */}
-
-          {showCard11 && !minimizedCards.includes(11) && (
-            <div
-              className={cardClassName(11, isFlipped11)} style={{ order: cardOrder(11) }}
-              data-card={11}
-              onClick={
-                !isFlipped11
-                  ? () => handleSafeCardClick("card11", handleFlip11)
-                  : undefined
-              }
-            >
-              <div className="card-inner">
-                <div className="card-face back">
-                  <span className="card-no">11</span>
-                </div>
-                <div className="card-face front">
-                  <img
-                    src={getCardFront(11)}
-                    alt="Face carte 11"
-                  />
-
-
-                  {isFlipped11 && (
-                    <>
-                      <CardMarkers cardId={11} />
-                    </>
-                  )}
-                </div>
-              </div>
-              {isFlipped11 && (
-                <>
-<CardZoomButton cardId={11} />
-<button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 11]);
-                  }}
-                ></button>
-</>
-              )}
-            </div>
-          )}
+          <GameCard
+            id={11}
+            visible={showCard11}
+            flipped={isFlipped11}
+            minimized={minimizedCards.includes(11)}
+            onSafeFlip={() => handleSafeCardClick("card11", handleFlip11)}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 11])}
+          />
 
           {/* CARTE 67 */}
           <GameCard
@@ -605,48 +444,14 @@ function GameBoard({
           />
 
 
-          {/* ===== CARTE 45 ===== */}
-          {showCard45 && !minimizedCards.includes(45) && (
-            <div
-              className={cardClassName(45, isFlipped45)} style={{ order: cardOrder(45) }}
-              data-card={45}
-              onClick={
-                !isFlipped45
-                  ? () =>
-                      handleSafeCardClick("card45", () => setIsFlipped45(true))
-                  : undefined
-              }
-            >
-              <div className="card-inner">
-                <div className="card-face back">
-                  <span className="card-no">45</span>
-                </div>
-                <div className="card-face front">
-                  <img src={getCardFront(45)} alt="Face 45" />
-
-                  {isFlipped45 && (
-                    <>
-                      <CardMarkers cardId={45} />
-                    </>
-                  )}
-                </div>
-              </div>
-              {isFlipped45 && (
-                <>
-<CardZoomButton cardId={45} />
-<button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 45]);
-                  }}
-                ></button>
-</>
-              )}
-            </div>
-          )}
+          <GameCard
+            id={45}
+            visible={showCard45}
+            flipped={isFlipped45}
+            minimized={minimizedCards.includes(45)}
+            onSafeFlip={() => handleSafeCardClick("card45", () => setIsFlipped45(true))}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 45])}
+          />
 
           {/* ===== CARTE 18 ===== */}
           <GameCard
@@ -675,43 +480,14 @@ function GameBoard({
             onMinimize={() => setMinimizedCards((prev) => [...prev, 71])}
           />
 <MalusCard id={61} visible={showCard61} flipped={isFlipped61} minimizedCards={minimizedCards} />
-          {showCard62 && !minimizedCards.includes(62) && (
-            <div
-              className={cardClassName(62, isFlipped62)} style={{ order: cardOrder(62) }}
-              data-card={62}
-              onClick={
-                !isFlipped62
-                  ? () => handleSafeCardClick("card62", handleFlip62)
-                  : undefined
-              }
-            >
-              <div className="card-inner">
-                <div className="card-face back">
-                  <span className="card-no">62</span>
-                </div>
-                <div className="card-face front">
-                  <img
-                    src={getCardFront(62)}
-                    alt="Face carte 62"
-                  />
-                </div>
-              </div>
-              {isFlipped62 && (
-                <>
-<CardZoomButton cardId={62} />
-<button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 62]);
-                  }}
-                ></button>
-</>
-              )}
-            </div>
-          )}
+          <GameCard
+            id={62}
+            visible={showCard62}
+            flipped={isFlipped62}
+            minimized={minimizedCards.includes(62)}
+            onSafeFlip={() => handleSafeCardClick("card62", handleFlip62)}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 62])}
+          />
 
 <MalusCard id={63} visible={showCard63} flipped={isFlipped63} minimizedCards={minimizedCards} />
 <MalusCard id={64} visible={showCard64} flipped={isFlipped64} minimizedCards={minimizedCards} />
@@ -724,107 +500,25 @@ function GameBoard({
             onMinimize={() => setMinimizedCards((prev) => [...prev, 74])}
           />
 
-          {showCard31 && !minimizedCards.includes(31) && (
-            <div
-              className={cardClassName(31, isFlipped31)} style={{ order: cardOrder(31) }}
-              data-card={31}
-              onClick={
-                !isFlipped31
-                  ? () =>
-                      handleSafeCardClick("card31", () => setIsFlipped31(true))
-                  : undefined
-              }
-            >
-              <div className="card-inner">
-                <div className="card-face back">
-                  <span className="card-no">31</span>
-                </div>
-                <div className="card-face front">
-                  <img
-                    src={getCardFront(31)}
-                    alt="Face carte 31"
-                  />
-                  <CardNeeds cardId={31} />
-                  {isFlipped31 && (
-                    <button
-                      className="btn-hint-light"
- title="Voir un indice"
- aria-label="Voir un indice"
- onClick={(e) => {
-                        e.stopPropagation();
-                        openHintModal("card31");
-                      }}
- ></button>
-                  )}
-                  {/* HOTSPOTS 2 / 3 / 4 / 5 */}
-                  {isFlipped31 && (
-                    <>
-                      <CardMarkers cardId={31} />
+          <GameCard
+            id={31}
+            visible={showCard31}
+            flipped={isFlipped31}
+            minimized={minimizedCards.includes(31)}
+            onSafeFlip={() => handleSafeCardClick("card31", () => setIsFlipped31(true))}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 31])}
+            hintId="card31"
+            onHint={openHintModal}
+          />
 
-
-
-                    </>
-                  )}
-                </div>
-              </div>
-              {isFlipped31 && (
-                <>
-<CardZoomButton cardId={31} />
-<button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 31]);
-                  }}
-                ></button>
-</>
-              )}
-            </div>
-          )}
-
-          {showCard21 && !minimizedCards.includes(21) && (
-            <div
-              className={cardClassName(21, isFlipped21)} style={{ order: cardOrder(21) }}
-              data-card={21}
-              onClick={
-                !isFlipped21
-                  ? () =>
-                      handleSafeCardClick("card21", () => setIsFlipped21(true))
-                  : undefined
-              }
-            >
-              <div className="card-inner">
-                <div className="card-face back">
-                  <span className="card-no">21</span>
-                </div>
-                <div className="card-face front">
-                  <img
-                    src={getCardFront(21)}
-                    alt="Face carte 21"
-                  />
-
-                  {/* HOTSPOT POUR LE POST-IT (ROTOR 1) */}
-                  {isFlipped21 && <CardMarkers cardId={21} />}
-                </div>
-              </div>
-              {isFlipped21 && (
-                <>
-<CardZoomButton cardId={21} />
-<button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 21]);
-                  }}
-                ></button>
-</>
-              )}
-            </div>
-          )}
+          <GameCard
+            id={21}
+            visible={showCard21}
+            flipped={isFlipped21}
+            minimized={minimizedCards.includes(21)}
+            onSafeFlip={() => handleSafeCardClick("card21", () => setIsFlipped21(true))}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 21])}
+          />
 
 
           <GameCard
@@ -849,43 +543,14 @@ function GameBoard({
 
 <MalusCard id={3} visible={showCard3} flipped={isFlipped3} minimizedCards={minimizedCards} />
 
-          {showCard4 && !minimizedCards.includes(4) && (
-            <div
-              className={cardClassName(4, isFlipped4)} style={{ order: cardOrder(4) }}
-              data-card={4}
-              onClick={
-                !isFlipped4
-                  ? () =>
-                      handleSafeCardClick("card4", () => setIsFlipped4(true))
-                  : undefined
-              }
-            >
-              <div className="card-inner">
-                <div className="card-face back">
-                  <span className="card-no">4</span>
-                </div>
-                <div className="card-face front">
-                  <img src={getCardFront(4)} alt="Face carte 4" />
-
-                  {isFlipped4 && <CardMarkers cardId={4} />}
-                </div>
-              </div>
-              {isFlipped4 && (
-                <>
-<CardZoomButton cardId={4} />
-<button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 4]);
-                  }}
-                ></button>
-</>
-              )}
-            </div>
-          )}
+          <GameCard
+            id={4}
+            visible={showCard4}
+            flipped={isFlipped4}
+            minimized={minimizedCards.includes(4)}
+            onSafeFlip={() => handleSafeCardClick("card4", () => setIsFlipped4(true))}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 4])}
+          />
 
           <Card50FlipChain
             showCard50={showCard50}
@@ -907,66 +572,16 @@ function GameBoard({
             triggerMalusCard={triggerMalusCard}
           />
 
-                    {/* CARTE 88 */}
-          {showCard88 && !minimizedCards.includes(88) && (
-            <div
-              className={cardClassName(88, isFlipped88)} style={{ order: cardOrder(88) }}
-              data-card={88}
-              onClick={
-                !isFlipped88
-                  ? () => handleSafeCardClick("card88", handleFlip88)
-                  : undefined
-              }
-            >
-              <div className="card-inner">
-                <div className="card-face back">
-                  <span className="card-no">88</span>
-                </div>
-                <div className="card-face front">
-                  <img
-                    src={getCardFront(88)}
-                    alt="Face carte 88"
-                  />
-                  {/* INFO-BULLE carte nécessités */}
-                  <CardNeeds cardId={88} />
-                  {isFlipped88 && (
-                    <button
-                      className="btn-hint-light"
- title="Voir un indice"
- aria-label="Voir un indice"
- onClick={(e) => {
-                        e.stopPropagation();
-                        openHintModal("card88");
-                      }}
- ></button>
-                  )}
-                  {isFlipped88 && (
-                    <>
-                      <CardMarkers cardId={88} />
-
-
-
-
-                    </>
-                  )}
-                </div>
-              </div>
-              {isFlipped88 && (
-                <>
-<CardZoomButton cardId={88} />
-<button
-                  className="minimize-btn"
-          title="Réduire la carte"
-          aria-label="Réduire la carte"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMinimizedCards((prev) => [...prev, 88]);
-                  }}
-                ></button>
-</>
-              )}
-            </div>
-          )}
+          <GameCard
+            id={88}
+            visible={showCard88}
+            flipped={isFlipped88}
+            minimized={minimizedCards.includes(88)}
+            onSafeFlip={() => handleSafeCardClick("card88", handleFlip88)}
+            onMinimize={() => setMinimizedCards((prev) => [...prev, 88])}
+            hintId="card88"
+            onHint={openHintModal}
+          />
 
 <MalusCard id={85} visible={showCard85} flipped={isFlipped85} minimizedCards={minimizedCards} />
 
