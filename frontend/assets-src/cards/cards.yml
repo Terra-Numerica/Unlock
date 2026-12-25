@@ -75,7 +75,7 @@ cards:
         pos: [121, 566]
       - id: 78
         type: clue
-        pos: [712, 678] 
+        pos: [712, 678]
   - id: 17
   - id: 18
   - id: 21
@@ -87,11 +87,12 @@ cards:
   - id: 23
   - id: 26
     tool: phone
+    tool_area: [238,98, 324, 445]
     needs: [23]
     markers:
       - id: 37
         type: scene
-        pos: [342, 649] 
+        pos: [342, 649]
       - id: 87
         type: malus
         pos: [655, 649]
@@ -100,13 +101,13 @@ cards:
         pos: [342, 714]
       - id: 49
         type: malus
-        pos: [655, 714] 
+        pos: [655, 714]
   - id: 31
     needs: [67]
     markers:
       - id: 2
         type: malus
-        pos: [687, 208] 
+        pos: [687, 208]
       - id: 3
         type: malus
         pos: [687, 262]
@@ -115,17 +116,17 @@ cards:
         pos: [687, 314]
       - id: 5
         type: malus
-        pos: [687, 366] 
+        pos: [687, 366]
   - id: 35
     type: malus
   - id: 37
     markers:
       - id: 16
         type: scene
-        pos: [665, 60]  
+        pos: [665, 60]
       - id: 45
         type: scene
-        pos: [141, 332]  
+        pos: [141, 332]
       - id: 76
         type: scene
         pos: [749, 539]
@@ -153,13 +154,13 @@ cards:
         pos: [177, 296]
       - id: 17
         type: clue
-        pos: [523, 580] 
+        pos: [523, 580]
       - id: 91
         type: clue
-        pos: [144, 555]  
+        pos: [144, 555]
       - id: 71
         type: clue
-        pos: [630, 112]   
+        pos: [630, 112]
       - prop: rotor-3
         type: prop
         pos: [533, 302]
@@ -185,7 +186,7 @@ cards:
     markers:
       - id: 22
         type: clue
-        pos: [520, 512]   
+        pos: [520, 512]
   - id: 56
     needs: [74]
     markers:
@@ -229,13 +230,13 @@ cards:
     markers:
       - id: 74
         type: clue
-        pos: [70, 273]   
+        pos: [70, 273]
       - id: 31
         type: clue
-        pos: [289, 352] 
+        pos: [289, 352]
       - id: 21
         type: clue
-        pos: [712, 265]  
+        pos: [712, 265]
       - id: 14
         type: clue
         pos: [597, 458]
@@ -263,7 +264,7 @@ cards:
         pos: [207, 748]
       - id: 95
         type: malus
-        pos: [424, 686]  
+        pos: [424, 686]
       - id: 96
         type: clue
         pos: [424, 748]
