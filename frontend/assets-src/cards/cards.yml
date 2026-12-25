@@ -168,6 +168,7 @@ cards:
     type: malus
   - id: 50
     tool: morse
+    tool_area: [568, 470, 138, 106]
     needs: [4, 75]
     markers:
       - id: 88
