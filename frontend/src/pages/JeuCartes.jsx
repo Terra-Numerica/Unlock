@@ -44,10 +44,10 @@ function JeuCartes() {
   const registry = useCardRegistry();
   const {
     showCard1, isFlipped1, setIsFlipped1,
-    showCard2, isFlipped2, setIsFlipped2,
-    showCard3, isFlipped3, setIsFlipped3,
+    showCard2, isFlipped2,
+    showCard3, isFlipped3,
     showCard4, isFlipped4, setIsFlipped4,
-    showCard5, isFlipped5, setIsFlipped5,
+    showCard5, isFlipped5,
     showCard6, setShowCard6, isFlipped6, setIsFlipped6,
     showCard7, setShowCard7, isFlipped7, setIsFlipped7,
     showCard8, setShowCard8, isFlipped8, setIsFlipped8,
@@ -95,9 +95,9 @@ function JeuCartes() {
     showCard88, setShowCard88, isFlipped88, setIsFlipped88,
     showCard90, setShowCard90, isFlipped90, setIsFlipped90,
     showCard91, setShowCard91, isFlipped91, setIsFlipped91,
-    showCard93, isFlipped93, setIsFlipped93,
-    showCard94, isFlipped94, setIsFlipped94,
-    showCard95, isFlipped95, setIsFlipped95,
+    showCard93, isFlipped93,
+    showCard94, isFlipped94,
+    showCard95, isFlipped95,
     showCard96, isFlipped96, setIsFlipped96,
     showCard97, setShowCard97, isFlipped97, setIsFlipped97,
     setCardVisible,
@@ -388,16 +388,13 @@ function JeuCartes() {
         setIsFlipped1={setIsFlipped1}
         showCard2={showCard2}
         isFlipped2={isFlipped2}
-        setIsFlipped2={setIsFlipped2}
         showCard3={showCard3}
         isFlipped3={isFlipped3}
-        setIsFlipped3={setIsFlipped3}
         showCard4={showCard4}
         isFlipped4={isFlipped4}
         setIsFlipped4={setIsFlipped4}
         showCard5={showCard5}
         isFlipped5={isFlipped5}
-        setIsFlipped5={setIsFlipped5}
         showCard6={showCard6}
         setShowCard6={setShowCard6}
         isFlipped6={isFlipped6}
@@ -563,13 +560,10 @@ function JeuCartes() {
         setIsFlipped91={setIsFlipped91}
         showCard93={showCard93}
         isFlipped93={isFlipped93}
-        setIsFlipped93={setIsFlipped93}
         showCard94={showCard94}
         isFlipped94={isFlipped94}
-        setIsFlipped94={setIsFlipped94}
         showCard95={showCard95}
         isFlipped95={isFlipped95}
-        setIsFlipped95={setIsFlipped95}
         showCard96={showCard96}
         isFlipped96={isFlipped96}
         showCard97={showCard97}
