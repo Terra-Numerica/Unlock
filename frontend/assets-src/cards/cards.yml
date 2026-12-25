@@ -166,6 +166,7 @@ cards:
   - id: 49
     type: malus
   - id: 50
+    tool: morse
     needs: [4, 75]
     markers:
       - id: 88

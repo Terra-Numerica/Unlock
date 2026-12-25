@@ -3,7 +3,6 @@ import MalusCard from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
 import Card97Choices from "./cards/Card97Choices";
 import Card96Choices from "./cards/Card96Choices";
-import Card50FlipChain from "./cards/Card50FlipChain";
 import Card56Enigma from "./cards/Card56Enigma";
 import Card58DragDrop from "./cards/Card58DragDrop";
 import Card55Info from "./cards/Card55Info";
@@ -48,13 +47,9 @@ function GameBoard({
   isFlipped43,
   setIsFlipped43,
   showCard44,
-  setShowCard44,
   isFlipped44,
-  setIsFlipped44,
   showCard49,
   isFlipped49,
-  showCard50,
-  isFlipped50,
   showCard55,
   setShowCard55,
   isFlipped55,
@@ -82,16 +77,11 @@ function GameBoard({
   showCard77,
   isFlipped77,
   showCard84,
-  setShowCard84,
   isFlipped84,
-  setIsFlipped84,
   showCard85,
-  setShowCard85,
   isFlipped85,
-  setIsFlipped85,
   showCard87,
   isFlipped87,
-  setShowCard88,
   showCard90,
   isFlipped90,
   showCard91,
@@ -114,14 +104,11 @@ function GameBoard({
   handleSafeCardClick,
   triggerMalusCard,
   openHintModal,
-  handleFlip50,
   handleFlip55,
   handleFlip96,
   handleFlip97,
   lock97,
   lock56,
-  lock50,
-  setShowMorseHelp,
 }) {
   return (
       <div className="cards-scroll">
@@ -269,25 +256,7 @@ function GameBoard({
 
           <Card id={4} />
 
-          <Card50FlipChain
-            showCard50={showCard50}
-            isFlipped50={isFlipped50}
-            minimizedCards={minimizedCards}
-            lock50={lock50}
-            handleSafeCardClick={handleSafeCardClick}
-            handleFlip50={handleFlip50}
-            setShowCard88={setShowCard88}
-            setShowCard85={setShowCard85}
-            setIsFlipped85={setIsFlipped85}
-            setShowCard84={setShowCard84}
-            setIsFlipped84={setIsFlipped84}
-            setShowCard44={setShowCard44}
-            setIsFlipped44={setIsFlipped44}
-            setMinimizedCards={setMinimizedCards}
-            openHintModal={openHintModal}
-            setShowMorseHelp={setShowMorseHelp}
-            triggerMalusCard={triggerMalusCard}
-          />
+          <Card id={50} />
 
           <Card id={88} />
 

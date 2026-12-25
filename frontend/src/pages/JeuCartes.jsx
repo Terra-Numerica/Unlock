@@ -46,7 +46,7 @@ function JeuCartes() {
     setIsFlipped1,
     showCard2, isFlipped2,
     showCard3, isFlipped3,
-    isFlipped4,
+
     showCard5, isFlipped5,
     showCard6, isFlipped6,
     showCard7, isFlipped7,
@@ -65,9 +65,9 @@ function JeuCartes() {
     showCard41, setShowCard41, isFlipped41, setIsFlipped41,
     showCard42, setShowCard42, isFlipped42, setIsFlipped42,
     showCard43, setShowCard43, isFlipped43, setIsFlipped43,
-    showCard44, setShowCard44, isFlipped44, setIsFlipped44,
+    showCard44, isFlipped44,
     showCard49, isFlipped49,
-    showCard50, isFlipped50, setIsFlipped50,
+    setIsFlipped50,
     showCard55, setShowCard55, isFlipped55,
     showCard56, isFlipped56, setIsFlipped56,
     showCard58, setShowCard58, isFlipped58, setIsFlipped58,
@@ -79,10 +79,10 @@ function JeuCartes() {
     isFlipped67,
     isFlipped71,
     isFlipped74,
-    isFlipped75,
+
     showCard77, isFlipped77,
-    showCard84, setShowCard84, isFlipped84, setIsFlipped84,
-    showCard85, setShowCard85, isFlipped85, setIsFlipped85,
+    showCard84, isFlipped84,
+    showCard85, isFlipped85,
     showCard87, isFlipped87,
     setShowCard88, setIsFlipped88,
     showCard90, isFlipped90,
@@ -100,8 +100,6 @@ function JeuCartes() {
   const hasCard67 = isFlipped67;
   const hasCard62 = isFlipped62;
   const hasCard74 = isFlipped74;
-  const hasCard75 = isFlipped75;
-  const hasCard4 = isFlipped4;
   const hasCard17 = isFlipped17;
   const hasCard18 = isFlipped18;
 
@@ -206,7 +204,6 @@ function JeuCartes() {
 
   const {
     handleFlip11,
-    handleFlip50,
     handleFlip55,
     handleFlip96,
     handleFlip97,
@@ -244,10 +241,6 @@ function JeuCartes() {
   const lock97 = getLockInfoForCard97(hasCard17, hasCard18, isFlipped17, isFlipped18);
   const lock56 = getLockInfoForCard56(hasCard74, hasCard71);
   const lock31 = getLockInfoForCard31(hasCard67, hasCard62);
-  const lock50 = getLockInfo([
-    { id: 75, has: hasCard75 },
-    { id: 4, has: hasCard4 },
-  ]);
 
   // Cards the player owns: flipped ones, plus the two halves of a merged card (58 and 91 give 59)
   const hasCard = (id) => {
@@ -436,13 +429,9 @@ function JeuCartes() {
         isFlipped43={isFlipped43}
         setIsFlipped43={setIsFlipped43}
         showCard44={showCard44}
-        setShowCard44={setShowCard44}
         isFlipped44={isFlipped44}
-        setIsFlipped44={setIsFlipped44}
         showCard49={showCard49}
         isFlipped49={isFlipped49}
-        showCard50={showCard50}
-        isFlipped50={isFlipped50}
         showCard55={showCard55}
         setShowCard55={setShowCard55}
         isFlipped55={isFlipped55}
@@ -470,16 +459,11 @@ function JeuCartes() {
         showCard77={showCard77}
         isFlipped77={isFlipped77}
         showCard84={showCard84}
-        setShowCard84={setShowCard84}
         isFlipped84={isFlipped84}
-        setIsFlipped84={setIsFlipped84}
         showCard85={showCard85}
-        setShowCard85={setShowCard85}
         isFlipped85={isFlipped85}
-        setIsFlipped85={setIsFlipped85}
         showCard87={showCard87}
         isFlipped87={isFlipped87}
-        setShowCard88={setShowCard88}
         showCard90={showCard90}
         isFlipped90={isFlipped90}
         showCard91={showCard91}
@@ -502,13 +486,11 @@ function JeuCartes() {
         handleSafeCardClick={handleSafeCardClick}
         triggerMalusCard={triggerMalusCard}
         openHintModal={openHintModal}
-        handleFlip50={handleFlip50}
         handleFlip55={handleFlip55}
         handleFlip96={handleFlip96}
         handleFlip97={handleFlip97}
         lock97={lock97}
         lock56={lock56}
-        lock50={lock50}
         setShowMorseHelp={setShowMorseHelp}
       />
 
