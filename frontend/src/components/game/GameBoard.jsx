@@ -1,7 +1,6 @@
 import Card from "./Card";
 import MalusCard from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
-import Card58DragDrop from "./cards/Card58DragDrop";
 
 function GameBoard({
   showCard2,
@@ -32,11 +31,6 @@ function GameBoard({
   isFlipped44,
   showCard49,
   isFlipped49,
-  showCard58,
-  setShowCard58,
-  isFlipped58,
-  setIsFlipped58,
-  setShowCard59,
   showCard61,
   isFlipped61,
   showCard63,
@@ -53,10 +47,6 @@ function GameBoard({
   isFlipped87,
   showCard90,
   isFlipped90,
-  showCard91,
-  setShowCard91,
-  isFlipped91,
-  setIsFlipped91,
   showCard93,
   isFlipped93,
   showCard94,
@@ -65,7 +55,6 @@ function GameBoard({
   isFlipped95,
   minimizedCards,
   setMinimizedCards,
-  handleSafeCardClick,
 }) {
   return (
       <div className="cards-scroll">
@@ -106,20 +95,8 @@ function GameBoard({
 
           <MalusCard id={49} visible={showCard49} flipped={isFlipped49} minimizedCards={minimizedCards} />
 
-          <Card58DragDrop
-            showCard58={showCard58}
-            isFlipped58={isFlipped58}
-            showCard91={showCard91}
-            isFlipped91={isFlipped91}
-            minimizedCards={minimizedCards}
-            handleSafeCardClick={handleSafeCardClick}
-            setIsFlipped58={setIsFlipped58}
-            setIsFlipped91={setIsFlipped91}
-            setShowCard58={setShowCard58}
-            setShowCard91={setShowCard91}
-            setShowCard59={setShowCard59}
-            setMinimizedCards={setMinimizedCards}
-          />
+          <Card id={58} />
+          <Card id={91} />
 
                     <Card id={13} />
 

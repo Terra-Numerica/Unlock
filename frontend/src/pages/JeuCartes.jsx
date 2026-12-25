@@ -16,7 +16,7 @@ import PasswordVictoryPanel from "../components/game/PasswordVictoryPanel";
 import GameBoard from "../components/game/GameBoard";
 import { GameContext } from "../game/GameContext";
 import PostItZoom from "../components/game/PostItZoom";
-import { getNeeds, isMalus, mergedInto } from "../game/cardsMeta";
+import { getNeeds, isMalus, mergedInto, mergeParts } from "../game/cardsMeta";
 import {
   getLockInfo,
   getLockInfoForCard31,
@@ -68,8 +68,8 @@ function JeuCartes() {
     setIsFlipped50,
     setShowCard55,
     setIsFlipped56,
-    showCard58, setShowCard58, isFlipped58, setIsFlipped58,
-    setShowCard59,
+
+
     showCard61, isFlipped61,
     setShowCard62, isFlipped62,
     showCard63, isFlipped63,
@@ -83,7 +83,7 @@ function JeuCartes() {
     showCard87, isFlipped87,
     setShowCard88, setIsFlipped88,
     showCard90, isFlipped90,
-    showCard91, setShowCard91, isFlipped91, setIsFlipped91,
+
     showCard93, isFlipped93,
     showCard94, isFlipped94,
     showCard95, isFlipped95,
@@ -341,6 +341,13 @@ function JeuCartes() {
     minimize: (id) => setMinimizedCards((prev) => [...prev, id]),
     hasHint: (id) => `card${id}` in hintsData,
     openHint: (id) => openHintModal(`card${id}`),
+    merge: (resultId) => {
+      const parts = mergeParts(resultId);
+      if (!parts.every((id) => registry.isCardFlipped(id))) return;
+      parts.forEach((id) => setCardVisible(id, false));
+      setMinimizedCards((prev) => prev.filter((id) => !parts.includes(id)));
+      setCardVisible(resultId, true);
+    },
     openTool: (kind) => (kind === "phone" ? setShowPhone(true) : setShowMorseHelp(true)),
   };
 
@@ -413,11 +420,6 @@ function JeuCartes() {
         isFlipped44={isFlipped44}
         showCard49={showCard49}
         isFlipped49={isFlipped49}
-        showCard58={showCard58}
-        setShowCard58={setShowCard58}
-        isFlipped58={isFlipped58}
-        setIsFlipped58={setIsFlipped58}
-        setShowCard59={setShowCard59}
         showCard61={showCard61}
         isFlipped61={isFlipped61}
         showCard63={showCard63}
@@ -434,10 +436,6 @@ function JeuCartes() {
         isFlipped87={isFlipped87}
         showCard90={showCard90}
         isFlipped90={isFlipped90}
-        showCard91={showCard91}
-        setShowCard91={setShowCard91}
-        isFlipped91={isFlipped91}
-        setIsFlipped91={setIsFlipped91}
         showCard93={showCard93}
         isFlipped93={isFlipped93}
         showCard94={showCard94}
@@ -446,7 +444,6 @@ function JeuCartes() {
         isFlipped95={isFlipped95}
         minimizedCards={minimizedCards}
         setMinimizedCards={setMinimizedCards}
-        handleSafeCardClick={handleSafeCardClick}
         setShowMorseHelp={setShowMorseHelp}
       />
 

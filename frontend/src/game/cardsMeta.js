@@ -71,6 +71,24 @@ export function mergedInto(id) {
   return [...byId.values()].find((card) => card.merge?.includes(id))?.id ?? null;
 }
 
+/**
+ * Merge a card takes part in: { result, role: "target" | "dragged", other }, or null. In `merge: [58, 91]`
+ * of card 59 the first card is the one the second is dragged onto.
+ */
+export function mergeRole(id) {
+  const result = mergedInto(id);
+  if (result === null) return null;
+  const [target, dragged] = getCardMeta(result).merge;
+  return id === target
+    ? { result, role: "target", other: dragged }
+    : { result, role: "dragged", other: target };
+}
+
+/** Both halves of a merged card, [target, dragged]. */
+export function mergeParts(resultId) {
+  return getCardMeta(resultId)?.merge ?? [];
+}
+
 /** Penalty, in minutes, of a malus card: its own, else the default. */
 export function malusPenalty(id) {
   return getCardMeta(id)?.penalty ?? DEFAULTS.malus?.penalty ?? 5;

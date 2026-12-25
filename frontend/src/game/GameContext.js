@@ -14,7 +14,8 @@ import { createContext, useContext } from "react";
  *  - flip(id): the player flips the card (once per card), with the removals attached to it;
  *  - minimize(id): put the card in the reduced tray;
  *  - hasHint(id) / openHint(id): the hint modal of the puzzle of this card;
- *  - openTool(kind): the keypad of the card ("phone" | "morse").
+ *  - openTool(kind): the keypad of the card ("phone" | "morse");
+ *  - merge(resultId): the player dropped one half of a merged card onto the other.
  */
 export const GameContext = createContext({
   lang: "fr",
@@ -31,6 +32,7 @@ export const GameContext = createContext({
   hasHint: () => false,
   openHint: () => {},
   openTool: () => {},
+  merge: () => {},
 });
 
 export const useGame = () => useContext(GameContext);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
-import { cardImageSize, getCardMeta, getMarkers, isMalus, DEFAULTS } from "./cardsMeta";
+import { cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, DEFAULTS } from "./cardsMeta";
 import { getProp, rotorPostIt } from "./props";
 import cardsYml from "../../assets-src/cards/cards.yml";
 
@@ -93,5 +93,19 @@ describe("props", () => {
     expect(rotorPostIt(2)).toEqual({ title: "Rotor 2 :", lines: ["AJDKSIRUXBL", "HWTMCQGZNP", "YFVOE"] });
     expect(rotorPostIt(1).lines.join("")).toBe("EKMFLGDQVZNTOWYHXUSPAIBRCJ");
     expect(rotorPostIt(3).lines.join("")).toBe("BDFHJLCPRTXVZNYEIWGAKMUSQO");
+  });
+});
+
+describe("merged cards and tools", () => {
+  it("tells the target from the dragged half of a merged card", () => {
+    expect(mergeRole(58)).toEqual({ result: 59, role: "target", other: 91 });
+    expect(mergeRole(91)).toEqual({ result: 59, role: "dragged", other: 58 });
+    expect(mergeRole(13)).toBeNull();
+  });
+
+  it("knows the keypad of a card", () => {
+    expect(getTool(26)).toBe("phone");
+    expect(getTool(50)).toBe("morse");
+    expect(getTool(13)).toBeNull();
   });
 });

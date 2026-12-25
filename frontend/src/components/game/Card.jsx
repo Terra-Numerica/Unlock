@@ -3,7 +3,7 @@ import CardMarkers from "./CardMarkers";
 import CardNeeds from "./CardNeeds";
 import { getCardFront } from "../../utils/cardImages";
 import { cardClassName, cardOrder } from "../../game/cardKinds";
-import { getCardLabel, getTool, startsFaceUp } from "../../game/cardsMeta";
+import { getCardLabel, getTool, mergeRole, startsFaceUp } from "../../game/cardsMeta";
 import { useGame } from "../../game/GameContext";
 
 // Keypad button of a card, by the `tool` of cards.yml
@@ -25,6 +25,7 @@ function Card({ id }) {
 
   const flipped = game.isFlipped(id) || startsFaceUp(id);
   const tool = TOOLS[getTool(id)];
+  const merge = mergeRole(id); // two cards that make a third one when dragged together
 
   return (
     <div
@@ -32,6 +33,16 @@ function Card({ id }) {
       style={{ order: cardOrder(id) }}
       data-card={getCardLabel(id)}
       onClick={flipped ? undefined : () => game.flip(id)}
+      draggable={merge?.role === "dragged" || undefined}
+      onDragStart={merge?.role === "dragged" ? (e) => e.dataTransfer.setData("cardId", String(id)) : undefined}
+      onDragOver={merge?.role === "target" ? (e) => e.preventDefault() : undefined}
+      onDrop={
+        merge?.role === "target"
+          ? (e) => {
+              if (e.dataTransfer.getData("cardId") === String(merge.other)) game.merge(merge.result);
+            }
+          : undefined
+      }
     >
       <div className="card-inner">
         <div className="card-face back">
