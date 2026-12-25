@@ -201,6 +201,11 @@ vont de 523 à 1622 px, la plupart autour de 805 px.
   (`.postit-zoom`) utilise la même, embarquée dans le jeu
   (`src/assets/fonts/`, licence GPL avec exception pour les polices), avec
   Courier New en repli.
+- **Police des éléments de carte** (marqueurs, numéro du pied de carte,
+  pastilles « requises », dos) : **Liberation Sans** (équivalent d'Arial, licence
+  OFL), embarquée sous le nom « Card Sans » (`--font-card` dans `tokens.css`),
+  et FreeMono Bold pour le numéro du pied (`--font-card-mono`). Embarquées pour
+  que la mise en page et le centrage vertical soient identiques partout.
 - **Police du texte courant (énoncés, légendes)** : À DÉCIDER, une seule
   famille libre de droits : `__________`.
 - **Tailles** : À DÉCIDER, un barème par type :

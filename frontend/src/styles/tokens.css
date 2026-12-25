@@ -1,4 +1,7 @@
 :root {
+  /* Card elements: embedded fonts (see JeuCartes.css), system fonts as a fallback */
+  --font-card: "Card Sans", Arial, sans-serif;
+  --font-card-mono: "FreeMono", "Courier New", monospace;
   --color-accent: #00d4ff;
   --color-warning: #ff9800;
   --color-success: #28a745;

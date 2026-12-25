@@ -1,5 +1,23 @@
 @import "./tokens.css";
 
+/* Fonts of the card elements (markers, number pastille, needs, back): embedded so that the layout
+   and the vertical centring are the same on every machine. */
+@font-face {
+  font-family: "Card Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/fonts/LiberationSans-Regular-subset.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Card Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/fonts/LiberationSans-Bold-subset.woff2") format("woff2");
+}
+
 @font-face {
   font-family: "FreeMono";
   font-weight: 700;
@@ -275,10 +293,10 @@
   bottom: calc((var(--card-w) * 1.4 - var(--art)) / 4);
   transform: translate(-50%, 50%);
   min-width: calc(var(--card-w) * 0.16);
-  padding: 0.1em 0.55em;
+  padding: 0.12em 0.55em 0.08em; /* tuned so that the digits of FreeMono look centred */
   box-sizing: border-box;
   text-align: center;
-  font: 700 calc(var(--card-w) * 0.075) / 1.3 "Courier New", monospace;
+  font: 700 calc(var(--card-w) * 0.075) / 1.3 var(--font-card-mono);
   letter-spacing: 0.06em;
   color: rgb(var(--glow));
   background: rgba(0, 0, 0, 0.35);
@@ -333,7 +351,7 @@
   padding: 0 8%;
   text-align: center;
   color: #fff;
-  font: 700 calc(var(--card-w) * 0.075) / 1.3 "Segoe UI", system-ui, sans-serif;
+  font: 700 calc(var(--card-w) * 0.075) / 1.3 var(--font-card);
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
@@ -360,7 +378,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 400 calc(var(--card-w) * 0.2) / 1 Georgia, "Times New Roman", serif;
+  font: 700 calc(var(--card-w) * 0.2) / 1 var(--font-card);
   color: rgba(255, 255, 255, 0.82);
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
   letter-spacing: 0.02em;
@@ -394,7 +412,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font: 700 13px / 1 "Segoe UI", system-ui, sans-serif;
+  font: 700 13px / 1 var(--font-card);
   color: #fff;
   background: radial-gradient(circle at 35% 30%, #5fe38a, #1b9a4b 70%);
   border: 2px solid rgba(255, 255, 255, 0.85);
@@ -422,7 +440,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 700 calc(var(--marker-size) * 0.5) / 1 "Segoe UI", system-ui, sans-serif;
+  font: 700 calc(var(--marker-size) * 0.5) / 1 var(--font-card);
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   background: radial-gradient(circle at 35% 30%, #5fe3ff, #00a9d6 70%);
@@ -461,7 +479,7 @@
   width: max-content;
   max-width: calc(var(--card-w) * 0.7);
   padding: 6px 10px;
-  font: 400 12px / 1.3 "Segoe UI", system-ui, sans-serif;
+  font: 400 12px / 1.3 var(--font-card);
   text-shadow: none;
   color: #fff;
   background: rgba(8, 8, 12, 0.92);
@@ -1005,7 +1023,7 @@
   padding: 6%;
   text-align: center;
   color: #fff;
-  font: 700 13px / 1.25 "Segoe UI", system-ui, sans-serif;
+  font: 700 13px / 1.25 var(--font-card);
   background: linear-gradient(180deg, #b3141b, #7d0d12);
 }
 
