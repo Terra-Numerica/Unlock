@@ -1,7 +1,6 @@
 import Card from "./Card";
 import MalusCard from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
-import Card56Enigma from "./cards/Card56Enigma";
 import Card58DragDrop from "./cards/Card58DragDrop";
 
 function GameBoard({
@@ -33,27 +32,17 @@ function GameBoard({
   isFlipped44,
   showCard49,
   isFlipped49,
-  showCard56,
-  isFlipped56,
-  setIsFlipped56,
   showCard58,
   setShowCard58,
   isFlipped58,
   setIsFlipped58,
   setShowCard59,
   showCard61,
-  setShowCard61,
   isFlipped61,
-  setIsFlipped61,
-  setShowCard62,
   showCard63,
-  setShowCard63,
   isFlipped63,
-  setIsFlipped63,
   showCard64,
-  setShowCard64,
   isFlipped64,
-  setIsFlipped64,
   showCard77,
   isFlipped77,
   showCard84,
@@ -77,9 +66,6 @@ function GameBoard({
   minimizedCards,
   setMinimizedCards,
   handleSafeCardClick,
-  triggerMalusCard,
-  openHintModal,
-  lock56,
 }) {
   return (
       <div className="cards-scroll">
@@ -150,24 +136,7 @@ function GameBoard({
           {/* CARTE 67 */}
           <Card id={67} />
 
-          <Card56Enigma
-            showCard56={showCard56}
-            isFlipped56={isFlipped56}
-            minimizedCards={minimizedCards}
-            lock56={lock56}
-            handleSafeCardClick={handleSafeCardClick}
-            setIsFlipped56={setIsFlipped56}
-            setShowCard61={setShowCard61}
-            setIsFlipped61={setIsFlipped61}
-            setShowCard62={setShowCard62}
-            setShowCard63={setShowCard63}
-            setIsFlipped63={setIsFlipped63}
-            setShowCard64={setShowCard64}
-            setIsFlipped64={setIsFlipped64}
-            setMinimizedCards={setMinimizedCards}
-            openHintModal={openHintModal}
-            triggerMalusCard={triggerMalusCard}
-          />
+          <Card id={56} />
 
           <Card id={78} />
 

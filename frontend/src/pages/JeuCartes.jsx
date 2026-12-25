@@ -67,13 +67,13 @@ function JeuCartes() {
     showCard49, isFlipped49,
     setIsFlipped50,
     setShowCard55,
-    showCard56, isFlipped56, setIsFlipped56,
+    setIsFlipped56,
     showCard58, setShowCard58, isFlipped58, setIsFlipped58,
     setShowCard59,
-    showCard61, setShowCard61, isFlipped61, setIsFlipped61,
+    showCard61, isFlipped61,
     setShowCard62, isFlipped62,
-    showCard63, setShowCard63, isFlipped63, setIsFlipped63,
-    showCard64, setShowCard64, isFlipped64, setIsFlipped64,
+    showCard63, isFlipped63,
+    showCard64, isFlipped64,
     isFlipped67,
     isFlipped71,
     isFlipped74,
@@ -413,27 +413,17 @@ function JeuCartes() {
         isFlipped44={isFlipped44}
         showCard49={showCard49}
         isFlipped49={isFlipped49}
-        showCard56={showCard56}
-        isFlipped56={isFlipped56}
-        setIsFlipped56={setIsFlipped56}
         showCard58={showCard58}
         setShowCard58={setShowCard58}
         isFlipped58={isFlipped58}
         setIsFlipped58={setIsFlipped58}
         setShowCard59={setShowCard59}
         showCard61={showCard61}
-        setShowCard61={setShowCard61}
         isFlipped61={isFlipped61}
-        setIsFlipped61={setIsFlipped61}
-        setShowCard62={setShowCard62}
         showCard63={showCard63}
-        setShowCard63={setShowCard63}
         isFlipped63={isFlipped63}
-        setIsFlipped63={setIsFlipped63}
         showCard64={showCard64}
-        setShowCard64={setShowCard64}
         isFlipped64={isFlipped64}
-        setIsFlipped64={setIsFlipped64}
         showCard77={showCard77}
         isFlipped77={isFlipped77}
         showCard84={showCard84}
@@ -457,9 +447,6 @@ function JeuCartes() {
         minimizedCards={minimizedCards}
         setMinimizedCards={setMinimizedCards}
         handleSafeCardClick={handleSafeCardClick}
-        triggerMalusCard={triggerMalusCard}
-        openHintModal={openHintModal}
-        lock56={lock56}
         setShowMorseHelp={setShowMorseHelp}
       />
 
