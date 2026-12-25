@@ -2,7 +2,6 @@ import CardZoomButton from "./CardZoomButton";
 import GameCard from "./GameCard";
 import MalusCard, { MalusMessage } from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
-import ImageZoomOverlay from "./ImageZoomOverlay";
 import Card1Start from "./cards/Card1Start";
 import Card26Enigma from "./cards/Card26Enigma";
 import Card97Choices from "./cards/Card97Choices";
