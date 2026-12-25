@@ -86,6 +86,7 @@ cards:
   - id: 22
   - id: 23
   - id: 26
+    tool: phone
     needs: [23]
     markers:
       - id: 37

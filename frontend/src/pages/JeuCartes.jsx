@@ -56,8 +56,7 @@ function JeuCartes() {
     isFlipped17,
     isFlipped18,
     setShowCard22, isFlipped22,
-    isFlipped23,
-    showCard26, isFlipped26, setIsFlipped26,
+    setIsFlipped26,
     setIsFlipped31,
     setShowCard37,
     showCard38, setShowCard38, isFlipped38, setIsFlipped38,
@@ -67,7 +66,7 @@ function JeuCartes() {
     showCard42, setShowCard42, isFlipped42, setIsFlipped42,
     showCard43, setShowCard43, isFlipped43, setIsFlipped43,
     showCard44, setShowCard44, isFlipped44, setIsFlipped44,
-    showCard49, setShowCard49, isFlipped49, setIsFlipped49,
+    showCard49, isFlipped49,
     showCard50, isFlipped50, setIsFlipped50,
     showCard55, setShowCard55, isFlipped55,
     showCard56, isFlipped56, setIsFlipped56,
@@ -81,11 +80,10 @@ function JeuCartes() {
     isFlipped71,
     isFlipped74,
     isFlipped75,
-    showCard77, setShowCard77, isFlipped77, setIsFlipped77,
-
+    showCard77, isFlipped77,
     showCard84, setShowCard84, isFlipped84, setIsFlipped84,
     showCard85, setShowCard85, isFlipped85, setIsFlipped85,
-    showCard87, setShowCard87, isFlipped87, setIsFlipped87,
+    showCard87, isFlipped87,
     setShowCard88, setIsFlipped88,
     showCard90, isFlipped90,
     showCard91, setShowCard91, isFlipped91, setIsFlipped91,
@@ -98,7 +96,6 @@ function JeuCartes() {
     setCardFlipped,
   } = registry;
 
-  const hasCard23 = isFlipped23;
   const hasCard71 = isFlipped71;
   const hasCard67 = isFlipped67;
   const hasCard62 = isFlipped62;
@@ -414,10 +411,6 @@ function JeuCartes() {
         isFlipped8={isFlipped8}
         isFlipped9={isFlipped9}
         setShowCard22={setShowCard22}
-        showCard26={showCard26}
-        isFlipped26={isFlipped26}
-        setIsFlipped26={setIsFlipped26}
-        setShowCard37={setShowCard37}
         showCard38={showCard38}
         setShowCard38={setShowCard38}
         isFlipped38={isFlipped38}
@@ -447,9 +440,7 @@ function JeuCartes() {
         isFlipped44={isFlipped44}
         setIsFlipped44={setIsFlipped44}
         showCard49={showCard49}
-        setShowCard49={setShowCard49}
         isFlipped49={isFlipped49}
-        setIsFlipped49={setIsFlipped49}
         showCard50={showCard50}
         isFlipped50={isFlipped50}
         showCard55={showCard55}
@@ -477,9 +468,7 @@ function JeuCartes() {
         isFlipped64={isFlipped64}
         setIsFlipped64={setIsFlipped64}
         showCard77={showCard77}
-        setShowCard77={setShowCard77}
         isFlipped77={isFlipped77}
-        setIsFlipped77={setIsFlipped77}
         showCard84={showCard84}
         setShowCard84={setShowCard84}
         isFlipped84={isFlipped84}
@@ -489,9 +478,7 @@ function JeuCartes() {
         isFlipped85={isFlipped85}
         setIsFlipped85={setIsFlipped85}
         showCard87={showCard87}
-        setShowCard87={setShowCard87}
         isFlipped87={isFlipped87}
-        setIsFlipped87={setIsFlipped87}
         setShowCard88={setShowCard88}
         showCard90={showCard90}
         isFlipped90={isFlipped90}
@@ -522,8 +509,6 @@ function JeuCartes() {
         lock97={lock97}
         lock56={lock56}
         lock50={lock50}
-        hasCard23={hasCard23}
-        setShowPhone={setShowPhone}
         setShowMorseHelp={setShowMorseHelp}
       />
 

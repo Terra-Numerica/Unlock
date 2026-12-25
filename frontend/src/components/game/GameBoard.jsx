@@ -1,7 +1,6 @@
 import Card from "./Card";
 import MalusCard from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
-import Card26Enigma from "./cards/Card26Enigma";
 import Card97Choices from "./cards/Card97Choices";
 import Card96Choices from "./cards/Card96Choices";
 import Card50FlipChain from "./cards/Card50FlipChain";
@@ -24,10 +23,6 @@ function GameBoard({
   isFlipped8,
   isFlipped9,
   setShowCard22,
-  showCard26,
-  isFlipped26,
-  setIsFlipped26,
-  setShowCard37,
   showCard38,
   setShowCard38,
   isFlipped38,
@@ -57,9 +52,7 @@ function GameBoard({
   isFlipped44,
   setIsFlipped44,
   showCard49,
-  setShowCard49,
   isFlipped49,
-  setIsFlipped49,
   showCard50,
   isFlipped50,
   showCard55,
@@ -87,9 +80,7 @@ function GameBoard({
   isFlipped64,
   setIsFlipped64,
   showCard77,
-  setShowCard77,
   isFlipped77,
-  setIsFlipped77,
   showCard84,
   setShowCard84,
   isFlipped84,
@@ -99,9 +90,7 @@ function GameBoard({
   isFlipped85,
   setIsFlipped85,
   showCard87,
-  setShowCard87,
   isFlipped87,
-  setIsFlipped87,
   setShowCard88,
   showCard90,
   isFlipped90,
@@ -132,8 +121,6 @@ function GameBoard({
   lock97,
   lock56,
   lock50,
-  hasCard23,
-  setShowPhone,
   setShowMorseHelp,
 }) {
   return (
@@ -141,25 +128,7 @@ function GameBoard({
         <div className="cards-row">
           <Card id={1} />
 
-          <Card26Enigma
-            showCard26={showCard26}
-            isFlipped26={isFlipped26}
-            minimizedCards={minimizedCards}
-            hasCard23={hasCard23}
-            handleSafeCardClick={handleSafeCardClick}
-            setIsFlipped26={setIsFlipped26}
-            setShowCard37={setShowCard37}
-            setShowCard87={setShowCard87}
-            setIsFlipped87={setIsFlipped87}
-            setShowCard77={setShowCard77}
-            setIsFlipped77={setIsFlipped77}
-            setShowCard49={setShowCard49}
-            setIsFlipped49={setIsFlipped49}
-            setMinimizedCards={setMinimizedCards}
-            openHintModal={openHintModal}
-            setShowPhone={setShowPhone}
-            triggerMalusCard={triggerMalusCard}
-          />
+          <Card id={26} />
 
           {/* ===== CARTE 23 ===== */}
           <Card id={23} />
