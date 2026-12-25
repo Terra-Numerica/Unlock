@@ -176,7 +176,7 @@ Trois mécanismes distincts, à ne pas confondre :
    deviennent inutiles et disparaissent. C'est la table `FLIP_REMOVES` de
    `game/cardRegistry.js` (carte retournée → cartes retirées), appliquée par
    `createCardFlip` : par exemple retourner la 11 retire les 13 et 78.
-   Ces cartes vont dans `deletedCards` et sont consultables dans l'**historique**
+   Ces cartes vont dans `deletedCards` et sont consultables dans la fenêtre **« Cartes retirées »**
    (`HistoryModal.jsx`), mais ne reviennent pas sur le bureau.
 3. **Cartes malus** : elles ne restent pas. La carte apparaît, se retourne
    après 0,15 s, puis, 2,5 s plus tard, la pénalité est appliquée, la carte est
@@ -194,6 +194,11 @@ Trois mécanismes distincts, à ne pas confondre :
   sont pas satisfaits : `lockFor(id)`, qui s'appuie sur `utils/cardLocks.js`.
   Les cartes 31, 56 et 97 ont en plus un verrou spécial (« résous d'abord
   telle énigme »), codé dans `JeuCartes.jsx` et `utils/cardLocks.js`.
+- **Bouton « Retour »** (en-tête) : quand le joueur passe d'une carte à une autre qu'il a déjà
+  (pastille « requise », marqueur vers une carte possédée), `focusCard(id, from)` mémorise la carte
+  de départ dans `navStack` (`JeuCartes.jsx`). Le bouton revient à la dernière carte mémorisée qui est
+  encore sur le bureau (les cartes retirées par le jeu sont ignorées) ; il est grisé quand il n'y
+  en a plus.
 - `handleSafeCardClick` protège contre un double clic : une action donnée n'est
   possible qu'une fois (message « Vous avez déjà cliqué sur cette carte », devenu rare :
   les marqueurs et les pastilles ne passent plus par là une fois la carte obtenue). En salle
@@ -221,7 +226,7 @@ sont branchées sur l'état de la page.
 | `components/game/GameHeader.jsx` | Barre du haut (chronomètre, indices, journal, son, quitter) |
 | `components/game/PasswordVictoryPanel.jsx` | Saisie du dernier mot, puis bouton « Terminer la partie » |
 | `components/game/MinimizedBar.jsx` | Plateau des cartes réduites |
-| `components/game/HistoryModal.jsx` | Historique des cartes retirées du jeu, avec zoom |
+| `components/game/HistoryModal.jsx` | Fenêtre « Cartes retirées » (bouton de l'en-tête), avec zoom |
 | `components/game/PostItZoom.jsx` | Zoom des post-it (rotors) |
 | `components/game/HintModal.jsx`, `QuitModal.jsx`, `GameOverModal.jsx`, `CustomAlert.jsx` | Fenêtres |
 
