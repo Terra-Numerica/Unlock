@@ -47,6 +47,18 @@ export function getTool(id) {
   return getCardMeta(id)?.tool ?? null;
 }
 
+/**
+ * Zone of the artwork that opens the keypad, as fractions of the image: { x, y, w, h } (top-left
+ * corner and size), or null when the card does not declare one (`tool_area` in cards.yml, in pixels).
+ */
+export function getToolArea(id) {
+  const card = getCardMeta(id);
+  if (!card?.tool || !card.tool_area) return null;
+  const [width, height] = cardImageSize(card);
+  const [x, y, w, h] = card.tool_area;
+  return { x: x / width, y: y / height, w: w / width, h: h / height };
+}
+
 /** A card that comes face up (a card obtained by merging, like 59). */
 export function startsFaceUp(id) {
   return Boolean(getCardMeta(id)?.face_up);

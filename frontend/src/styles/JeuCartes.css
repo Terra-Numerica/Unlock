@@ -478,6 +478,26 @@
   opacity: 1;
 }
 
+/* Zone of the artwork that opens the keypad (`tool_area` in cards.yml): invisible until hovered */
+.tool-area {
+  position: absolute;
+  z-index: 11;
+  padding: 0;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tool-area:hover,
+.tool-area:focus-visible {
+  outline: none;
+  background: rgba(0, 212, 255, 0.18);
+  border-color: rgba(0, 212, 255, 0.9);
+  box-shadow: 0 0 14px 3px rgba(0, 212, 255, 0.6);
+}
+
 /* Hidden marker: part of a puzzle, so nothing is drawn; only a soft light under the pointer. */
 .marker--hidden,
 .marker--hidden:hover,

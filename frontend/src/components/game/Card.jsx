@@ -3,7 +3,7 @@ import CardMarkers from "./CardMarkers";
 import CardNeeds from "./CardNeeds";
 import { getCardFront } from "../../utils/cardImages";
 import { cardClassName, cardOrder } from "../../game/cardKinds";
-import { getCardLabel, getTool, mergeRole, startsFaceUp } from "../../game/cardsMeta";
+import { getCardLabel, getTool, getToolArea, mergeRole, startsFaceUp } from "../../game/cardsMeta";
 import { useGame } from "../../game/GameContext";
 
 // Keypad button of a card, by the `tool` of cards.yml
@@ -25,6 +25,7 @@ function Card({ id }) {
 
   const flipped = game.isFlipped(id) || startsFaceUp(id);
   const tool = TOOLS[getTool(id)];
+  const toolArea = getToolArea(id); // the keypad drawn on the card, clickable
   const merge = mergeRole(id); // two cards that make a third one when dragged together
 
   return (
@@ -52,6 +53,24 @@ function Card({ id }) {
           <img src={getCardFront(id)} alt={`Carte ${id}`} />
           <CardNeeds cardId={id} />
           {flipped && <CardMarkers cardId={id} />}
+          {flipped && tool && toolArea && (
+            <button
+              type="button"
+              className="tool-area"
+              title={tool.label}
+              aria-label={tool.label}
+              style={{
+                left: `${toolArea.x * 100}%`,
+                top: `${toolArea.y * 100}%`,
+                width: `${toolArea.w * 100}%`,
+                height: `${toolArea.h * 100}%`,
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                game.openTool(getTool(id));
+              }}
+            ></button>
+          )}
           {flipped && game.hasHint(id) && (
             <button
               className="btn-hint-light"

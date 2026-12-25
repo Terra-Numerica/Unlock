@@ -98,6 +98,7 @@ cards:
         pos: [220, 394]
   - id: 26
     tool: phone          # bouton « clavier » de la carte : phone (téléphone) ou morse
+    tool_area: [x, y, w, h]  # (facultatif) le clavier dessiné devient cliquable : coin haut gauche + taille, en pixels
   - id: 59
     label: "58-91"       # numéro affiché au joueur
     merge: [58, 91]      # carte obtenue en fusionnant ces deux cartes : on glisse 91 sur 58
@@ -127,6 +128,10 @@ cards:
   une couleur différente trahirait les cartes pénalité. Le `type` ne sert qu'à la
   logique (un test vérifie qu'un marqueur est `malus` exactement quand sa cible
   est une carte `malus`).
+- `tool_area` : rectangle de l'illustration (coin haut gauche, largeur, hauteur,
+  en pixels de l'image, comme `pos`) qui ouvre le clavier au clic, avec une
+  lueur au survol. Le bouton de l'en-tête reste disponible. Une sélection
+  rectangulaire dans Gimp affiche exactement ces quatre valeurs.
 - `hidden: true` : pas de pastille, seulement la lueur au survol (un nombre qui
   fait partie de l'énigme, comme sur la carte 4).
 - `prop` : un objet de la scène qu'on peut agrandir (post-it des rotors). Il

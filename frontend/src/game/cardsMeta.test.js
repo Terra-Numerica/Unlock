@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
-import { cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, DEFAULTS } from "./cardsMeta";
+import { cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, getToolArea, DEFAULTS } from "./cardsMeta";
 import { getProp, rotorPostIt } from "./props";
 import cardsYml from "../../assets-src/cards/cards.yml";
 
@@ -107,5 +107,15 @@ describe("merged cards and tools", () => {
     expect(getTool(26)).toBe("phone");
     expect(getTool(50)).toBe("morse");
     expect(getTool(13)).toBeNull();
+  });
+
+  it("gives the keypad zone as fractions of the image", () => {
+    expect(getToolArea(1)).toBeNull(); // no keypad
+    const area = getToolArea(26);
+    if (area) {
+      for (const v of Object.values(area)) expect(v).toBeGreaterThanOrEqual(0);
+      expect(area.x + area.w).toBeLessThanOrEqual(1);
+      expect(area.y + area.h).toBeLessThanOrEqual(1);
+    }
   });
 });
