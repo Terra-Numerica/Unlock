@@ -210,7 +210,8 @@ function JeuCartes() {
     specialLocks[cardId] ??
     getLockInfo(getNeeds(cardId).map((id) => ({ id, has: hasCard(id) })));
 
-  // Open the card a marker points to: a penalty card triggers its penalty, any other one is revealed
+  // Open the card a marker points to: a penalty card triggers its penalty, any other one is revealed,
+  // or shown again if the player already has it
   const openCard = (id) => {
     if (isMalus(id)) {
       triggerMalusCard(
@@ -218,6 +219,8 @@ function JeuCartes() {
         (value) => setCardVisible(id, value),
         (value) => setCardFlipped(id, value),
       );
+    } else if (registry.isCardVisible(id) || visitedCards.includes(`reveal-${id}`)) {
+      focusCard(id);
     } else {
       handleSafeCardClick(`reveal-${id}`, () => setCardVisible(id, true));
     }
