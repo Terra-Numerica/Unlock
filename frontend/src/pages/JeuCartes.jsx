@@ -57,10 +57,10 @@ function JeuCartes() {
     setIsFlipped26,
     setIsFlipped31,
     setShowCard37,
-    showCard38, setShowCard38, isFlipped38, setIsFlipped38,
+    showCard38, isFlipped38,
     showCard39, setShowCard39, isFlipped39,
-    showCard40, setShowCard40, isFlipped40, setIsFlipped40,
-    showCard41, setShowCard41, isFlipped41, setIsFlipped41,
+    showCard40, isFlipped40,
+    showCard41, isFlipped41,
     showCard42, isFlipped42,
     showCard43, isFlipped43,
     showCard44, isFlipped44,
@@ -88,7 +88,7 @@ function JeuCartes() {
     showCard94, isFlipped94,
     showCard95, isFlipped95,
     setIsFlipped96,
-    showCard97, setShowCard97, isFlipped97, setIsFlipped97,
+    setShowCard97, setIsFlipped97,
     setCardVisible,
     setCardFlipped,
   } = registry;
@@ -398,19 +398,13 @@ function JeuCartes() {
         showCard8={showCard8}
         isFlipped8={isFlipped8}
         showCard38={showCard38}
-        setShowCard38={setShowCard38}
         isFlipped38={isFlipped38}
-        setIsFlipped38={setIsFlipped38}
         showCard39={showCard39}
         isFlipped39={isFlipped39}
         showCard40={showCard40}
-        setShowCard40={setShowCard40}
         isFlipped40={isFlipped40}
-        setIsFlipped40={setIsFlipped40}
         showCard41={showCard41}
-        setShowCard41={setShowCard41}
         isFlipped41={isFlipped41}
-        setIsFlipped41={setIsFlipped41}
         showCard42={showCard42}
         isFlipped42={isFlipped42}
         showCard43={showCard43}
@@ -419,7 +413,6 @@ function JeuCartes() {
         isFlipped44={isFlipped44}
         showCard49={showCard49}
         isFlipped49={isFlipped49}
-        setShowCard55={setShowCard55}
         showCard56={showCard56}
         isFlipped56={isFlipped56}
         setIsFlipped56={setIsFlipped56}
@@ -461,15 +454,11 @@ function JeuCartes() {
         isFlipped94={isFlipped94}
         showCard95={showCard95}
         isFlipped95={isFlipped95}
-        showCard97={showCard97}
-        isFlipped97={isFlipped97}
         minimizedCards={minimizedCards}
         setMinimizedCards={setMinimizedCards}
         handleSafeCardClick={handleSafeCardClick}
         triggerMalusCard={triggerMalusCard}
         openHintModal={openHintModal}
-        handleFlip97={handleFlip97}
-        lock97={lock97}
         lock56={lock56}
         setShowMorseHelp={setShowMorseHelp}
       />
