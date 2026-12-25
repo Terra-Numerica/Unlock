@@ -263,6 +263,7 @@ function JeuCartes() {
     openProp: setZoomedProp,
     zoomCard: setZoomedCardId,
     focusCard,
+    isSpent: (id) => visitedCards.includes(String(id)),
     hasCard,
     lockFor,
     isVisible: registry.isCardVisible,

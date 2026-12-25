@@ -494,6 +494,19 @@
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
 }
 
+/* A penalty that already struck: still there, but inert (no message, nothing to click, no hover effect) */
+.marker--spent,
+.marker--spent:hover,
+.marker--spent:focus-visible {
+  cursor: default;
+  opacity: 0.45;
+  filter: grayscale(0.85);
+  transform: translate(-50%, -50%);
+  border: none;
+  box-shadow: none;
+  transition: none;
+}
+
 .marker-tip {
   position: absolute;
   bottom: calc(100% + 8px);

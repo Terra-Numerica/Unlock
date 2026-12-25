@@ -6,6 +6,7 @@ import { createContext, useContext } from "react";
  *  - openCard(id): put a card on the board (a penalty card triggers its penalty);
  *  - openProp(name): zoom on a prop image (not a card);
  *  - zoomCard(id): show the picture of a card full screen;
+ *  - isSpent(id): a penalty card that already struck (its markers become inert);
  *  - focusCard(id): bring an owned card into view on the board (or show its picture if it left it);
  *  - hasCard(id): does the player have this card (flipped, or merged into another one);
  *  - lockFor(id): { locked, message } for the markers of card `id`.
@@ -24,6 +25,7 @@ export const GameContext = createContext({
   openProp: () => {},
   zoomCard: () => {},
   focusCard: () => {},
+  isSpent: () => false,
   hasCard: () => false,
   lockFor: () => ({ locked: false, message: null }),
   isVisible: () => false,
