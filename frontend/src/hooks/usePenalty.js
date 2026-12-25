@@ -2,6 +2,10 @@ import { useCallback } from "react";
 import socket from "../socket";
 import { malusPenalty } from "../game/cardsMeta";
 
+// How long a penalty card stays on screen before the penalty is applied and the card disappears. The
+// card carries its own message, so no other message is shown.
+const MALUS_DISPLAY_MS = 4000;
+
 export function usePenalty({
   roomId,
   currentLang,
@@ -32,14 +36,9 @@ export function usePenalty({
 
         setShowCard(false);
         setIsFlipped(false);
-        triggerAlert(
-          currentLang === "fr"
-            ? `Erreur : -${minutes} minutes !`
-            : `Error: -${minutes} minutes!`,
-        );
-      }, 2500);
+      }, MALUS_DISPLAY_MS);
     },
-    [roomId, handleMalus, setTemps, triggerAlert, currentLang],
+    [roomId, handleMalus, setTemps],
   );
 
   const triggerMalusCard = useCallback(

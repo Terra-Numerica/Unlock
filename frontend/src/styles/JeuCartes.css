@@ -622,6 +622,26 @@
   z-index: 20;
 }
 
+/* Penalty cards are shown for a few seconds before they disappear: in the middle of the visible part of
+   the page (below the banner), above everything on the board. The layer is in <body> (see GameBoard),
+   so it does not move with the scroll. */
+.malus-layer {
+  --card-size: clamp(120px, 28vw, 350px);
+  position: fixed;
+  inset: 65px 0 0; /* below the page banner */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  z-index: 1500;
+  pointer-events: none;
+}
+
+.malus-layer > .card {
+  margin: 0;
+  pointer-events: auto;
+}
+
 /* Reduce button: top-right corner, half outside the card, "minimise" glyph (no close cross) */
 .minimize-btn {
   position: absolute;

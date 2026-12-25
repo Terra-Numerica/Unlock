@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Card from "./Card";
 import MalusCard from "./MalusCard";
 import MinimizedBar from "./MinimizedBar";
@@ -24,7 +25,8 @@ function useWidth(ref, initial) {
  * following cards overlap a little, like a hand of cards (see game/boardLayout.js: the overlap adapts
  * to the width of the window, and cards that would not fit go on another line). The card the player
  * clicks is brought to the front. A card that is not on the board (not revealed yet, reduced, or
- * removed by the game) is left out.
+ * removed by the game) is left out. A penalty card is not part of a row: it only stays for a few
+ * seconds, so it is shown in the middle of the visible part of the page.
  */
 function GameBoard({ minimizedCards, setMinimizedCards }) {
   const game = useGame();
@@ -32,8 +34,13 @@ function GameBoard({ minimizedCards, setMinimizedCards }) {
   const width = useWidth(scroll, 1400);
 
   const rows = [];
+  const penalties = [];
   for (const id of game.sequence) {
     if (!game.isVisible(id) || game.isMinimized(id)) continue;
+    if (isMalus(id)) {
+      penalties.push(id);
+      continue;
+    }
     if (cardKind(id) === "scene" || rows.length === 0) rows.push([]);
     rows[rows.length - 1].push(id);
   }
@@ -69,6 +76,16 @@ function GameBoard({ minimizedCards, setMinimizedCards }) {
           );
         })}
       </div>
+
+      {penalties.length > 0 &&
+        createPortal(
+          <div className="malus-layer">
+            {penalties.map((id) => (
+              <MalusCard key={id} id={id} />
+            ))}
+          </div>,
+          document.body,
+        )}
 
       <MinimizedBar
         minimizedCards={minimizedCards}

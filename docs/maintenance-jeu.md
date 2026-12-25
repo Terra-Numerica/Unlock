@@ -178,11 +178,12 @@ Trois mécanismes distincts, à ne pas confondre :
    `createCardFlip` : par exemple retourner la 11 retire les 13 et 78.
    Ces cartes vont dans `deletedCards` et sont consultables dans la fenêtre **« Cartes retirées »**
    (`HistoryModal.jsx`), mais ne reviennent pas sur le bureau.
-3. **Cartes malus** : elles ne restent pas. La carte apparaît, se retourne
-   après 0,15 s, puis, 2,5 s plus tard, la pénalité est appliquée, la carte est
-   cachée de nouveau et une alerte s'affiche (`usePenalty.js`,
-   `handlePenaltySequence`). Comme elle est cachée et non supprimée, un second clic
-   est refusé par `handleSafeCardClick` / `visitedCards`.
+3. **Cartes malus** : elles ne restent pas. La carte apparaît au milieu de la zone visible de la
+   page (couche `.malus-layer` rendue dans `<body>` par `GameBoard.jsx`, hors des rangées), se retourne
+   après 0,15 s, puis, `MALUS_DISPLAY_MS` (4 s, `hooks/usePenalty.js`) plus tard, la pénalité est
+   appliquée et la carte est cachée de nouveau (aucun message dans l'en-tête : la carte porte déjà le
+   sien). Comme elle est cachée et non supprimée, un second clic sur son marqueur est sans effet : le
+   marqueur est grisé (`isSpent`).
 
 ### Ce qui déclenche l'ouverture
 
