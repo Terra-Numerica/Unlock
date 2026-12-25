@@ -492,24 +492,6 @@
   background: radial-gradient(closest-side, rgba(0, 212, 255, 0.4), rgba(0, 212, 255, 0) 100%);
 }
 
-/* Zone cliquable invisible */
-.hotspot {
-  position: absolute;
-  cursor: pointer;
-  z-index: 3;
-  border-radius: 50%;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Soft light on the spot under the pointer */
-.hotspot:not(.locked):hover {
-  background: radial-gradient(
-    closest-side,
-    rgba(0, 212, 255, 0.4),
-    rgba(0, 212, 255, 0) 100%
-  );
-}
-
 .cards-row {
   /* 4 columns + 3 gaps (side gutters come from .app padding), capped at the default card size */
   --card-size: clamp(120px, calc((100cqw - 3 * 40px) / 4), 350px);
@@ -523,33 +505,6 @@
   scroll-behavior: smooth;
   padding-top: 120px; 
   padding-bottom: 100px;
-}
-
-/* Numéro 11 */
-
-.hotspot .tooltip {
-  position: fixed;
-  bottom: 100%;
-  margin-left: 10px;
-  margin-bottom: 8px;
-  white-space: nowrap;
-  background: rgba(0, 0, 0, 0.9);
-  color: #fff;
-  font-size: 14px;
-  padding: 8px 14px;
-  border-radius: 6px;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-  transform: translateY(6px);
-  z-index: 9999;
-}
-
-.hotspot:hover .tooltip {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 /* Reduce button: top-right corner, half outside the card, "minimise" glyph (no close cross) */
@@ -884,33 +839,6 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-/* Style pour les tooltips verrouillés */
-.locked {
-  opacity: 0.5;
-  cursor: not-allowed !important;
-}
-
-.tooltip {
-  position: absolute;
-  background-color: rgba(0, 0, 0, 0.8);
-  color: white;
-  padding: 8px 12px;
-  border-radius: 5px;
-  font-size: 14px;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 1000;
-  top: -40px;
-  left: 50%;
-  transform: translateX(-50%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.hotspot:hover .tooltip {
-  opacity: 1;
 }
 
 .history-numbers-list {
