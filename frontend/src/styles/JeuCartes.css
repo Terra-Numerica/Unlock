@@ -422,20 +422,16 @@
 }
 
 /* The card is already owned */
-/* The card is already owned: dimmed, but a button that leads to the card */
+/* The card is already owned: same look, but a button that leads to the card */
 .need--done {
-  opacity: 0.55;
-  filter: saturate(0.5);
-  box-shadow: none;
   cursor: pointer;
-  transition: opacity 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .need--done:hover,
 .need--done:focus-visible {
   outline: none;
-  opacity: 1;
-  filter: none;
+  transform: scale(1.1);
   box-shadow: 0 0 12px 3px rgba(40, 200, 100, 0.75), 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 

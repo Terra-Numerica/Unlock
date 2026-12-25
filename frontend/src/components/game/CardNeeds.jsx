@@ -2,7 +2,7 @@ import { getNeeds } from "../../game/cardsMeta";
 import { getCardDisplayId } from "../../utils/cardImages";
 import { useGame } from "../../game/GameContext";
 
-/** Cards needed to solve this one, as green pastilles in the header; once the card is owned the pastille is dimmed and shows it on click. */
+/** Cards needed to solve this one, as green pastilles in the header; once the card is owned the pastille becomes a button that shows it. */
 function CardNeeds({ cardId }) {
   const { hasCard, focusCard } = useGame();
   const needs = getNeeds(cardId);
