@@ -422,10 +422,37 @@
 }
 
 /* The card is already owned */
+/* The card is already owned: dimmed, but a button that leads to the card */
 .need--done {
   opacity: 0.55;
   filter: saturate(0.5);
   box-shadow: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.need--done:hover,
+.need--done:focus-visible {
+  outline: none;
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 0 12px 3px rgba(40, 200, 100, 0.75), 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* A card the player was sent to by a pastille */
+@keyframes card-ping {
+  0%, 100% { transform: none; }
+  25% { transform: scale(1.04); }
+  50% { transform: none; }
+  75% { transform: scale(1.04); }
+}
+
+.card--ping {
+  animation: card-ping 1.2s ease-in-out;
+}
+
+.card--ping .card-face::before {
+  box-shadow: 0 0 34px 10px rgba(var(--glow), 0.95), 0 10px 24px rgba(0, 0, 0, 0.55);
 }
 
 /* Metadata-driven marker (see CardMarkers.jsx): a round pastille centred on its position */

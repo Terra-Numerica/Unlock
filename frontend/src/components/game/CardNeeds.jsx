@@ -2,9 +2,9 @@ import { getNeeds } from "../../game/cardsMeta";
 import { getCardDisplayId } from "../../utils/cardImages";
 import { useGame } from "../../game/GameContext";
 
-/** Cards needed to solve this one, as green pastilles in the header (done once the card is owned). */
+/** Cards needed to solve this one, as green pastilles in the header; once the card is owned the pastille is dimmed and shows it on click. */
 function CardNeeds({ cardId }) {
-  const { hasCard } = useGame();
+  const { hasCard, focusCard } = useGame();
   const needs = getNeeds(cardId);
   if (needs.length === 0) return null;
 
@@ -13,18 +13,32 @@ function CardNeeds({ cardId }) {
       {needs.map((id) => {
         const done = hasCard(id);
         const label = getCardDisplayId(id);
+        if (!done) {
+          return (
+            <span
+              key={id}
+              className="need"
+              title={`Vous avez besoin de la carte ${label} pour résoudre cette énigme`}
+            >
+              {label}
+            </span>
+          );
+        }
+        // A card the player has: the pastille leads to it
         return (
-          <span
+          <button
             key={id}
-            className={`need${done ? " need--done" : ""}`}
-            title={
-              done
-                ? `Vous avez la carte ${label}`
-                : `Vous avez besoin de la carte ${label} pour résoudre cette énigme`
-            }
+            type="button"
+            className="need need--done"
+            title={`Vous avez la carte ${label} : cliquer pour la montrer`}
+            aria-label={`Montrer la carte ${label}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              focusCard(id);
+            }}
           >
             {label}
-          </span>
+          </button>
         );
       })}
     </div>

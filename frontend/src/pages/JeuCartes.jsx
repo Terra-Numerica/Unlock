@@ -16,7 +16,7 @@ import PasswordVictoryPanel from "../components/game/PasswordVictoryPanel";
 import GameBoard from "../components/game/GameBoard";
 import { GameContext } from "../game/GameContext";
 import PostItZoom from "../components/game/PostItZoom";
-import { getNeeds, isMalus, mergedInto, mergeParts } from "../game/cardsMeta";
+import { getCardLabel, getNeeds, isMalus, mergedInto, mergeParts } from "../game/cardsMeta";
 import {
   getLockInfo,
   getLockInfoForCard31,
@@ -183,6 +183,27 @@ function JeuCartes() {
     return merged !== null && registry.isCardVisible(merged);
   };
 
+  // Bring an owned card to the player's eyes: scroll to it on the board (taking it out of the reduced
+  // tray if needed) and make it pulse. A card the game removed, or merged into another one, shows
+  // its picture (or the merged one) instead.
+  const focusCard = (id) => {
+    const target = registry.isCardVisible(id) ? id : mergedInto(id);
+    if (target === null || !registry.isCardVisible(target)) {
+      setZoomedCardId(id);
+      return;
+    }
+    setMinimizedCards((prev) => prev.filter((other) => other !== target));
+    setTimeout(() => {
+      const el = document.querySelector(`.card[data-card="${getCardLabel(target)}"]`);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.remove("card--ping");
+      void el.offsetWidth; // restart the animation if it is already running
+      el.classList.add("card--ping");
+      setTimeout(() => el.classList.remove("card--ping"), 1800);
+    }, 60);
+  };
+
   // Markers are locked until the card's needs are met; three cards add a "solve it first" step
   const specialLocks = { 31: lock31, 56: lock56, 97: lock97 };
   const lockFor = (cardId) =>
@@ -238,6 +259,7 @@ function JeuCartes() {
     openCard,
     openProp: setZoomedProp,
     zoomCard: setZoomedCardId,
+    focusCard,
     hasCard,
     lockFor,
     isVisible: registry.isCardVisible,
