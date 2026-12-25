@@ -2,7 +2,7 @@ import CardZoomButton from "../CardZoomButton";
 import CardMarkers from "../CardMarkers";
 import CardNeeds from "../CardNeeds";
 import { getCardFront } from "../../../utils/cardImages";
-import { cardClassName } from "../../../game/cardKinds";
+import { cardClassName, cardOrder } from "../../../game/cardKinds";
 
 function Card56Enigma({
   showCard56,
@@ -17,7 +17,7 @@ function Card56Enigma({
 
   return (
     <div
-      className={cardClassName(56, isFlipped56)}
+      className={cardClassName(56, isFlipped56)} style={{ order: cardOrder(56) }}
               data-card={56}
       onClick={
         !isFlipped56

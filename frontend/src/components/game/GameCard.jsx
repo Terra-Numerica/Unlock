@@ -1,6 +1,6 @@
 import CardZoomButton from "./CardZoomButton";
 import { getCardFront } from "../../utils/cardImages";
-import { cardClassName } from "../../game/cardKinds";
+import { cardClassName, cardOrder } from "../../game/cardKinds";
 import CardNeeds from "./CardNeeds";
 import { getCardLabel } from "../../game/cardsMeta";
 
@@ -23,6 +23,7 @@ function GameCard({
   return (
     <div
       className={cardClassName(id, flipped, className)}
+      style={{ order: cardOrder(id) }}
       data-card={getCardLabel(id)}
       onClick={handleClick}
     >

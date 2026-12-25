@@ -1,4 +1,4 @@
-import { cardClassName, MALUS_CARD_IDS } from "../../game/cardKinds";
+import { cardClassName, cardOrder, MALUS_CARD_IDS } from "../../game/cardKinds";
 import { malusMessage } from "../../game/cardsMeta";
 import { useGame } from "../../game/GameContext";
 
@@ -13,7 +13,7 @@ function MalusCard({ id, visible, flipped, minimizedCards }) {
   if (!visible || minimizedCards.includes(id)) return null;
 
   return (
-    <div className={cardClassName(id, flipped)} data-card={id}>
+    <div className={cardClassName(id, flipped)} style={{ order: cardOrder(id) }} data-card={id}>
       <div className="card-inner">
         <div className="card-face back">
           <span className="card-no">{id}</span>

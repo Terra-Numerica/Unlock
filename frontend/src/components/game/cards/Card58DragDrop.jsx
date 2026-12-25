@@ -1,7 +1,7 @@
 import CardZoomButton from "../CardZoomButton";
 import CardNeeds from "../CardNeeds";
 import { getCardFront } from "../../../utils/cardImages";
-import { cardClassName } from "../../../game/cardKinds";
+import { cardClassName, cardOrder } from "../../../game/cardKinds";
 
 function Card58DragDrop({
   showCard58,
@@ -21,7 +21,7 @@ function Card58DragDrop({
     <>
       {showCard58 && !minimizedCards.includes(58) && (
         <div
-          className={cardClassName(58, isFlipped58)}
+          className={cardClassName(58, isFlipped58)} style={{ order: cardOrder(58) }}
               data-card={58}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
@@ -70,7 +70,7 @@ function Card58DragDrop({
       )}
       {showCard91 && !minimizedCards.includes(91) && (
         <div
-          className={cardClassName(91, isFlipped91)}
+          className={cardClassName(91, isFlipped91)} style={{ order: cardOrder(91) }}
               data-card={91}
           draggable
           onDragStart={(e) => e.dataTransfer.setData("cardId", "91")}

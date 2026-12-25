@@ -11,7 +11,7 @@ import Card56Enigma from "./cards/Card56Enigma";
 import Card58DragDrop from "./cards/Card58DragDrop";
 import Card13Enigma from "./cards/Card13Enigma";
 import Card55Info from "./cards/Card55Info";
-import { cardClassName } from "../../game/cardKinds";
+import { cardClassName, cardOrder } from "../../game/cardKinds";
 import CardMarkers from "./CardMarkers";
 import CardNeeds from "./CardNeeds";
 import { getCardFront } from "../../utils/cardImages";
@@ -276,7 +276,7 @@ function GameBoard({
           {/* ===== 37 ===== */}
           {showCard37 && !minimizedCards.includes(37) && (
             <div
-              className={cardClassName(37, isFlipped37)}
+              className={cardClassName(37, isFlipped37)} style={{ order: cardOrder(37) }}
               data-card={37}
               onClick={
                 !isFlipped37
@@ -323,7 +323,7 @@ function GameBoard({
           {/* ===== CARTE 39 ===== */}
 {showCard39 && !minimizedCards.includes(39) && (
   <div
-    className={cardClassName(39, isFlipped39)}
+    className={cardClassName(39, isFlipped39)} style={{ order: cardOrder(39) }}
               data-card={39}
     onClick={!isFlipped39 ? () => handleSafeCardClick('card39', () => setIsFlipped39(true)) : undefined}
   >
@@ -391,7 +391,7 @@ function GameBoard({
 
                     {showCard16 && !minimizedCards.includes(16) && (
             <div
-              className={cardClassName(16, isFlipped16)}
+              className={cardClassName(16, isFlipped16)} style={{ order: cardOrder(16) }}
               data-card={16}
               onClick={
                 !isFlipped16
@@ -457,7 +457,7 @@ function GameBoard({
 
           {showCard76 && !minimizedCards.includes(76) && (
             <div
-              className={cardClassName(76, isFlipped76)}
+              className={cardClassName(76, isFlipped76)} style={{ order: cardOrder(76) }}
               data-card={76}
               onClick={
                 !isFlipped76
@@ -552,7 +552,7 @@ function GameBoard({
                     {/* CARTE 6 */}
           {showCard6 && !minimizedCards.includes(6) && (
             <div
-              className={cardClassName(6, isFlipped6)}
+              className={cardClassName(6, isFlipped6)} style={{ order: cardOrder(6) }}
               data-card={6}
               onClick={
                 !isFlipped6
@@ -589,7 +589,7 @@ function GameBoard({
           {/* CARTE 7 */}
           {showCard7 && !minimizedCards.includes(7) && (
             <div
-              className={cardClassName(7, isFlipped7)}
+              className={cardClassName(7, isFlipped7)} style={{ order: cardOrder(7) }}
               data-card={7}
               onClick={
                 !isFlipped7
@@ -626,7 +626,7 @@ function GameBoard({
           {/* CARTE 8 */}
           {showCard8 && !minimizedCards.includes(8) && (
             <div
-              className={cardClassName(8, isFlipped8)}
+              className={cardClassName(8, isFlipped8)} style={{ order: cardOrder(8) }}
               data-card={8}
               onClick={
                 !isFlipped8
@@ -663,7 +663,7 @@ function GameBoard({
           {/* CARTE 90 */}
           {showCard90 && !minimizedCards.includes(90) && (
             <div
-              className={cardClassName(90, isFlipped90)}
+              className={cardClassName(90, isFlipped90)} style={{ order: cardOrder(90) }}
               data-card={90}
               onClick={
                 !isFlipped90
@@ -701,7 +701,7 @@ function GameBoard({
 
           {showCard11 && !minimizedCards.includes(11) && (
             <div
-              className={cardClassName(11, isFlipped11)}
+              className={cardClassName(11, isFlipped11)} style={{ order: cardOrder(11) }}
               data-card={11}
               onClick={
                 !isFlipped11
@@ -786,7 +786,7 @@ function GameBoard({
           {/* ===== CARTE 45 ===== */}
           {showCard45 && !minimizedCards.includes(45) && (
             <div
-              className={cardClassName(45, isFlipped45)}
+              className={cardClassName(45, isFlipped45)} style={{ order: cardOrder(45) }}
               data-card={45}
               onClick={
                 !isFlipped45
@@ -854,7 +854,7 @@ function GameBoard({
           />
           {showCard61 && !minimizedCards.includes(61) && (
             <div
-              className={cardClassName(61, isFlipped61)}
+              className={cardClassName(61, isFlipped61)} style={{ order: cardOrder(61) }}
               data-card={61}
               onClick={
                 !isFlipped61
@@ -889,7 +889,7 @@ function GameBoard({
           )}
           {showCard62 && !minimizedCards.includes(62) && (
             <div
-              className={cardClassName(62, isFlipped62)}
+              className={cardClassName(62, isFlipped62)} style={{ order: cardOrder(62) }}
               data-card={62}
               onClick={
                 !isFlipped62
@@ -927,7 +927,7 @@ function GameBoard({
 
           {showCard63 && !minimizedCards.includes(63) && (
             <div
-              className={cardClassName(63, isFlipped63)}
+              className={cardClassName(63, isFlipped63)} style={{ order: cardOrder(63) }}
               data-card={63}
               onClick={
                 !isFlipped63
@@ -962,7 +962,7 @@ function GameBoard({
           )}
           {showCard64 && !minimizedCards.includes(64) && (
             <div
-              className={cardClassName(64, isFlipped64)}
+              className={cardClassName(64, isFlipped64)} style={{ order: cardOrder(64) }}
               data-card={64}
               onClick={
                 !isFlipped64
@@ -1006,7 +1006,7 @@ function GameBoard({
 
           {showCard31 && !minimizedCards.includes(31) && (
             <div
-              className={cardClassName(31, isFlipped31)}
+              className={cardClassName(31, isFlipped31)} style={{ order: cardOrder(31) }}
               data-card={31}
               onClick={
                 !isFlipped31
@@ -1066,7 +1066,7 @@ function GameBoard({
 
           {showCard21 && !minimizedCards.includes(21) && (
             <div
-              className={cardClassName(21, isFlipped21)}
+              className={cardClassName(21, isFlipped21)} style={{ order: cardOrder(21) }}
               data-card={21}
               onClick={
                 !isFlipped21
@@ -1127,7 +1127,7 @@ function GameBoard({
 
           {showCard2 && !minimizedCards.includes(2) && (
             <div
-              className={cardClassName(2, isFlipped2)}
+              className={cardClassName(2, isFlipped2)} style={{ order: cardOrder(2) }}
               data-card={2}
               onClick={
                 !isFlipped2
@@ -1163,7 +1163,7 @@ function GameBoard({
 
           {showCard3 && !minimizedCards.includes(3) && (
             <div
-              className={cardClassName(3, isFlipped3)}
+              className={cardClassName(3, isFlipped3)} style={{ order: cardOrder(3) }}
               data-card={3}
               onClick={
                 !isFlipped3
@@ -1199,7 +1199,7 @@ function GameBoard({
 
           {showCard4 && !minimizedCards.includes(4) && (
             <div
-              className={cardClassName(4, isFlipped4)}
+              className={cardClassName(4, isFlipped4)} style={{ order: cardOrder(4) }}
               data-card={4}
               onClick={
                 !isFlipped4
@@ -1258,7 +1258,7 @@ function GameBoard({
                     {/* CARTE 88 */}
           {showCard88 && !minimizedCards.includes(88) && (
             <div
-              className={cardClassName(88, isFlipped88)}
+              className={cardClassName(88, isFlipped88)} style={{ order: cardOrder(88) }}
               data-card={88}
               onClick={
                 !isFlipped88
@@ -1319,7 +1319,7 @@ function GameBoard({
           {/* CARTE 85 */}
           {showCard85 && !minimizedCards.includes(85) && (
             <div
-              className={cardClassName(85, isFlipped85)}
+              className={cardClassName(85, isFlipped85)} style={{ order: cardOrder(85) }}
               data-card={85}
               onClick={
                 !isFlipped85
@@ -1357,7 +1357,7 @@ function GameBoard({
           {/* CARTE 84 */}
           {showCard84 && !minimizedCards.includes(84) && (
             <div
-              className={cardClassName(84, isFlipped84)}
+              className={cardClassName(84, isFlipped84)} style={{ order: cardOrder(84) }}
               data-card={84}
               onClick={
                 !isFlipped84
@@ -1395,7 +1395,7 @@ function GameBoard({
           {/* CARTE 44 */}
           {showCard44 && !minimizedCards.includes(44) && (
             <div
-              className={cardClassName(44, isFlipped44)}
+              className={cardClassName(44, isFlipped44)} style={{ order: cardOrder(44) }}
               data-card={44}
               onClick={
                 !isFlipped44
@@ -1451,7 +1451,7 @@ function GameBoard({
                     {/* CARTE 93 */}
           {showCard93 && !minimizedCards.includes(93) && (
             <div
-              className={cardClassName(93, isFlipped93)}
+              className={cardClassName(93, isFlipped93)} style={{ order: cardOrder(93) }}
               data-card={93}
               onClick={
                 !isFlipped93
@@ -1499,7 +1499,7 @@ function GameBoard({
           {/* CARTE 94 */}
           {showCard94 && !minimizedCards.includes(94) && (
             <div
-              className={cardClassName(94, isFlipped94)}
+              className={cardClassName(94, isFlipped94)} style={{ order: cardOrder(94) }}
               data-card={94}
               onClick={
                 !isFlipped94
@@ -1536,7 +1536,7 @@ function GameBoard({
           {/* CARTE 95 */}
           {showCard95 && !minimizedCards.includes(95) && (
             <div
-              className={cardClassName(95, isFlipped95)}
+              className={cardClassName(95, isFlipped95)} style={{ order: cardOrder(95) }}
               data-card={95}
               onClick={
                 !isFlipped95
@@ -1572,7 +1572,7 @@ function GameBoard({
 
           {showCard5 && !minimizedCards.includes(5) && (
             <div
-              className={cardClassName(5, isFlipped5)}
+              className={cardClassName(5, isFlipped5)} style={{ order: cardOrder(5) }}
               data-card={5}
               onClick={
                 !isFlipped5
