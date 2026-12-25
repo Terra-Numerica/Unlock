@@ -96,9 +96,11 @@ cards:
       - prop: rotor-2    # objet à agrandir, pas une carte
         type: prop
         pos: [220, 394]
+  - id: 26
+    tool: phone          # bouton « clavier » de la carte : phone (téléphone) ou morse
   - id: 59
     label: "58-91"       # numéro affiché au joueur
-    merge: [58, 91]      # carte obtenue en fusionnant ces deux cartes
+    merge: [58, 91]      # carte obtenue en fusionnant ces deux cartes : on glisse 91 sur 58
     face_up: true        # apparaît déjà retournée (rien à retourner)
   - id: 2
     type: malus          # carte pénalité : pas d'image, rendue en HTML
