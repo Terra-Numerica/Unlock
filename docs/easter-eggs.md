@@ -14,6 +14,13 @@ Liste à compléter au fil du développement.
 | **Le nom d'utilisateur** de l'ordinateur est le nom du professeur | Écran verrouillé (champ fixe, avec un cadenas). |
 | **Le fond d'écran** porte le logo de Terra Numerica en filigrane | Coin inférieur droit du bureau. |
 
+## Cartes et clavier Morse
+
+| Détail | Où le trouver |
+|---|---|
+| **Un mot en Morse sous le manipulateur** de la carte 50 : « LOVE » | Ligne de points et de traits sous l'image du manipulateur, en bas à droite de l'écran de l'ordinateur. |
+| **Le clavier Morse joue un vrai message** : « CECI EST UN MESSAGE IMPORTANT » (il ne sert pas à l'énigme) | Écouter la boucle sonore pendant que le clavier est ouvert (`ClavierMorse`) ; point de 100 ms, trait de 300 ms. |
+
 ## À ajouter
 
 - Les idées qui viendront ; une ligne par détail, avec où le trouver.
