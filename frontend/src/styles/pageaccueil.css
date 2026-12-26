@@ -20,8 +20,8 @@ body, html {
     background-repeat: no-repeat;
     display: flex;
     flex-direction: column;
-    justify-content: center; 
-    align-items: center; 
+    justify-content: center;
+    align-items: center;
     color: white;
 }
 
@@ -194,16 +194,12 @@ body, html {
 
 .info-tooltip-members {
     margin: 0;
-    padding: 0 0 0 18px;
+    padding: 0 0 1rem 18px;
     list-style: disc;
 }
 
 .info-tooltip-members li {
     margin-bottom: 4px;
-}
-
-.info-tooltip-members li:last-child {
-    margin-bottom: 0;
 }
 
 .info-tooltip::before {
@@ -234,7 +230,7 @@ body, html {
     align-items: center;
     width: 100%;
     max-width: 800px;
-    margin-top: -60px; 
+    margin-top: -60px;
 }
 
 .audio-control {
@@ -263,14 +259,14 @@ body, html {
 
 .chrono-badge {
     font-family: 'Courier New', monospace;
-    font-size: 1.8rem; 
+    font-size: 1.8rem;
     color: #ffcc00;
-    background: rgba(0,0,0,0.8); 
+    background: rgba(0,0,0,0.8);
     padding: 8px 20px;
     border-radius: 10px;
-    margin-bottom: 20px; 
+    margin-bottom: 20px;
     border: 2px solid #ffcc00;
-    box-shadow: 0 0 20px rgba(255, 204, 0, 0.5); 
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
     text-shadow: 0 0 10px rgba(255, 204, 0, 0.8);
     letter-spacing: 2px;
     animation: pulse 2s infinite;
@@ -278,24 +274,24 @@ body, html {
 
 .custom-alert-box {
     position: fixed;
-    top: -100px; 
+    top: -100px;
     left: 50%;
     transform: translateX(-50%);
     width: 350px;
-    background-color: #ff9800; 
-    color: #000000; 
+    background-color: #ff9800;
+    color: #000000;
     padding: 15px 25px;
-    border-radius: 0 0 10px 10px; 
+    border-radius: 0 0 10px 10px;
     font-weight: bold;
     font-size: 1.2rem;
     text-align: center;
     z-index: 9999;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-    transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .custom-alert-box.slide-down {
-    top: 0; 
+    top: 0;
 }
 
 .custom-alert-box::after {
@@ -332,7 +328,7 @@ body, html {
     height: 40px;
     margin-bottom: 5px;
     font-size: 2.6rem;
-    color: #ff4d4d; 
+    color: #ff4d4d;
     font-family: 'Courier New', monospace;
     font-weight: bold;
     text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
@@ -344,8 +340,8 @@ body, html {
 @keyframes blink { 50% { opacity: 0; } }
 
 .content-box {
-    background: rgba(18, 18, 25, 0.85); 
-    backdrop-filter: blur(10px); 
+    background: rgba(18, 18, 25, 0.85);
+    backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 1.5rem 3rem;
     border-radius: 20px;
@@ -353,7 +349,7 @@ body, html {
     text-align: center;
     width: 100%;
     position: relative;
-    border-top: 3px solid #00d4ff; 
+    border-top: 3px solid #00d4ff;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -440,8 +436,8 @@ body, html {
     text-transform: uppercase;
     padding: 12px 40px;
     cursor: pointer;
-    border: 2px solid white; 
-    box-shadow: 0 0 0 5px #000000, 0 0 0 7px #00d4ff; 
+    border: 2px solid white;
+    box-shadow: 0 0 0 5px #000000, 0 0 0 7px #00d4ff;
     transition: transform 0.2s, box-shadow 0.3s;
     margin-top: 10px;
 }
@@ -486,24 +482,24 @@ body, html {
 }
 
 .modal-content::-webkit-scrollbar-thumb {
-    background: #ff1900; 
+    background: #ff1900;
     border-radius: 10px;
 }
 
 .modal-content::-webkit-scrollbar-thumb:hover {
-    background: #00a3cc; 
+    background: #00a3cc;
 }
 
-.modal-content h2 { 
-    margin-top: 0; 
-    color: #00d4ff; 
+.modal-content h2 {
+    margin-top: 0;
+    color: #00d4ff;
     font-size: 2rem;
     margin-bottom: 20px;
 }
-.modal-content ul { 
-    text-align: left; 
-    padding-left: 20px; 
-    color: #ddd; 
+.modal-content ul {
+    text-align: left;
+    padding-left: 20px;
+    color: #ddd;
     font-size: 1.2rem;
     line-height: 1.8;
 }

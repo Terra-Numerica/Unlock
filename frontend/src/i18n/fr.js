@@ -7,7 +7,7 @@ export const fr = {
       "Version débranchée (manuelle) : escape game réalisé à partir d'un projet de Master mené par Julien Gaultier et Allan Clerc dans le cadre d'un projet MAM4 de Polytech en janvier 2024.",
     description:
       "Version branchée (en ligne => version actuelle du site) : projet de BUT 3 de l'IUT de Sophia Antipolis, réalisé dans le cadre d'une SAE pour Terra Numerica.",
-    membersTitle: "Membres du projet",
+    membersTitle: "Membres du projet initial",
     members: [
       "Ben Hassine Sofiane",
       "Coutton Aurélien",
@@ -16,6 +16,8 @@ export const fr = {
       "Leong Foc Sing Andhy Raharison",
       "Thiaw Khadidja",
     ],
+    revisionTitle: "Version révisée (2026)",
+    revisionAuthor: "Pascual Eric (Terra Numerica Sophia)"
   },
   webVersion: "ESCAPE GAME VERSION WEB",
   missionTitle: "Mission de récupération du sujet d'examen",
@@ -34,16 +36,16 @@ export const fr = {
 
     "Chaque partie dure au maximum 60 minutes.",
     "Des indices sont disponibles sur les cartes.",
-    
+
     "Les joueurs disposent de plusieurs éléments pour avancer dans le jeu, notamment des cartes",
     "Faites attention aux cartes malus car elles entraînent directement des pénalités importantes, comme une perte de temps d’au moins 5 minutes par carte malus piochée",
-    
+
     "Les énigmes sont variées et font appel à de nombreux systèmes de décodage tels que : le code Morse, le chiffrement de César, la machine Enigma, le SHA-256, et bien d’autres",
-    
+
     "La rapidité est un atout important, mais prendre le temps d’analyser les indices peut parfois faciliter la résolution d’une série d’énigmes",
-    
+
     "Pour gagner la partie, les joueurs doivent résoudre toutes les énigmes avant la fin du temps imparti et mettre la main sur la copie d’examen",
-    
+
     "Bonne chance à vous, chers détectives !!!"
   ],
   close: "Fermer",

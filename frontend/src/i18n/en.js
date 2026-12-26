@@ -7,7 +7,7 @@ export const en = {
       "Offline version (manual): escape game based on a Master's project by Julien Gaultier and Allan Clerc as part of a MAM4 project at Polytech in January 2024.",
     description:
       "Online version (connected => current website) : BUT 3 project from IUT Sophia Antipolis, developed as part of an SAE project for Terra Numerica.",
-    membersTitle: "Project members",
+    membersTitle: "Initial project members",
     members: [
       "Ben Hassine Sofiane",
       "Coutton Aurélien",
@@ -16,6 +16,8 @@ export const en = {
       "Leong Foc Sing Andhy Raharison",
       "Thiaw Khadidja",
     ],
+    revisionTitle: "Revised version (2026)",
+    revisionAuthor: "Pascual Eric (Terra Numerica Sophia)"
   },
   webVersion: "ESCAPE GAME WEB VERSION",
   missionTitle: "Exam Paper Retrieval Mission",
@@ -32,16 +34,16 @@ rulesContent: [
 
     "Each game lasts a maximum of 60 minutes.",
     "Clues are available on the cards.",
-    
+
     "Players have several elements to help them progress in the game, including cards",
     "Be careful with penalty cards, as they directly cause significant penalties, such as a loss of at least 5 minutes per penalty card drawn",
-    
+
     "The puzzles are varied and involve many decoding systems such as: Morse code, Caesar cipher, the Enigma machine, SHA-256, and many others",
-    
+
     "Speed is an important asset, but taking the time to analyze clues can sometimes make it easier to solve a series of puzzles",
-    
+
     "To win the game, players must solve all the puzzles before the allotted time runs out and get their hands on the exam paper",
-    
+
     "Good luck to you, dear detectives !!!"
   ],
   close: "Close",

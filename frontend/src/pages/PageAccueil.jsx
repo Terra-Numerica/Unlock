@@ -40,11 +40,11 @@ const PageAccueil = () => {
     const audio = audioRef.current;
     const savedTime = localStorage.getItem("lastAudioTime");
     const startTime = location.state?.initialAudioTime || parseFloat(savedTime) || 0;
-    
+
     if (audio.paused) {
       audio.currentTime = startTime;
     }
-    audio.volume = 0; 
+    audio.volume = 0;
 
     const playAudio = () => {
       if (localStorage.getItem("isMuted") !== "true") {
@@ -72,7 +72,7 @@ const PageAccueil = () => {
       clearInterval(saveInterval);
     };
   }, [location.state]);
-  
+
   useEffect(() => {
     localStorage.setItem("isMuted", isMuted);
     if (isMuted) {
@@ -111,8 +111,8 @@ const PageAccueil = () => {
     }
 
     if (gameMode === "multi") {
-    setShowMultiplayerRoom(true); 
-    return; 
+    setShowMultiplayerRoom(true);
+    return;
   }
 
     const audio = audioRef.current;
@@ -140,13 +140,13 @@ const PageAccueil = () => {
   };
 
   const handleMultiplayerStart = (roomData) => {
-    navigate(`/jeu/${roomData.roomCode}`, { 
-      state: { 
-        pseudo, 
-        language, 
+    navigate(`/jeu/${roomData.roomCode}`, {
+      state: {
+        pseudo,
+        language,
         gameMode: "multi",
         ...roomData
-      } 
+      }
     });
   };
 
@@ -225,6 +225,8 @@ const PageAccueil = () => {
                   <li key={name}>{name}</li>
                 ))}
               </ul>
+              <p className="info-tooltip-members-title">{t.info.revisionTitle}</p>
+              <p className="info-tooltip-members">{t.info.revisionAuthor}</p>
             </div>
           </div>
         </div>
