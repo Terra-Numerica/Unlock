@@ -291,6 +291,9 @@ const PageAccueil = () => {
           <div className="modal-content">
             <h2>{t.rulesTitle}</h2>
             <div className="rules-scroll">
+              <p className="rules-warning" role="note">
+                {t.rulesWarning}
+              </p>
               {t.rulesContent.map((rule, index) => (
                 <p key={index} className="rules-text">
                   {rule}

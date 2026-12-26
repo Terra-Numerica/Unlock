@@ -26,6 +26,8 @@ export const fr = {
   startGame: "DÉMARRER L'AVENTURE",
   rulesBtn: "Règles du jeu",
   rulesTitle: "Règles de la Mission",
+  rulesWarning:
+    "Attention : le mode multijoueur n’est pas disponible dans cette version. Les paragraphes qui le concernent décrivent son fonctionnement à venir.",
   rulesContent: [
     "Bienvenue dans un escape game consacré à la cryptographie, l’art de protéger et de décoder des messages. Vous avez manqué un cours essentiel pour l’examen à venir : le support du professeur est enfermé dans son bureau. Votre mission : le récupérer en résolvant une série d’énigmes qui vous font découvrir et manipuler des techniques de chiffrement. Chaque énigme résolue vous donne de nouveaux indices qui vous rapprochent de l’objectif final.",
     "Le jeu se joue seul (mode solo) ou en équipe (mode multijoueur).",
