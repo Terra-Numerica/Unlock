@@ -63,20 +63,19 @@ export default function CryptoEnigma() {
       <Link to="/crypto" className="crypto-close" aria-label="Fermer" title="Fermer">
         ×
       </Link>
-      <div className="crypto-title-row">
-        <h1>Machine Enigma</h1>
-        <button
-          type="button"
-          className="crypto-info-btn"
-          aria-expanded={showHelp}
-          aria-controls={helpId}
-          aria-label="Instructions"
-          title="Instructions"
-          onClick={() => setShowHelp((v) => !v)}
-        >
-          i
-        </button>
-      </div>
+      <button
+        type="button"
+        className="crypto-info-btn"
+        aria-expanded={showHelp}
+        aria-controls={helpId}
+        aria-label="Instructions"
+        title="Instructions"
+        onClick={() => setShowHelp((v) => !v)}
+      >
+        i
+      </button>
+      <h1>Machine Enigma</h1>
+
 
       {showHelp ? (
         <div id={helpId} className="crypto-help" role="region" aria-label="Instructions">

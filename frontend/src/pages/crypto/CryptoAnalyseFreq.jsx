@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   TEXTE_ORIGINAL,
@@ -13,6 +13,8 @@ export default function CryptoAnalyseFreq() {
   const [texte, setTexte] = useState(TEXTE_ORIGINAL);
   const [letter, setLetter] = useState("");
   const [replacement, setReplacement] = useState("");
+  const [showHelp, setShowHelp] = useState(false);
+  const helpId = useId();
 
   useEffect(() => {
     if (sessionStorage.getItem(CRYPTO_FREQ_SESSION_KEY) !== "1") {
@@ -44,11 +46,44 @@ export default function CryptoAnalyseFreq() {
       <Link to="/crypto" className="crypto-close" aria-label="Fermer" title="Fermer">
         ×
       </Link>
+      <button
+        type="button"
+        className="crypto-info-btn"
+        aria-expanded={showHelp}
+        aria-controls={helpId}
+        aria-label="Instructions"
+        title="Instructions"
+        onClick={() => setShowHelp((v) => !v)}
+      >
+        i
+      </button>
       <h1>Outil d’analyse fréquentielle</h1>
-      <p className="crypto-muted">
-        Échangez des lettres dans le texte courant ; les pourcentages utilisent
-        la longueur totale du texte (comme l’ancien Django).
-      </p>
+
+
+      {showHelp ? (
+        <div id={helpId} className="crypto-help" role="region" aria-label="Instructions">
+          <p>
+            Dans une langue, certaines lettres reviennent bien plus souvent que d’autres. Si un texte a
+            été chiffré en remplaçant chaque lettre par une autre, la lettre la plus fréquente du
+            message chiffré correspond probablement à l’une des lettres les plus fréquentes de la langue.
+          </p>
+          <ol>
+            <li>
+              Comparez la colonne « Fréquences (texte) » avec la « Référence français » : les
+              pourcentages sont calculés sur la longueur totale du texte.
+            </li>
+            <li>
+              Saisissez deux lettres dans « Échanger » puis cliquez sur « Appliquer » : elles sont
+              échangées partout dans le texte courant, et les fréquences se mettent à jour.
+            </li>
+            <li>
+              Recommencez jusqu’à obtenir un texte qui a du sens. « Réinitialiser » revient au texte
+              de départ.
+            </li>
+          </ol>
+          <p>Le texte original reste affiché en bas, comme point de repère.</p>
+        </div>
+      ) : null}
 
       <div className="crypto-freq-layout">
         <form className="crypto-freq-form" onSubmit={applySwap}>
