@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Outlet, NavLink, Link, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Outlet, NavLink, Link, useLocation, useNavigate } from "react-router-dom";
 import bgImage from "../../assets/background.png";
 import logoTerra from "../../assets/logo-terraNumerica.png";
 import keyboardFr from "../../assets/laptop-keyboard.svg";
@@ -23,21 +23,45 @@ function Clock() {
   return <span className="crypto-clock">{text}</span>;
 }
 
+const SHUTDOWN_MS = 700; // duration of the screen fading out
+
+// Turns the computer off: the screen fades out, then the tab is closed. A tab can only be closed by a script when
+// it was opened by one (it is the case when the game opens it); otherwise the browser refuses, and we go back to
+// the home page of the game in this same tab.
+function usePowerOff() {
+  const navigate = useNavigate();
+  const [off, setOff] = useState(false);
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const powerOff = () => {
+    if (off) return;
+    setOff(true);
+    timers.current.push(
+      setTimeout(() => {
+        window.close();
+        timers.current.push(setTimeout(() => navigate("/"), 300)); // still here: the tab was not closed
+      }, SHUTDOWN_MS),
+    );
+  };
+  return [off, powerOff];
+}
+
 // The professor's computer: the pages of the tools are displayed inside the screen of a laptop.
 // A post-it stuck on the frame gives the password of the login screen of the frequency analysis.
 export default function CryptoLayout() {
   const { pathname } = useLocation();
+  const [off, powerOff] = usePowerOff();
   // AZERTY keyboard for the French version, QWERTY for the English one
   const [keyboardImg] = useState(() => (readCryptoLanguage() === "en" ? keyboardEn : keyboardFr));
   return (
-    <div className="crypto-shell" style={{ "--crypto-bg": `url(${bgImage})`, "--crypto-keys": `url(${keyboardImg})` }}>
+    <div className={`crypto-shell${off ? " is-off" : ""}`} style={{ "--crypto-bg": `url(${bgImage})`, "--crypto-keys": `url(${keyboardImg})` }}>
       <header className="crypto-top-bar">
         <Link to="/" className="crypto-logo-link" aria-label="Terra Numerica">
           <img src={logoTerra} alt="Terra Numerica" className="crypto-logo" />
         </Link>
-        <Link to="/" className="crypto-exit">
-          Retour au jeu
-        </Link>
+        <button type="button" className="crypto-exit" onClick={powerOff}>
+          Éteindre l’ordinateur
+        </button>
       </header>
       <div className="laptop">
         <div className="laptop-lid">
@@ -73,6 +97,7 @@ export default function CryptoLayout() {
               <Clock />
             </nav>
           </div>
+          <div className="laptop-off" aria-hidden="true" />
           {pathname === "/crypto/frequences" && (
             <div className="crypto-postit" role="note">
               Mot de passe :
@@ -80,8 +105,22 @@ export default function CryptoLayout() {
             </div>
           )}
         </div>
-        <div className="laptop-deck" aria-hidden="true">
-          <div className="laptop-keys" />
+        <div className="laptop-deck">
+          <div className="laptop-keys">
+            <button
+              type="button"
+              className="laptop-power"
+              onClick={powerOff}
+              aria-label="Éteindre l’ordinateur"
+              title="Éteindre l’ordinateur"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v8" />
+                <path d="M6.3 6.8a8 8 0 1 0 11.4 0" />
+              </svg>
+              <i className="laptop-led" />
+            </button>
+          </div>
         </div>
         <div className="laptop-base" aria-hidden="true" />
       </div>
