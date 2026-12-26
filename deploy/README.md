@@ -24,7 +24,8 @@ Mise en place, une fois :
 4. **1 seule instance** (pas d'autoscaling horizontal) : les rooms Socket.IO sont en mémoire.
 5. Clever lance `npm start` (→ `node server.js`) sur `PORT=8080` ; la version de Node vient de `engines.node`.
 
-Déployer : `git commit …` puis `make deploy-cc`.
+Déployer : `git commit …` puis `make deploy-cc` (refuse de s'exécuter hors de `main` ou avec des modifications non commitées).
+Pour publier une version avant de déployer : `make bump-patch|minor|major`, puis `git push --follow-tags`.
 
 ## 2. Serveur interne (lighttpd + systemd --user)
 

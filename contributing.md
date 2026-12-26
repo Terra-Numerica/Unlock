@@ -307,9 +307,12 @@ droit de l'accueil et dans la bulle d'information (« i »).
 Pour publier une version, depuis `main`, arbre de travail propre (les fichiers non suivis sont ignorés) :
 
 ```bash
-npm version patch        # ou minor, ou major : 1.0.0 -> 1.0.1 / 1.1.0 / 2.0.0
+make bump-patch          # ou bump-minor, bump-major : 1.0.0 -> 1.0.1 / 1.1.0 / 2.0.0
 git push --follow-tags   # publie le commit de version et le tag vX.Y.Z
 ```
+
+`make show-version` affiche la version courante. Les cibles `bump-*` appellent `npm version` (on peut aussi
+l'utiliser directement) et refusent de s'exécuter hors de `main` ou avec des modifications non commitées.
 
 `npm version` met à jour les trois `package.json` (et leurs `package-lock.json`), crée le commit
 « 1.0.1 » et le tag annoté `v1.0.1`. Pour personnaliser le message : `npm version minor -m "Release %s : …"`.
