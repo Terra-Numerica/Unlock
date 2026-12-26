@@ -5,7 +5,7 @@ import bgImage from "../assets/background.png";
 import logoTerra from "../assets/logo-terraNumerica.png";
 import MultiplayerRoom from "../components/MultiplayerRoom";
 import CrtTerminal from "../components/CrtTerminal";
-import logoAudio from "../assets/audio.png";
+import SoundIcon from "../components/SoundIcon";
 import musicFile from "../assets/audio/audioJeu.mp3";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
@@ -148,13 +148,16 @@ const PageAccueil = () => {
         </div>
 
         <div className="home-top-bar-right">
-          <div className="audio-control" onClick={() => setIsMuted(!isMuted)}>
-            <img
-              src={logoAudio}
-              alt="Audio Toggle"
-              className={`audio-icon ${isMuted ? "muted" : ""}`}
-            />
-          </div>
+          <button
+            type="button"
+            className="btn-sound"
+            onClick={() => setIsMuted(!isMuted)}
+            aria-label={isMuted ? t.soundOn : t.soundOff}
+            aria-pressed={isMuted}
+            title={isMuted ? t.soundOn : t.soundOff}
+          >
+            <SoundIcon muted={isMuted} />
+          </button>
 
           <div className="lang-toggle">
             <button

@@ -33,6 +33,8 @@ export const fr = {
   pseudoRequired: "Veuillez saisir votre pseudonyme",
   startGame: "DÉMARRER L'AVENTURE",
   rulesBtn: "Règles du jeu",
+  soundOn: "Activer le son",
+  soundOff: "Couper le son",
   rulesTitle: "Règles de la Mission",
   rulesWarning:
     "Attention : le mode multijoueur n’est pas disponible dans cette version. Les paragraphes qui le concernent décrivent son fonctionnement à venir.",

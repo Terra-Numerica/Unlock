@@ -83,7 +83,8 @@ body, html {
 
 /* Same glass look as the buttons of the game header */
 .home-top-bar-right .lang-toggle button,
-.home-top-bar-right .btn-rules {
+.home-top-bar-right .btn-rules,
+.home-top-bar-right .btn-sound {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.25);
     color: #e8e8e8;
@@ -95,6 +96,17 @@ body, html {
     border-radius: 8px;
 }
 
+.home-top-bar-right .btn-sound {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 11px;
+}
+.home-top-bar-right .btn-sound .sound-icon {
+    width: 22px;
+    height: 22px;
+}
+
 .home-top-bar-right .lang-toggle button.active {
     background: rgba(0, 212, 255, 0.18);
     border-color: var(--color-accent);
@@ -104,7 +116,9 @@ body, html {
 .home-top-bar-right .lang-toggle button:hover,
 .home-top-bar-right .lang-toggle button:focus-visible,
 .home-top-bar-right .btn-rules:hover,
-.home-top-bar-right .btn-rules:focus-visible {
+.home-top-bar-right .btn-rules:focus-visible,
+.home-top-bar-right .btn-sound:hover,
+.home-top-bar-right .btn-sound:focus-visible {
     border-color: var(--color-accent);
     background: rgba(0, 212, 255, 0.12);
     color: #fff;
@@ -237,30 +251,6 @@ body, html {
     width: 100%;
     max-width: 800px;
     margin-top: 0;
-}
-
-.audio-control {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s ease;
-}
-
-.audio-control:hover {
-    transform: scale(1.1);
-}
-
-.audio-icon {
-    height: 36px;
-    width: auto;
-    filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0.5));
-    transition: opacity 0.3s;
-}
-
-.audio-icon.muted {
-    opacity: 0.4;
-    filter: grayscale(100%);
 }
 
 .chrono-badge {

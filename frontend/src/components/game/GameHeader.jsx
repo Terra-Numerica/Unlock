@@ -1,7 +1,7 @@
 import Chronometre from "../Chronometre";
 import CustomAlert from "./CustomAlert";
 import logoAbandon from "../../assets/abandonner.png";
-import logoAudio from "../../assets/audio.png";
+import SoundIcon from "../SoundIcon";
 
 // Top HUD of the game page: timer + journal on the left, feedback message in the
 // middle, then the answer panel (children) and the sound / quit controls.
@@ -81,11 +81,7 @@ function GameHeader({
           aria-pressed={isMuted}
           title={isMuted ? "Activer le son" : "Couper le son"}
         >
-          <img
-            src={logoAudio}
-            alt=""
-            className={`audio-icon ${isMuted ? "muted" : ""}`}
-          />
+          <SoundIcon muted={isMuted} />
         </button>
         <button
           className="hud-btn hud-quit"

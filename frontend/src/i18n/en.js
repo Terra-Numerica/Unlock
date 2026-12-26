@@ -33,6 +33,8 @@ export const en = {
   pseudoRequired: "Please enter your nickname",
   startGame: "START THE ADVENTURE",
   rulesBtn: "Game Rules",
+  soundOn: "Turn the sound on",
+  soundOff: "Turn the sound off",
   rulesTitle: "Mission Rules",
   rulesWarning:
     "Warning: multiplayer mode is not available in this version. The paragraphs about it describe how it will work.",

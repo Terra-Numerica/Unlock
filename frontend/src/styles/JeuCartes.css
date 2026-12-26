@@ -95,18 +95,6 @@
   }
 }
 
-.audio-icon {
-  height: 35px;
-  width: auto;
-  filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0.5));
-  transition: opacity 0.3s;
-}
-
-.audio-icon.muted {
-  opacity: 0.4;
-  filter: grayscale(100%);
-}
-
 .quit-modal-overlay {
   position: fixed;
   top: 0;
@@ -1308,16 +1296,6 @@
   object-fit: contain;
 }
 
-.hud-btn .audio-icon {
-  height: 22px;
-  filter: none;
-}
-
-.hud-btn .audio-icon.muted {
-  opacity: 0.4;
-  filter: grayscale(100%);
-}
-
 .hud-btn.hud-quit:hover,
 .hud-btn.hud-quit:focus-visible {
   border-color: var(--color-warning);
@@ -1328,6 +1306,7 @@
 .hud-back { padding: 0 12px; }
 .hud-history svg,
 .hud-back svg { width: 20px; height: 20px; flex: none; }
+.hud-btn .sound-icon { width: 22px; height: 22px; flex: none; }
 
 /* Nothing to go back to */
 .hud-btn:disabled,
