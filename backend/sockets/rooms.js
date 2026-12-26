@@ -1,101 +1,172 @@
-function registerRoomSockets(io) {
-  const rooms = {};
-  const sessionScores = {};
+const { createRoomStore } = require("./roomStore");
+
+const ROOM_IDLE_MS = 10 * 60 * 1000; // a room nobody is connected to for that long is forgotten
+
+// Wires the cooperative rooms (sockets/roomStore.js) to Socket.IO.
+//
+// Client -> server (each with an acknowledgement `{ ok, ... }` or `{ ok: false, error }`):
+//   create-room {pseudo, maxPlayers}, join-room {roomCode, pseudo}, toggle-ready, start-game,
+//   rejoin-room {roomCode, playerId} (the lobby, or the game after a reload), game-action {action}, finish-game.
+// Server -> clients: room-update, game-started, game-action (from another player), timer-update, game-over,
+//   game-finished.
+function registerRoomSockets(io, db) {
+  const store = createRoomStore();
+  const timers = new Map(); // room code -> setInterval
+
+  const broadcastRoom = (room) => io.to(room.code).emit("room-update", store.publicRoom(room));
+
+  const stopTimer = (code) => {
+    clearInterval(timers.get(code));
+    timers.delete(code);
+  };
+
+  const endGame = (room) => {
+    stopTimer(room.code);
+    io.to(room.code).emit("game-over");
+  };
+
+  const startTimer = (room) => {
+    stopTimer(room.code);
+    timers.set(
+      room.code,
+      setInterval(() => {
+        const tick = store.tick(room.code);
+        if (!tick) return stopTimer(room.code);
+        io.to(room.code).emit("timer-update", tick.timeLeft);
+        if (tick.over) endGame(room);
+      }, 1000),
+    );
+  };
+
+  // One line for the team in the history, and the games played of every player
+  const saveTeamScore = (room) => {
+    if (!db) return;
+    const { temps, players } = room.result;
+    db.serialize(() => {
+      db.run(`INSERT INTO game_history (room_code, pseudo, score, temps_secondes) VALUES (?, ?, 0, ?)`, [
+        room.code,
+        players.join(", "),
+        temps,
+      ]);
+      for (const pseudo of players) {
+        db.run(
+          `INSERT INTO users (pseudo, score_total, parties_jouees) VALUES (?, 0, 1)
+           ON CONFLICT(pseudo) DO UPDATE SET parties_jouees = parties_jouees + 1`,
+          [pseudo],
+        );
+      }
+    });
+  };
+
+  setInterval(() => {
+    for (const code of store.expired(ROOM_IDLE_MS)) {
+      stopTimer(code);
+      store.remove(code);
+      console.log(`Room [${code}] forgotten: nobody connected`);
+    }
+  }, 60 * 1000).unref();
 
   io.on("connection", (socket) => {
-    console.log(`New socket connected: ${socket.id}`);
+    // The room and the player this socket speaks for, set by create / join / rejoin
+    let current = null; // { code, playerId }
 
-    socket.on("create-room", ({ roomCode, pseudo, maxPlayers }) => {
-      rooms[roomCode] = {
-        maxPlayers,
-        players: [{ id: socket.id, pseudo, ready: true, isHost: true }],
-      };
-      socket.join(roomCode);
-      console.log(`Room created: [${roomCode}] by ${pseudo}`);
-      io.to(roomCode).emit("room-update", {
-        players: rooms[roomCode].players,
-        maxPlayers: rooms[roomCode].maxPlayers,
-      });
+    const bind = (room, player) => {
+      current = { code: room.code, playerId: player.id };
+      socket.join(room.code);
+    };
+
+    socket.on("create-room", ({ pseudo, maxPlayers } = {}, ack) => {
+      const created = store.create(pseudo, maxPlayers);
+      if (created.error) return ack?.({ ok: false, error: created.error });
+      store.attach(created.room.code, created.player.id, socket.id);
+      bind(created.room, created.player);
+      console.log(`Room created: [${created.room.code}] by ${created.player.pseudo}`);
+      ack?.({ ok: true, roomCode: created.room.code, playerId: created.player.id });
+      broadcastRoom(created.room);
     });
 
-    socket.on("join-room", ({ roomCode, pseudo }) => {
-      const room = rooms[roomCode];
-      if (room && room.players.length < room.maxPlayers) {
-        if (room.players.some((p) => p.pseudo === pseudo)) {
-          socket.emit("error", "Pseudo déjà utilisé");
-          return;
-        }
-        room.players.push({ id: socket.id, pseudo, ready: false, isHost: false });
-        socket.join(roomCode);
-        console.log(`${pseudo} joined room [${roomCode}]`);
-        io.to(roomCode).emit("room-update", {
-          players: room.players,
-          maxPlayers: room.maxPlayers,
-        });
+    socket.on("join-room", ({ roomCode, pseudo } = {}, ack) => {
+      const joined = store.join(String(roomCode ?? "").toUpperCase(), pseudo);
+      if (joined.error) return ack?.({ ok: false, error: joined.error });
+      store.attach(joined.room.code, joined.player.id, socket.id);
+      bind(joined.room, joined.player);
+      console.log(`${joined.player.pseudo} joined room [${joined.room.code}]`);
+      ack?.({ ok: true, roomCode: joined.room.code, playerId: joined.player.id });
+      broadcastRoom(joined.room);
+    });
+
+    socket.on("rejoin-room", ({ roomCode, playerId } = {}, ack) => {
+      const code = String(roomCode ?? "").toUpperCase();
+      const attached = store.attach(code, playerId, socket.id);
+      if (attached.error) return ack?.({ ok: false, error: attached.error });
+      bind(attached.room, attached.player);
+      ack?.({ ok: true, pseudo: attached.player.pseudo, state: store.snapshot(attached.room) });
+      broadcastRoom(attached.room);
+    });
+
+    socket.on("toggle-ready", () => {
+      if (!current) return;
+      const room = store.toggleReady(current.code, current.playerId);
+      if (room) broadcastRoom(room);
+    });
+
+    socket.on("start-game", (_payload, ack) => {
+      if (!current) return ack?.({ ok: false, error: "unknown-room" });
+      const started = store.start(current.code, current.playerId);
+      if (started.error) return ack?.({ ok: false, error: started.error });
+      console.log(`Starting game in room [${current.code}]`);
+      startTimer(started.room);
+      ack?.({ ok: true });
+      io.to(current.code).emit("game-started");
+    });
+
+    socket.on("game-action", ({ action } = {}) => {
+      if (!current) return;
+      const done = store.act(current.code, current.playerId, action);
+      if (!done) return;
+      if (done.penalty) {
+        const room = store.get(current.code);
+        io.to(current.code).emit("timer-update", room.timeLeft);
+        if (store.checkTimeOut(current.code)) endGame(room);
+        return;
+      }
+      socket.to(current.code).emit("game-action", done.action);
+    });
+
+    socket.on("finish-game", (_payload, ack) => {
+      if (!current) return ack?.({ ok: false, error: "unknown-room" });
+      const finished = store.finish(current.code, current.playerId);
+      if (finished.error) return ack?.({ ok: false, error: finished.error });
+      if (!finished.already) {
+        stopTimer(current.code);
+        saveTeamScore(finished.room);
+        io.to(current.code).emit("game-finished", finished.room.result);
+        console.log(`Room [${current.code}] won: ${finished.room.result.temps}s left`);
+      }
+      ack?.({ ok: true, result: finished.room.result });
+    });
+
+    // The player leaves on purpose (the lobby, or the game: his place is kept, but he has no token any more)
+    socket.on("leave-room", () => {
+      if (!current) return;
+      socket.leave(current.code);
+      current = null;
+      onLeft(store.detach(socket.id));
+    });
+
+    socket.on("disconnect", () => onLeft(store.detach(socket.id)));
+
+    const onLeft = (left) => {
+      if (!left) return;
+      console.log(`${left.player.pseudo} left room [${left.room.code}]`);
+      if (left.room.players.length === 0) {
+        stopTimer(left.room.code);
+        store.remove(left.room.code);
+        console.log(`Room [${left.room.code}] deleted`);
       } else {
-        socket.emit("error", "Room pleine ou inexistante");
+        broadcastRoom(left.room);
       }
-    });
-
-    socket.on("toggle-ready", ({ roomCode, pseudo }) => {
-      const room = rooms[roomCode];
-      if (room) {
-        const player = room.players.find((p) => p.pseudo === pseudo);
-        if (player) {
-          player.ready = !player.ready;
-          console.log(
-            `Status: ${pseudo} is ${player.ready ? "READY" : "NOT READY"}`,
-          );
-          io.to(roomCode).emit("room-update", {
-            players: room.players,
-            maxPlayers: room.maxPlayers,
-          });
-        }
-      }
-    });
-
-    socket.on("start-game", (roomCode) => {
-      console.log(`Starting game in room [${roomCode}]`);
-      io.to(roomCode).emit("game-started");
-    });
-
-    socket.on("disconnect", () => {
-      for (const code in rooms) {
-        const playerIndex = rooms[code].players.findIndex(
-          (p) => p.id === socket.id,
-        );
-        if (playerIndex !== -1) {
-          const player = rooms[code].players[playerIndex];
-          rooms[code].players.splice(playerIndex, 1);
-          console.log(`${player.pseudo} left room [${code}]`);
-
-          if (rooms[code].players.length === 0) {
-            delete rooms[code];
-            console.log(`Room [${code}] deleted`);
-          } else {
-            io.to(code).emit("room-update", {
-              players: rooms[code].players,
-              maxPlayers: rooms[code].maxPlayers,
-            });
-          }
-          break;
-        }
-      }
-    });
-
-    socket.on("submit-multi-score", ({ roomCode, pseudo, temps }) => {
-      if (!sessionScores[roomCode]) {
-        sessionScores[roomCode] = [];
-      }
-      if (!sessionScores[roomCode].find((p) => p.pseudo === pseudo)) {
-        sessionScores[roomCode].push({ pseudo, temps });
-      }
-      const ranked = [...sessionScores[roomCode]].sort(
-        (a, b) => b.temps - a.temps,
-      );
-      io.to(roomCode).emit("session-ranking-update", ranked);
-      console.log(`Score received in [${roomCode}]: ${pseudo} (${temps}s)`);
-    });
+    };
   });
 }
 

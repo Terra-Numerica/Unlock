@@ -16,7 +16,7 @@ const server = http.createServer(app);
 const io = new Server(server);
 
 const db = createDatabase();
-registerRoomSockets(io);
+registerRoomSockets(io, db);
 registerCryptoRoutes(app);
 registerScoreRoutes(app, db);
 
