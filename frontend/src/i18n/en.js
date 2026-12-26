@@ -17,7 +17,8 @@ export const en = {
       "Thiaw Khadidja",
     ],
     revisionTitle: "Revised version (2026)",
-    revisionAuthor: "Pascual Eric (Terra Numerica Sophia)"
+    revisionAuthor: "Pascual Eric (Terra Numerica Sophia)",
+    version: "Version"
   },
   subtitle: "ESCAPE GAME WEB VERSION",
   missionTitle: "Cryptography Mission:\nRetrieve a Lesson",

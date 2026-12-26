@@ -1,6 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { load as loadYaml } from 'js-yaml'
+import { readFileSync } from 'node:fs'
+
+// Version of the application (kept in sync with the root package.json by `npm version`)
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 
 // Lets the game import its card metadata (assets-src/cards/cards.yml) as a plain object
 const yamlPlugin = () => ({
@@ -15,6 +19,7 @@ const base = process.env.BASE_PATH || '/'
 
 export default defineConfig({
   base,
+  define: { __APP_VERSION__: JSON.stringify(version) },
   plugins: [react(), yamlPlugin()],
   server: {
     proxy: {

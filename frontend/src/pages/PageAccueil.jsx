@@ -10,6 +10,7 @@ import musicFile from "../assets/audio/audioJeu.mp3";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import { publicUrl } from "../utils/paths";
+import { APP_VERSION } from "../utils/version";
 
 const globalAudio = new Audio(musicFile);
 globalAudio.loop = true;
@@ -198,6 +199,7 @@ const PageAccueil = () => {
               </ul>
               <p className="info-tooltip-members-title">{t.info.revisionTitle}</p>
               <p className="info-tooltip-members">{t.info.revisionAuthor}</p>
+              <p className="info-tooltip-version">{t.info.version} {APP_VERSION}</p>
             </div>
           </div>
         </div>
@@ -284,6 +286,7 @@ const PageAccueil = () => {
           </button>
         </form>
       </div>
+      <div className="home-version" aria-hidden="true">v{APP_VERSION}</div>
       {showRules && (
         <div className="modal-overlay">
           <div className="modal-content">
