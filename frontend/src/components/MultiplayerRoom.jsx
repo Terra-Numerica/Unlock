@@ -12,6 +12,7 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
   const [roomCreated, setRoomCreated] = useState(false);
   const [joinCode, setJoinCode] = useState("");
   const text = (language === "en" ? en : fr).room;
+  const [message, setMessage] = useState(null); // an error to show in a dialog
   // the latest room code, for the listeners below
   const roomCodeRef = useRef("");
   useEffect(() => {
@@ -43,7 +44,7 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
   // The server answers with the code of the room and the token of the player (kept to come back after a reload)
   const enterRoom = (res) => {
     if (!res?.ok) {
-      alert(text.errors[res?.error] || text.errors.default);
+      setMessage(text.errors[res?.error] || text.errors.default);
       return;
     }
     saveRoomSession({ roomCode: res.roomCode, playerId: res.playerId, pseudo });
@@ -66,7 +67,7 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
 
   const handleStartGame = () => {
     socket.emit("start-game", null, (res) => {
-      if (!res?.ok) alert(text.errors[res?.error] || text.errors.default);
+      if (!res?.ok) setMessage(text.errors[res?.error] || text.errors.default);
     });
   };
 
@@ -141,6 +142,7 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
                     type="text"
                     value={joinCode}
                     onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                    onKeyDown={(e) => e.key === "Enter" && joinRoom()}
                     maxLength={6}
                     className="code-input"
                   />
@@ -213,6 +215,25 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
         )}
       </div>
 
+      {/* outside of the panel: its blur would make the overlay cover the panel only */}
+      {message && (
+        <div className="room-dialog-overlay" onClick={() => setMessage(null)}>
+          <div
+            className="room-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-describedby="room-dialog-text"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p id="room-dialog-text" className="room-dialog-text">
+              {message}
+            </p>
+            <button className="room-dialog-btn" onClick={() => setMessage(null)} autoFocus>
+              {text.ok}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

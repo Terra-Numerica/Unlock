@@ -117,6 +117,7 @@ export const en = {
     shareCode: "Give this code to the other players.",
     waitHost: "The host starts the game when everybody is ready.",
     leave: "Leave",
+    ok: "OK",
     host: "(Host)",
     sizeHint: "Between 2 and 7 players",
     or: "OR",

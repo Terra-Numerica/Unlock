@@ -409,6 +409,58 @@
 }
 
 
+/* Message of the lobby (room not found, room full...): same dialog as the other ones of the game */
+.room-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.room-dialog {
+  max-width: 440px;
+  padding: 30px 40px;
+  background: #1a1a1a;
+  border: 2px solid var(--color-warning, #ff9800);
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(255, 152, 0, 0.35);
+  color: #fff;
+  text-align: center;
+}
+
+.room-dialog-text {
+  margin: 0 0 26px;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.room-dialog-btn {
+  min-width: 9rem;
+  padding: 12px 24px;
+  background: rgba(0, 212, 255, 0.18);
+  border: 2px solid #00d4ff;
+  color: #e8e8e8;
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.room-dialog-btn:hover,
+.room-dialog-btn:focus-visible {
+  transform: scale(1.05);
+  color: #00d4ff;
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+  outline: none;
+}
+
 @media (max-width: 768px) {
   .setup-container {
     grid-template-columns: 1fr;
