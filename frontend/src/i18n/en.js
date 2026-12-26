@@ -46,8 +46,8 @@ rulesContent: [
     "Professor Lune is gone"
   ],
   modes: {
-    solo: "Single Player Mode",
-    multi: "Multiplayer Mode"
+    solo: "Solo mode",
+    multi: "Multiplayer mode"
   },
   quitModal: {
     title: "Do you really want to quit the game?",

@@ -46,8 +46,8 @@ export const fr = {
     "Le professeur est parti"
   ],
   modes: {
-    solo: "Mode un joueur",
-    multi: "Mode multi joueurs"
+    solo: "Mode solo",
+    multi: "Mode multijoueur"
   },
   quitModal: {
     title: "Voulez-vous vraiment quitter la partie ?",
