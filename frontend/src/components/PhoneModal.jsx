@@ -1,15 +1,20 @@
 import moonImage from "../assets/lune-telephone.png";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useRef, useEffect } from "react";
 import "../styles/PhoneModal.css";
+import { EMPTY_PHONE } from "../multiplayer/phoneState";
 import audioTelephone from "../assets/audio/audio-telephone.mp3"; 
-const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr" }) => { 
-  const [inputValue, setInputValue] = useState("");
-  const [tempLetter, setTempLetter] = useState("");
-  const [lastKey, setLastKey] = useState(null);
-  const [clickCount, setClickCount] = useState(0);
+// What is typed on the phone is held by the game page (`value`, changed through `onChange`), so that the
+// players of a team see the same screen (see multiplayer/phoneState.js).
 
+const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr", value = EMPTY_PHONE, onChange }) => {
+  const { input: inputValue, temp: tempLetter, lastKey, count: clickCount } = value;
   const timerRef = useRef(null);
-  
+  const valueRef = useRef(value);
+  useEffect(() => {
+    valueRef.current = value;
+  });
+  const update = (patch) => onChange({ ...valueRef.current, ...patch });
+
   const audioRef = useRef(new Audio(audioTelephone));
 
   useEffect(() => {
@@ -39,11 +44,9 @@ const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr" }) => {
   };
 
   const confirmLetter = () => {
-    if (tempLetter) {
-      setInputValue((prev) => prev + tempLetter);
-      setTempLetter("");
-      setLastKey(null);
-      setClickCount(0);
+    const current = valueRef.current;
+    if (current.temp) {
+      onChange({ input: current.input + current.temp, temp: "", lastKey: null, count: 0 });
     }
     if (timerRef.current) clearTimeout(timerRef.current);
   };
@@ -55,13 +58,9 @@ const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr" }) => {
     if (lastKey === num) {
       const newCount = clickCount + 1;
       const letterIndex = (newCount - 1) % letters.length;
-      setTempLetter(letters[letterIndex]);
-      setClickCount(newCount);
+      update({ temp: letters[letterIndex], count: newCount });
     } else {
-      if (tempLetter) setInputValue((prev) => prev + tempLetter);
-      setTempLetter(letters[0]);
-      setLastKey(num);
-      setClickCount(1);
+      onChange({ input: tempLetter ? inputValue + tempLetter : inputValue, temp: letters[0], lastKey: num, count: 1 });
     }
 
     timerRef.current = setTimeout(() => {
@@ -70,10 +69,7 @@ const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr" }) => {
   };
 
   const handleClear = () => {
-    setInputValue("");
-    setTempLetter("");
-    setLastKey(null);
-    setClickCount(0);
+    onChange(EMPTY_PHONE);
     if (timerRef.current) clearTimeout(timerRef.current);
   };
 

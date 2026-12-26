@@ -7,6 +7,7 @@ import musicFile from "../assets/audio/audioJeu.mp3";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import PhoneModal from "../components/PhoneModal";
+import { EMPTY_PHONE } from "../multiplayer/phoneState";
 import ClavierMorse from "../components/ClavierMorse";
 import QuitModal from "../components/game/QuitModal";
 import GameOverModal from "../components/game/GameOverModal";
@@ -53,12 +54,13 @@ function JeuCartes() {
   const room = useRoomGame(roomId, {
     onNoSession: () => navigate("/", { replace: true }),
     onState: (state) => replayTeam(state),
-    onAction: (action) => applyTeamAction(action),
+    onAction: (action) => applyTeamAction(action, { live: true }),
+    onPhone: (state) => setPhoneState(state ?? EMPTY_PHONE),
     onTime: (seconds) => setTemps(seconds),
     onGameOver: () => setShowGameOverModal(true),
     onFinished: (result) => goToVictory(result),
   });
-  const { send } = room;
+  const { send, setTool, sendPhone } = room;
 
   // Order of the cards on the board (see game/boardOrder.js). Every card that appears goes through
   // setCardVisible; the marker it was found on, if any, is held in originRef while openCard runs.
@@ -116,6 +118,7 @@ function JeuCartes() {
 
   const [showMorseHelp, setShowMorseHelp] = useState(false);
   const [showPhone, setShowPhone] = useState(false);
+  const [phoneState, setPhoneState] = useState(EMPTY_PHONE); // what is typed on the phone, shared by the team
   const [visitedCards, setVisitedCards] = useState([]);
   const [showQuitModal, setShowQuitModal] = useState(false);
   const [showGameOverModal, setShowGameOverModal] = useState(false);
@@ -238,7 +241,8 @@ function JeuCartes() {
 
   // An action of a teammate, or of the log replayed after a reload: same effect as on the screen of the
   // player who did it (the marker the card was found on is kept, so that the boards are laid out the same way)
-  const applyTeamAction = (action) => {
+  // `live`: a teammate does it now (not the log replayed), so that the messages of the game are shown too
+  const applyTeamAction = (action, { live = false } = {}) => {
     switch (action.type) {
       case "visible":
         originRef.current = action.from;
@@ -246,6 +250,15 @@ function JeuCartes() {
           setCardVisibleLocal(action.id, action.value, { scroll: false });
         } finally {
           originRef.current = null;
+        }
+        // The puzzle was solved by a teammate: its window closes here too
+        if (action.value && action.id === 37) {
+          setShowPhone(false);
+          if (live) triggerAlert(t.team.unlockedOffice.replace("{name}", action.by ?? "?"));
+        }
+        if (action.value && action.id === 88) {
+          setShowMorseHelp(false);
+          if (live) triggerAlert(t.team.solvedMorse.replace("{name}", action.by ?? "?"));
         }
         break;
       case "flipped":
@@ -277,7 +290,8 @@ function JeuCartes() {
 
   // First connection to the room (or after a reload): what the team did so far
   const replayTeam = (state) => {
-    state.log.forEach(applyTeamAction);
+    state.log.forEach((action) => applyTeamAction(action));
+    if (state.phone) setPhoneState(state.phone);
     setTemps(state.timeLeft);
     if (state.status === "won") goToVictory(state.result);
     else if (state.status === "over") setShowGameOverModal(true);
@@ -403,9 +417,22 @@ function JeuCartes() {
     skipWithPenalty,
   } = useHints({ hintsData, applyTimePenalty, triggerAlert });
 
+  const changePhone = (value) => {
+    setPhoneState(value);
+    sendPhone(value);
+  };
+
+  // The teammates see which puzzle window is open on this screen
+  useEffect(() => {
+    setTool(showPhone ? "phone" : showMorseHelp ? "morse" : null);
+  }, [showPhone, showMorseHelp, setTool]);
+  const myPseudo = location.state?.pseudo || (roomId ? readRoomSession(roomId)?.pseudo : null);
+  const busyTeammates = room.players.filter((p) => p.tool && p.pseudo !== myPseudo);
+
   const handlePhoneVerify = (code) => {
     if (code === "LUNE") {
       setShowPhone(false);
+      changePhone(EMPTY_PHONE);
       handleSafeCardClick("reveal-37", () => setCardVisible(37, true));
       triggerAlert("Accès autorisé : Bureau déverrouillé !");
     } else {
@@ -466,6 +493,16 @@ function JeuCartes() {
         />
       </GameHeader>
 
+      {busyTeammates.length > 0 && (
+        <div className="team-presence" role="status">
+          {busyTeammates.map((p) => (
+            <span key={p.pseudo}>
+              {p.pseudo} · {t.team.tools[p.tool]}
+            </span>
+          ))}
+        </div>
+      )}
+
       <HistoryModal
         show={showHistory}
         deletedCards={deletedCards}
@@ -510,6 +547,8 @@ function JeuCartes() {
           onVerify={handlePhoneVerify}
           isMuted={isMuted}
           lang={currentLang}
+          value={phoneState}
+          onChange={changePhone}
         />
       )}
       {showMorseHelp && (

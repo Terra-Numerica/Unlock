@@ -9,6 +9,7 @@ import { clearRoomSession, readRoomSession } from "./roomSession";
 //  - onNoSession(): this tab is not a player of the room (or the room is gone);
 //  - onState(state, pseudo): first connection, with what the team did so far (state.log) to replay;
 //  - onAction(action): an action of a teammate;
+//  - onPhone(state): a teammate typed on the phone (shared live);
 //  - onTime(seconds): the chronometer of the team;
 //  - onGameOver(): the time is up;
 //  - onFinished(result): the team won ({ temps, players }).
@@ -46,12 +47,14 @@ export function useRoomGame(roomId, handlers) {
 
     const onRoomUpdate = (room) => setPlayers(room.players);
     const onAction = (action) => handlersRef.current.onAction?.(action);
+    const onPhone = (state) => handlersRef.current.onPhone?.(state);
     const onTime = (seconds) => handlersRef.current.onTime?.(seconds);
     const onOver = () => handlersRef.current.onGameOver?.();
     const onFinished = (result) => handlersRef.current.onFinished?.(result);
 
     socket.on("room-update", onRoomUpdate);
     socket.on("game-action", onAction);
+    socket.on("phone-state", onPhone);
     socket.on("timer-update", onTime);
     socket.on("game-over", onOver);
     socket.on("game-finished", onFinished);
@@ -62,6 +65,7 @@ export function useRoomGame(roomId, handlers) {
     return () => {
       socket.off("room-update", onRoomUpdate);
       socket.off("game-action", onAction);
+      socket.off("phone-state", onPhone);
       socket.off("timer-update", onTime);
       socket.off("game-over", onOver);
       socket.off("game-finished", onFinished);
@@ -77,6 +81,22 @@ export function useRoomGame(roomId, handlers) {
     [roomId],
   );
 
+  // Tell the teammates which tool (puzzle window) is open on this screen: "phone", "morse" or null
+  const setTool = useCallback(
+    (tool) => {
+      if (roomId) socket.emit("set-tool", { tool });
+    },
+    [roomId],
+  );
+
+  // Tell the teammates what is typed on the phone
+  const sendPhone = useCallback(
+    (state) => {
+      if (roomId) socket.emit("phone-state", { state });
+    },
+    [roomId],
+  );
+
   // The team ends the game (everybody is sent to the victory page by the server)
   const finish = useCallback(() => {
     if (roomId) socket.emit("finish-game");
@@ -88,5 +108,5 @@ export function useRoomGame(roomId, handlers) {
     clearRoomSession();
   }, [roomId]);
 
-  return { players, send, finish, leave };
+  return { players, send, setTool, sendPhone, finish, leave };
 }

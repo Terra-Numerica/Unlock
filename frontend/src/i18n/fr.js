@@ -61,6 +61,13 @@ export const fr = {
     yes: "OUI",
     no: "NON"
   },
+  team: {
+    // puzzle window open on the screen of a teammate
+    tools: { phone: "est au téléphone", morse: "est sur le clavier Morse" },
+    // what a teammate just did, {name} being his nickname
+    unlockedOffice: "{name} a déverrouillé le bureau.",
+    solvedMorse: "{name} a trouvé le code Morse : la carte 88 est apparue.",
+  },
   gameOver: {
     message: "Cher détective vous avez perdu la partie, Mais n'abandonnez pas du premier coup, retentez votre chance",
     line1: "Cher détective vous avez perdu la partie,",
