@@ -99,8 +99,10 @@ export const fr = {
   },
   // Lobby of the multiplayer mode (components/MultiplayerRoom.jsx)
   room: {
-    title: "Room Multijoueur",
-    createRoom: "Créer une room",
+    title: "Accès aux rooms",
+    lobbyTitle: "Constituez votre équipe",
+    createRoom: "Ouvrir une room",
+    create: "Créer",
     joinRoom: "Rejoindre une room",
     players: "Joueurs",
     maxPlayers: "Nombre maximum de joueurs",
@@ -116,7 +118,7 @@ export const fr = {
     host: "(Hôte)",
     copyCode: "Copier le code",
     codeCopied: "Code copié dans le presse-papier !",
-    sizeHint: "(Entre 2 et 7 joueurs)",
+    sizeHint: "Entre 2 et 7 joueurs",
     or: "OU",
     errors: {
       "unknown-room": "Cette salle n’existe pas.",

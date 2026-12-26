@@ -103,55 +103,71 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
     <div className="multiplayer-room">
       <div className="room-overlay"></div>
       <div className="room-content">
-        <h1 className="room-title">{text.title}</h1>
+        <h1 className="room-title">
+          <span className="room-prompt">&gt;</span> {roomCreated ? text.lobbyTitle : text.title}
+          <span className="room-cursor" aria-hidden="true" />
+        </h1>
 
         {!roomCreated ? (
           <div className="setup-container">
             <div className="room-section">
-              <h2 className="section-title">{text.createRoom}</h2>
-              <div className="player-selector">
-                <label className="selector-label">{text.maxPlayers}:</label>
-                <div className="input-group">
-                  <input
-                    type="number"
-                    min="2"
-                    max="7"
-                    value={maxPlayers}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      if (val >= 2 && val <= 7) {
-                        setMaxPlayers(val);
-                      } else if (e.target.value === "") {
-                        setMaxPlayers("");
-                      }
-                    }}
-                    className="player-number-input"
-                  />
-                  <span className="input-hint">{text.sizeHint}</span>
+              <div className="section-body">
+                <h2 className="section-title">{text.createRoom}</h2>
+                <div className="player-selector">
+                  <label className="selector-label">{text.maxPlayers}:</label>
+                  <div className="input-group">
+                    <input
+                      type="number"
+                      min="2"
+                      max="7"
+                      value={maxPlayers}
+                      onChange={(e) => {
+                        const val = parseInt(e.target.value);
+                        if (val >= 2 && val <= 7) {
+                          setMaxPlayers(val);
+                        } else if (e.target.value === "") {
+                          setMaxPlayers("");
+                        }
+                      }}
+                      className="player-number-input"
+                    />
+                    <span className="input-hint">{text.sizeHint}</span>
+                  </div>
                 </div>
               </div>
-              <button onClick={createRoom} className="create-btn">
-                {text.createRoom}
-              </button>
+              <div className="section-footer">
+                <button onClick={createRoom} className="create-btn">
+                  {text.create}
+                </button>
+              </div>
             </div>
 
-            <div className="divider">
+            <div className="divider" role="separator">
               <span className="divider-text">{text.or}</span>
             </div>
 
             <div className="room-section">
-              <h2 className="section-title">{text.joinRoom}</h2>
-              <input
-                type="text"
-                placeholder={text.enterCode}
-                value={joinCode}
-                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                maxLength={6}
-                className="code-input"
-              />
-              <button onClick={joinRoom} className="join-btn">
-                {text.join}
-              </button>
+              <div className="section-body">
+                <h2 className="section-title">{text.joinRoom}</h2>
+                <div className="player-selector">
+                  <label className="selector-label" htmlFor="room-code-input">
+                    {text.enterCode}:
+                  </label>
+                  <input
+                    id="room-code-input"
+                    type="text"
+                    value={joinCode}
+                    onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                    maxLength={6}
+                    className="code-input"
+                  />
+                </div>
+              </div>
+              <div className="section-footer">
+                <button onClick={joinRoom} className="join-btn">
+                  {text.join}
+                </button>
+              </div>
             </div>
           </div>
         ) : (
