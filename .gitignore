@@ -2,6 +2,7 @@ node_modules
 .secrets.mk
 .vscode
 .last-deployed
+.clever.json
 dist
 
 # Old rotor zooms, replaced by PostItZoom (kept locally for reference)
