@@ -20,10 +20,17 @@ export default function CryptoFreqAccess() {
   return (
     <div className="crypto-panel crypto-panel--narrow">
       <h1>Analyse fréquentielle</h1>
-      <p className="crypto-muted">
-        Connexion requise (même mot de passe que dans le scénario d’origine).
-      </p>
       <form onSubmit={submit}>
+        {/* fixed: the user name is only there for the look, it is not checked */}
+        <div className="crypto-form-row">
+          <label htmlFor="user">Utilisateur</label>
+          <input
+            id="user"
+            type="text"
+            value="lune"
+            readOnly
+          />
+        </div>
         <div className="crypto-form-row">
           <label htmlFor="mdp">Mot de passe</label>
           <input
