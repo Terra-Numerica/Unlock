@@ -29,6 +29,8 @@ const PageAccueil = () => {
   const t = language === "fr" ? fr : en;
   const [typingSpeed, setTypingSpeed] = useState(150);
   const [gameMode, setGameMode] = useState("solo");
+  // The multiplayer mode is still under development: its switch is only enabled with ?multi in the URL
+  const multiplayerEnabled = new URLSearchParams(location.search).has("multi");
 
   useEffect(() => {
     localStorage.setItem("appLanguage", language);
@@ -251,7 +253,10 @@ const PageAccueil = () => {
             }}
             maxLength={15}
           />
-          <div className="mode-switch">
+          <div
+            className={`mode-switch ${multiplayerEnabled ? "" : "mode-switch--locked"}`}
+            title={multiplayerEnabled ? undefined : t.modes.soon}
+          >
             <span
               className={`mode-switch-label ${gameMode === "solo" ? "active" : ""}`}
               onClick={() => setGameMode("solo")}
@@ -263,6 +268,7 @@ const PageAccueil = () => {
               role="switch"
               aria-checked={gameMode === "multi"}
               aria-label={`${t.modes.solo} / ${t.modes.multi}`}
+              disabled={!multiplayerEnabled}
               className="mode-switch-toggle"
               onClick={() => setGameMode(gameMode === "multi" ? "solo" : "multi")}
             >
@@ -270,7 +276,7 @@ const PageAccueil = () => {
             </button>
             <span
               className={`mode-switch-label ${gameMode === "multi" ? "active" : ""}`}
-              onClick={() => setGameMode("multi")}
+              onClick={() => multiplayerEnabled && setGameMode("multi")}
             >
               {t.modes.multi}
             </span>

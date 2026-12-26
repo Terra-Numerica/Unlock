@@ -47,7 +47,8 @@ rulesContent: [
   ],
   modes: {
     solo: "Solo mode",
-    multi: "Multiplayer mode"
+    multi: "Multiplayer mode",
+    soon: "Multiplayer mode coming soon"
   },
   quitModal: {
     title: "Do you really want to quit the game?",

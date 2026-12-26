@@ -47,7 +47,8 @@ export const fr = {
   ],
   modes: {
     solo: "Mode solo",
-    multi: "Mode multijoueur"
+    multi: "Mode multijoueur",
+    soon: "Mode multijoueur bientôt disponible"
   },
   quitModal: {
     title: "Voulez-vous vraiment quitter la partie ?",
