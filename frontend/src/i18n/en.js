@@ -27,7 +27,7 @@ export const en = {
   rulesBtn: "Game Rules",
   rulesTitle: "Mission Rules",
 rulesContent: [
-    "Your mission: recover the famous exam paper by solving a series of puzzles. Each puzzle you solve gives you new clues that bring you closer to the final goal.",
+    "Welcome to an escape game about cryptography, the art of protecting and decoding messages. Your mission: recover the famous exam paper by solving a series of puzzles that let you discover and use encryption techniques. Each puzzle you solve gives you new clues that bring you closer to the final goal.",
     "The game is played alone (solo mode) or as a team (multiplayer mode).",
     "In multiplayer mode, a room is a team: all the players in the room cooperate, with the same board of cards and the same timer, to reach the goal together. There is no opponent: your only enemy is time.",
     "Typical flow: one player creates the room (2 to 7 players) and gives the code to the others; everyone joins the room with their nickname and declares themselves ready; the creator then starts the game for the whole team.",
@@ -37,7 +37,7 @@ rulesContent: [
     "Be careful with penalty cards: each one causes a significant penalty, a loss of at least 5 minutes.",
     "The puzzles are varied and involve many decoding systems such as: Morse code, Caesar cipher, the Enigma machine, SHA-256, and many others.",
     "Speed is an important asset, but taking the time to analyze clues can sometimes make it easier to solve a series of puzzles.",
-    "To win, players (or the team) must solve all the puzzles before the allotted time runs out and get their hands on the exam paper.",
+    "To win, the player or the team must solve all the puzzles before the allotted time runs out and get their hands on the exam paper.",
     "Good luck, dear detectives !!!"
   ],
   close: "Close",
