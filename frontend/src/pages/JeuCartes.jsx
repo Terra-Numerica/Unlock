@@ -242,12 +242,13 @@ function JeuCartes() {
   // An action of a teammate, or of the log replayed after a reload: same effect as on the screen of the
   // player who did it (the marker the card was found on is kept, so that the boards are laid out the same way)
   // `live`: a teammate does it now (not the log replayed), so that the messages of the game are shown too
+  // and the board scrolls to a new scene as it does for the player who made it appear
   const applyTeamAction = (action, { live = false } = {}) => {
     switch (action.type) {
       case "visible":
         originRef.current = action.from;
         try {
-          setCardVisibleLocal(action.id, action.value, { scroll: false });
+          setCardVisibleLocal(action.id, action.value, { scroll: live });
         } finally {
           originRef.current = null;
         }
