@@ -9,8 +9,6 @@ import musicFile from "../assets/audio/audioJeu.mp3";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import { publicUrl } from "../utils/paths";
-import Chronometre from "../components/Chronometre";
-import { GAME_TIME_SECONDS } from "../constants/game";
 
 const globalAudio = new Audio(musicFile);
 globalAudio.loop = true;
@@ -232,11 +230,9 @@ const PageAccueil = () => {
         </div>
       </header>
       <div className="main-content-wrapper">
-          <div className="home-chrono">
-            <Chronometre time={GAME_TIME_SECONDS} />
-          </div>
-
-        <h2 className="web-version-title">{t.webVersion}</h2>
+        <h1 className="home-title">{t.missionTitle}</h1>
+        <h2 className="home-subtitle">{t.subtitle}</h2>
+        <p className="home-lead">{t.lead}</p>
         <div className="typewriter-box" aria-hidden="true">
           <div className="crt-screen">
             <span className="typewriter-text">{text}</span>
@@ -244,40 +240,40 @@ const PageAccueil = () => {
           </div>
         </div>
         <div className="content-box">
-          <h1 className="mission-title">{t.missionTitle}</h1>
-          <p className="subtitle">{t.subtitle}</p>
-          <div className="game-setup">
-            <input
-              type="text"
-              className="input-pseudo"
-              placeholder={t.placeholder}
-              value={pseudo}
-              onChange={(e) => {
-                const cleanValue = e.target.value.replace(/[^a-zA-Z]/g, "");
-                setPseudo(cleanValue);
-              }}
-              maxLength={15}
-            />
-            <div className="level-selector">
-              {[
-                { label: t.modes.solo, value: "solo" },
-                { label: t.modes.multi, value: "multi" },
-              ].map((mode) => (
-                <label
-                  key={mode.value}
-                  className={`radio-label ${gameMode === mode.value ? "active" : ""}`}
-                >
-                  <input
-                    type="radio"
-                    name="gameMode"
-                    value={mode.value}
-                    checked={gameMode === mode.value}
-                    onChange={() => setGameMode(mode.value)}
-                  />
-                  {mode.label}
-                </label>
-              ))}
-            </div>
+          <input
+            type="text"
+            className="input-pseudo"
+            placeholder={t.placeholder}
+            value={pseudo}
+            onChange={(e) => {
+              const cleanValue = e.target.value.replace(/[^a-zA-Z]/g, "");
+              setPseudo(cleanValue);
+            }}
+            maxLength={15}
+          />
+          <div className="mode-switch">
+            <span
+              className={`mode-switch-label ${gameMode === "solo" ? "active" : ""}`}
+              onClick={() => setGameMode("solo")}
+            >
+              {t.modes.solo}
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={gameMode === "multi"}
+              aria-label={`${t.modes.solo} / ${t.modes.multi}`}
+              className="mode-switch-toggle"
+              onClick={() => setGameMode(gameMode === "multi" ? "solo" : "multi")}
+            >
+              <span className="mode-switch-knob" />
+            </button>
+            <span
+              className={`mode-switch-label ${gameMode === "multi" ? "active" : ""}`}
+              onClick={() => setGameMode("multi")}
+            >
+              {t.modes.multi}
+            </span>
           </div>
           <button className="btn-play-special" onClick={handleStartGame}>
             {t.startGame}

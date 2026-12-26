@@ -19,9 +19,9 @@ export const en = {
     revisionTitle: "Revised version (2026)",
     revisionAuthor: "Pascual Eric (Terra Numerica Sophia)"
   },
-  webVersion: "ESCAPE GAME WEB VERSION",
-  missionTitle: "Exam Paper Retrieval Mission",
-  subtitle: "Infiltrate the office. Decrypt the codes. Retrieve the paper.",
+  subtitle: "ESCAPE GAME WEB VERSION",
+  missionTitle: "Cryptography Mission:\nRetrieve the Exam Paper",
+  lead: "Infiltrate the office. Decrypt the codes. Retrieve the paper.",
   placeholder: "Your nickname...",
   startGame: "START THE ADVENTURE",
   rulesBtn: "Game Rules",
