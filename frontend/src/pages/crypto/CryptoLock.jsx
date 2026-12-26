@@ -52,7 +52,7 @@ export default function CryptoLock({ onUnlock }) {
         </div>
         {err ? <div className="crypto-alert">{err}</div> : null}
         <button type="submit" className="crypto-btn">
-          Connexion
+          Déverrouiller
         </button>
       </form>
     </div>
