@@ -8,15 +8,17 @@ export default function CryptoCours() {
       <Link to="/crypto" className="crypto-close" aria-label="Fermer" title="Fermer">
         ×
       </Link>
-      <div className="crypto-form-row">
-        <label>Contenu</label>
-        <div className="crypto-texte">
-          <p>{TEXTE_ORIGINAL}</p>
+      <div className="crypto-panel-body">
+        <div className="crypto-form-row">
+          <label>Contenu</label>
+          <div className="crypto-texte">
+            <p>{TEXTE_ORIGINAL}</p>
+          </div>
         </div>
-      </div>
-      <div className="crypto-form-row">
-        <label>Mot secret</label>
-        <p className="crypto-value">bphsvbpzo</p>
+        <div className="crypto-form-row">
+          <label>Mot secret</label>
+          <p className="crypto-value">bphsvbpzo</p>
+        </div>
       </div>
     </div>
   );
