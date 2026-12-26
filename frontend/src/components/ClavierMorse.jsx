@@ -84,9 +84,7 @@ const ClavierMorse = ({ onClose, onSuccess }) => {
   return (
     <div className="morse-modal-overlay" onClick={onClose}>
       <div className="morse-modal-content" onClick={(e) => e.stopPropagation()}>
-        <button className="close-btn-morse" onClick={onClose}>
-          ×
-        </button>
+        <button type="button" className="modal-close" onClick={onClose} aria-label="Fermer"></button>
 
         <h2>Clavier de Traduction Morse</h2>
 
