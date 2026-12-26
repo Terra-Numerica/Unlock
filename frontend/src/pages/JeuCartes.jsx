@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
-import socket from "../socket";
+import { useRoomGame } from "../multiplayer/useRoomGame";
+import { readRoomSession } from "../multiplayer/roomSession";
 import "../styles/JeuCartes.css";
 import musicFile from "../assets/audio/audioJeu.mp3";
 import { fr } from "../i18n/fr";
@@ -44,7 +45,20 @@ function JeuCartes() {
   const t = currentLang === "en" ? en : fr;
 
   const registry = useCardRegistry();
-  const { setCardFlipped } = registry;
+  const { setCardFlipped: setCardFlippedLocal } = registry;
+
+  // Cooperative mode (a room code in the address): the team shares one board and one chronometer. What a player
+  // does on the board is sent to the room (`send`, a no-op solo) and applied by the teammates; the server keeps
+  // the log, so that a player who reloads the page replays it. See backend/sockets/roomStore.js.
+  const room = useRoomGame(roomId, {
+    onNoSession: () => navigate("/", { replace: true }),
+    onState: (state) => replayTeam(state),
+    onAction: (action) => applyTeamAction(action),
+    onTime: (seconds) => setTemps(seconds),
+    onGameOver: () => setShowGameOverModal(true),
+    onFinished: (result) => goToVictory(result),
+  });
+  const { send } = room;
 
   // Order of the cards on the board (see game/boardOrder.js). Every card that appears goes through
   // setCardVisible; the marker it was found on, if any, is held in originRef while openCard runs.
@@ -54,13 +68,16 @@ function JeuCartes() {
     CARD_IDS.filter((id) => registry.isCardVisible(id)),
   );
   const registrySetVisible = registry.setCardVisible;
-  const setCardVisible = useCallback(
-    (id, value) => {
+  // Put a card on the board or take it off. `scroll`: go to a new scene; `tell`: tell the team (what a player
+  // does himself), not for what comes from a teammate.
+  const setCardVisibleLocal = useCallback(
+    (id, value, { scroll = true, tell = false } = {}) => {
+      let origin = null;
       if (value === true) {
-        const origin = originRef.current;
+        origin = originRef.current;
         setBoardSequence((prev) => placeCard(prev, id, origin));
         // A new scene opens a new row, possibly below the visible part of the board: scroll to it
-        if (cardKind(id) === "scene") {
+        if (scroll && cardKind(id) === "scene") {
           setTimeout(() => {
             document
               .querySelector(`.card[data-card="${getCardLabel(id)}"]`)
@@ -69,8 +86,23 @@ function JeuCartes() {
         }
       }
       registrySetVisible(id, value);
+      if (tell) send({ type: "visible", id, value, from: origin });
     },
-    [registrySetVisible],
+    [registrySetVisible, send],
+  );
+  const setCardVisible = useCallback(
+    (id, value) => setCardVisibleLocal(id, value, { tell: true }),
+    [setCardVisibleLocal],
+  );
+  // The computer of the professor is opened in a new tab by the player who flips card 22 only
+  const ownFlip22 = useRef(false);
+  const setCardFlipped = useCallback(
+    (id, value) => {
+      setCardFlippedLocal(id, value);
+      if (id === 22 && value) ownFlip22.current = true;
+      send({ type: "flipped", id, value });
+    },
+    [setCardFlippedLocal, send],
   );
   const flipped = registry.isCardFlipped;
 
@@ -109,16 +141,26 @@ function JeuCartes() {
 
   const { temps, setTemps } = useGameTimer({
     roomId,
-    pseudo: location.state?.pseudo,
     onGameOver: handleGameOver,
   });
+
+  // A card was used (a card can only be used once, by anybody of the team)
+  const markVisited = useCallback(
+    (key) => {
+      setVisitedCards((prev) => (prev.includes(key) ? prev : [...prev, key]));
+      send({ type: "visited", key });
+    },
+    [send],
+  );
+  const sendPenalty = useCallback((seconds, key) => send({ type: "penalty", seconds, key }), [send]);
 
   const { triggerMalusCard, applyTimePenalty } = usePenalty({
     roomId,
     currentLang,
     visitedCards,
-    setVisitedCards,
+    markVisited,
     setTemps,
+    sendPenalty,
     triggerAlert,
   });
 
@@ -126,6 +168,7 @@ function JeuCartes() {
     passwordInput,
     setPasswordInput,
     isGameComplete,
+    setIsGameComplete,
     handlePasswordSubmit,
     enregistrerFinDePartie,
   } = useVictoryFlow({
@@ -135,10 +178,15 @@ function JeuCartes() {
     currentLang,
     temps,
     triggerAlert,
+    send,
+    finish: room.finish,
   });
 
   const handleQuitRequest = () => setShowQuitModal(true);
-  const confirmQuit = () => fadeOutAndNavigate(navigate, "/");
+  const confirmQuit = () => {
+    room.leave();
+    fadeOutAndNavigate(navigate, "/");
+  };
   const cancelQuit = () => setShowQuitModal(false);
 
   const handleMorseSuccess = () => {
@@ -153,18 +201,7 @@ function JeuCartes() {
     }
   }, [showGameOverModal, navigate]);
 
-  useEffect(() => {
-    if (!roomId) return;
-    const handleRemoteAction = ({ cardId }) => {
-      setVisitedCards((prev) =>
-        prev.includes(cardId) ? prev : [...prev, cardId],
-      );
-    };
-    socket.on("remote-card-action", handleRemoteAction);
-    return () => socket.off("remote-card-action", handleRemoteAction);
-  }, [roomId]);
-
-  const handleSafeCardClick = (cardId, action, actionType = "flip") => {
+  const handleSafeCardClick = (cardId, action) => {
     if (!action) return;
     if (visitedCards.includes(cardId)) {
       triggerAlert(
@@ -174,26 +211,81 @@ function JeuCartes() {
       );
       return;
     }
-    setVisitedCards((prev) => [...prev, cardId]);
+    markVisited(cardId);
     action();
-    if (roomId) {
-      socket.emit("card-action", { roomCode: roomId, cardId, actionType });
-    }
   };
 
-  const flipCard = useMemo(
+  // Flip a card with the removals attached to it: on this screen only, then told to the team
+  const flipCardLocal = useMemo(
     () =>
+      // eslint-disable-next-line react-hooks/refs -- originRef / ownFlip22 are only read when these callbacks run (events, effects)
       createCardFlip({
-        setCardVisible,
-        setCardFlipped,
+        setCardVisible: setCardVisibleLocal,
+        setCardFlipped: setCardFlippedLocal,
         setMinimizedCards,
         setDeletedCards,
       }),
-    [setCardVisible, setCardFlipped, setMinimizedCards, setDeletedCards],
+    [setCardVisibleLocal, setCardFlippedLocal, setMinimizedCards, setDeletedCards],
+  );
+  const flipCard = useCallback(
+    (id) => {
+      flipCardLocal(id);
+      if (id === 22) ownFlip22.current = true;
+      send({ type: "flip", id });
+    },
+    [flipCardLocal, send],
   );
 
+  // An action of a teammate, or of the log replayed after a reload: same effect as on the screen of the
+  // player who did it (the marker the card was found on is kept, so that the boards are laid out the same way)
+  const applyTeamAction = (action) => {
+    switch (action.type) {
+      case "visible":
+        originRef.current = action.from;
+        try {
+          setCardVisibleLocal(action.id, action.value, { scroll: false });
+        } finally {
+          originRef.current = null;
+        }
+        break;
+      case "flipped":
+        setCardFlippedLocal(action.id, action.value);
+        break;
+      case "flip":
+        flipCardLocal(action.id);
+        break;
+      case "visited":
+        setVisitedCards((prev) => (prev.includes(action.key) ? prev : [...prev, action.key]));
+        break;
+      case "complete":
+        setIsGameComplete(true);
+        break;
+      default:
+    }
+  };
+
+  const goToVictory = (result) =>
+    navigate("/victoire", {
+      state: {
+        pseudo: location.state?.pseudo || readRoomSession(roomId)?.pseudo,
+        temps: result.temps,
+        players: result.players,
+        roomCode: roomId,
+        language: currentLang,
+      },
+    });
+
+  // First connection to the room (or after a reload): what the team did so far
+  const replayTeam = (state) => {
+    state.log.forEach(applyTeamAction);
+    setTemps(state.timeLeft);
+    if (state.status === "won") goToVictory(state.result);
+    else if (state.status === "over") setShowGameOverModal(true);
+    else if (state.status === "lobby") navigate("/", { replace: true });
+  };
+
   useEffect(() => {
-    if (isFlipped22) {
+    if (isFlipped22 && ownFlip22.current) {
       const timer = setTimeout(() => {
         window.open(`${window.location.origin}${publicUrl("/crypto")}?lang=${currentLang}`, "_blank");
       }, 1000);
@@ -292,6 +384,7 @@ function JeuCartes() {
 
   const hintsData = useMemo(
     () =>
+      // eslint-disable-next-line react-hooks/refs -- originRef / ownFlip22 are only read when these callbacks run (events, effects)
       createHintsData({
         setCardVisible,
         setCardFlipped,

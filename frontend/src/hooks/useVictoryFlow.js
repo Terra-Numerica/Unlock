@@ -1,5 +1,4 @@
 import { useCallback, useState } from "react";
-import socket from "../socket";
 import { FINAL_PASSWORD } from "../constants/game";
 import { apiUrl } from "../utils/paths";
 
@@ -10,6 +9,8 @@ export function useVictoryFlow({
   currentLang,
   temps,
   triggerAlert,
+  send,
+  finish,
 }) {
   const [passwordInput, setPasswordInput] = useState("");
   const [isGameComplete, setIsGameComplete] = useState(false);
@@ -17,6 +18,7 @@ export function useVictoryFlow({
   const handlePasswordSubmit = useCallback(() => {
     if (passwordInput.toUpperCase() === FINAL_PASSWORD) {
       setIsGameComplete(true);
+      send({ type: "complete" }); // in a room, the whole team can end the game
       triggerAlert(
         "Mot de passe correct ! Vous pouvez maintenant terminer la partie.",
       );
@@ -24,24 +26,22 @@ export function useVictoryFlow({
       triggerAlert("Mot de passe incorrect. Réessayez !");
       setPasswordInput("");
     }
-  }, [passwordInput, triggerAlert]);
+  }, [passwordInput, triggerAlert, send]);
 
   const enregistrerFinDePartie = useCallback(async () => {
+    // In a room the server ends the game for the team, saves one score for it and sends everybody to the victory page
+    if (roomId) {
+      finish();
+      return;
+    }
+
     const data = {
       pseudo: location.state?.pseudo || "Détective",
       score: 0,
       temps,
-      roomCode: roomId || "SOLO",
+      roomCode: "SOLO",
       language: currentLang,
     };
-
-    if (roomId && roomId !== "SOLO") {
-      socket.emit("submit-multi-score", {
-        roomCode: roomId,
-        pseudo: data.pseudo,
-        temps: data.temps,
-      });
-    }
 
     try {
       await fetch(apiUrl("/api/save-score"), {
@@ -52,12 +52,13 @@ export function useVictoryFlow({
     } finally {
       navigate("/victoire", { state: data });
     }
-  }, [navigate, location.state?.pseudo, roomId, currentLang, temps]);
+  }, [navigate, location.state?.pseudo, roomId, currentLang, temps, finish]);
 
   return {
     passwordInput,
     setPasswordInput,
     isGameComplete,
+    setIsGameComplete,
     handlePasswordSubmit,
     enregistrerFinDePartie,
   };

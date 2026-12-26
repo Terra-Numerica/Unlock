@@ -73,6 +73,7 @@ export const en = {
   victory: {
     congrats: "WELL DONE",
     text: "You won the game. The course material has been successfully retrieved.",
+    team: "Your team",
     seeRanking: "See Leaderboard",
     reviewResult: "Review your result",
     returnHome: "Return to Home",
@@ -92,5 +93,36 @@ export const en = {
       time: "Time",
       totalScore: "Total Score"
     }
-  }
+  },
+  // Lobby of the multiplayer mode (components/MultiplayerRoom.jsx)
+  room: {
+    title: "Multiplayer Room",
+    createRoom: "Create Room",
+    joinRoom: "Join Room",
+    players: "Players",
+    maxPlayers: "Maximum players",
+    roomCode: "Room Code",
+    enterCode: "Enter code",
+    join: "Join",
+    waiting: "Waiting...",
+    ready: "Ready",
+    notReady: "Not ready",
+    toggleReady: "Toggle status",
+    startGame: "Start Game",
+    leave: "Leave",
+    host: "(Host)",
+    copyCode: "Copy code",
+    codeCopied: "Code copied to the clipboard!",
+    sizeHint: "(Between 2 and 7 players)",
+    or: "OR",
+    errors: {
+      "unknown-room": "This room does not exist.",
+      "room-full": "The room is full.",
+      "pseudo-taken": "This nickname is already used in the room.",
+      "already-started": "The game has already started.",
+      "not-ready": "All the players must be ready (2 players at least).",
+      "not-host": "Only the host can start the game.",
+      default: "Something went wrong.",
+    },
+  },
 };

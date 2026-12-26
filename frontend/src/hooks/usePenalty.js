@@ -1,35 +1,37 @@
 import { useCallback } from "react";
-import socket from "../socket";
 import { malusPenalty } from "../game/cardsMeta";
 
 // How long a penalty card stays on screen before the penalty is applied and the card disappears. The
 // card carries its own message, so no other message is shown.
 const MALUS_DISPLAY_MS = 4000;
 
+// roomId: in a room, the penalty is taken off the time of the team by the server (sendPenalty), once per
+// penalty card whoever clicked it; solo, it is taken off here. markVisited(key) records that a card was used.
 export function usePenalty({
   roomId,
   currentLang,
   visitedCards,
-  setVisitedCards,
+  markVisited,
   setTemps,
+  sendPenalty,
   triggerAlert,
 }) {
   const handleMalus = useCallback(
-    (minutes) => {
-      socket.emit("trigger-malus", roomId, minutes);
+    (cardId, minutes) => {
+      sendPenalty(minutes * 60, `malus-${cardId}`);
     },
-    [roomId],
+    [sendPenalty],
   );
 
   const handlePenaltySequence = useCallback(
-    (setIsFlipped, setShowCard, minutes) => {
+    (setIsFlipped, setShowCard, minutes, cardId) => {
       setTimeout(() => {
         setIsFlipped(true);
       }, 150);
 
       setTimeout(() => {
         if (roomId) {
-          handleMalus(minutes);
+          handleMalus(cardId, minutes);
         } else {
           setTemps((prev) => Math.max(0, prev - minutes * 60));
         }
@@ -51,13 +53,13 @@ export function usePenalty({
         );
         return;
       }
-      setVisitedCards((prev) => [...prev, cardId]);
+      markVisited(cardId);
       setShow(true);
-      handlePenaltySequence(setIsFlipped, setShow, malusPenalty(Number(cardId)));
+      handlePenaltySequence(setIsFlipped, setShow, malusPenalty(Number(cardId)), cardId);
     },
     [
       visitedCards,
-      setVisitedCards,
+      markVisited,
       triggerAlert,
       currentLang,
       handlePenaltySequence,
@@ -66,9 +68,10 @@ export function usePenalty({
 
   const applyTimePenalty = useCallback(
     (seconds = 300) => {
-      setTemps((prev) => Math.max(0, prev - seconds));
+      if (roomId) sendPenalty(seconds, null);
+      else setTemps((prev) => Math.max(0, prev - seconds));
     },
-    [setTemps],
+    [roomId, sendPenalty, setTemps],
   );
 
   return { triggerMalusCard, handlePenaltySequence, applyTimePenalty };

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import socket from "../socket";
 import { GAME_TIME_SECONDS } from "../constants/game";
 
-export function useGameTimer({ roomId, pseudo, onGameOver }) {
+// The chronometer. Solo: counted here. In a room (roomId): kept by the server and received through
+// setTemps (see multiplayer/useRoomGame.js), so the same time runs for the whole team.
+export function useGameTimer({ roomId, onGameOver }) {
   const [temps, setTemps] = useState(GAME_TIME_SECONDS);
   const isMounted = useRef(true);
 
@@ -10,17 +11,7 @@ export function useGameTimer({ roomId, pseudo, onGameOver }) {
     isMounted.current = true;
     let timerSolo;
 
-    const handleTimerUpdate = (newTime) => {
-      if (isMounted.current) setTemps(newTime);
-    };
-
-    if (roomId) {
-      socket.emit("join-room", {
-        roomCode: roomId,
-        pseudo: pseudo || "Joueur",
-      });
-      socket.on("timer-update", handleTimerUpdate);
-    } else {
+    if (!roomId) {
       timerSolo = setInterval(() => {
         if (!isMounted.current) return;
         setTemps((prev) => {
@@ -37,11 +28,8 @@ export function useGameTimer({ roomId, pseudo, onGameOver }) {
     return () => {
       isMounted.current = false;
       if (timerSolo) clearInterval(timerSolo);
-      if (roomId) {
-        socket.off("timer-update", handleTimerUpdate);
-      }
     };
-  }, [roomId, pseudo, onGameOver]);
+  }, [roomId, onGameOver]);
 
   return { temps, setTemps };
 }

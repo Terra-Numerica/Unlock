@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import React, { useState, useEffect, useRef } from "react";
 import socket from "../socket";
+import { fr } from "../i18n/fr";
+import { en } from "../i18n/en";
+import { saveRoomSession, clearRoomSession } from "../multiplayer/roomSession";
 import "../styles/MultiplayerRoom.css";
 
 const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
@@ -9,7 +11,12 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
   const [players, setPlayers] = useState([]);
   const [roomCreated, setRoomCreated] = useState(false);
   const [joinCode, setJoinCode] = useState("");
-  const location = useLocation();
+  const text = (language === "en" ? en : fr).room;
+  // the latest room code, for the listeners below
+  const roomCodeRef = useRef("");
+  useEffect(() => {
+    roomCodeRef.current = roomCode;
+  }, [roomCode]);
 
   useEffect(() => {
     const onRoomUpdate = (data) => {
@@ -21,61 +28,58 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
     };
 
     const onGameStarted = () => {
-      if (onStartGame) {
-        onStartGame({
-          roomCode,
-          players: players.map((p) => p.pseudo),
-          isHost: players.find((p) => p.pseudo === pseudo)?.isHost,
-        });
-      }
-    };
-
-    const onError = (msg) => {
-      alert(msg);
+      onStartGame?.({ roomCode: roomCodeRef.current });
     };
 
     socket.on("room-update", onRoomUpdate);
     socket.on("game-started", onGameStarted);
-    socket.on("error", onError);
 
     return () => {
       socket.off("room-update", onRoomUpdate);
       socket.off("game-started", onGameStarted);
-      socket.off("error", onError);
     };
-  }, [onStartGame, players, pseudo, roomCode]);
+  }, [onStartGame]);
+
+  // The server answers with the code of the room and the token of the player (kept to come back after a reload)
+  const enterRoom = (res) => {
+    if (!res?.ok) {
+      alert(text.errors[res?.error] || text.errors.default);
+      return;
+    }
+    saveRoomSession({ roomCode: res.roomCode, playerId: res.playerId, pseudo });
+    setRoomCode(res.roomCode);
+    setRoomCreated(true);
+  };
 
   const createRoom = () => {
-    const code = Math.random().toString(36).substring(2, 8).toUpperCase();
-    setRoomCode(code);
-    setRoomCreated(true);
-    socket.emit("create-room", {
-      roomCode: code,
-      pseudo,
-      maxPlayers,
-    });
+    socket.emit("create-room", { pseudo, maxPlayers }, enterRoom);
   };
 
   const joinRoom = () => {
     if (!joinCode.trim()) return;
-    const code = joinCode.toUpperCase();
-    setRoomCode(code);
-    setRoomCreated(true);
-    socket.emit("join-room", { roomCode: code, pseudo });
+    socket.emit("join-room", { roomCode: joinCode.trim().toUpperCase(), pseudo }, enterRoom);
   };
 
   const toggleReady = () => {
-    socket.emit("toggle-ready", { roomCode, pseudo });
+    socket.emit("toggle-ready");
   };
 
   const handleStartGame = () => {
-    socket.emit("start-game", roomCode);
+    socket.emit("start-game", null, (res) => {
+      if (!res?.ok) alert(text.errors[res?.error] || text.errors.default);
+    });
+  };
+
+  const handleLeave = () => {
+    socket.emit("leave-room");
+    clearRoomSession();
+    onBack();
   };
 
   const handleCopyCode = async () => {
     try {
       await navigator.clipboard.writeText(roomCode);
-      alert("Code copié dans le presse-papier !");
+      alert(text.codeCopied);
     } catch {
       const textArea = document.createElement("textarea");
       textArea.value = roomCode;
@@ -83,7 +87,7 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
       textArea.select();
       try {
         document.execCommand("copy");
-        alert("Code copié !");
+        alert(text.codeCopied);
       } catch (copyErr) {
         console.error("Copy failed:", copyErr);
       }
@@ -94,46 +98,6 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
   const isHost = players.find((p) => p.pseudo === pseudo)?.isHost;
   const allReady = players.length >= 2 && players.every((p) => p.ready === true);
 
-  const t = {
-    fr: {
-      title: "Room Multijoueur",
-      createRoom: "Créer une room",
-      joinRoom: "Rejoindre une room",
-      players: "Joueurs",
-      maxPlayers: "Nombre maximum de joueurs",
-      roomCode: "Code de la room",
-      enterCode: "Entrer le code",
-      join: "Rejoindre",
-      waiting: "En attente...",
-      ready: "Prêt",
-      notReady: "Pas prêt",
-      toggleReady: "Changer statut",
-      startGame: "Lancer le jeu",
-      leave: "Quitter",
-      host: "(Hôte)",
-      copyCode: "Copier le code",
-    },
-    en: {
-      title: "Multiplayer Room",
-      createRoom: "Create Room",
-      joinRoom: "Join Room",
-      players: "Players",
-      maxPlayers: "Maximum players",
-      roomCode: "Room Code",
-      enterCode: "Enter code",
-      join: "Join",
-      waiting: "Waiting...",
-      ready: "Ready",
-      notReady: "Not ready",
-      toggleReady: "Toggle status",
-      startGame: "Start Game",
-      leave: "Leave",
-      host: "(Host)",
-      copyCode: "Copy code",
-    },
-  };
-
-  const text = t[language] || t.fr;
 
   return (
     <div className="multiplayer-room">
@@ -163,7 +127,7 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
                     }}
                     className="player-number-input"
                   />
-                  <span className="input-hint">(Entre 2 et 7 joueurs)</span>
+                  <span className="input-hint">{text.sizeHint}</span>
                 </div>
               </div>
               <button onClick={createRoom} className="create-btn">
@@ -172,7 +136,7 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
             </div>
 
             <div className="divider">
-              <span className="divider-text">OU</span>
+              <span className="divider-text">{text.or}</span>
             </div>
 
             <div className="room-section">
@@ -242,7 +206,7 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
                   {text.startGame}
                 </button>
               )}
-              <button onClick={onBack} className="leave-btn">
+              <button onClick={handleLeave} className="leave-btn">
                 {text.leave}
               </button>
             </div>

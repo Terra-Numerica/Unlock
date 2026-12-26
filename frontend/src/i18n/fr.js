@@ -72,6 +72,7 @@ export const fr = {
   victory: {
     congrats: "BRAVO",
     text: "Vous avez gagné la partie. Le support de cours a été récupéré avec succès.",
+    team: "Votre équipe",
     seeRanking: "Voir le classement",
     reviewResult: "Revoir votre résultat",
     returnHome: "Retour à l'accueil",
@@ -91,5 +92,36 @@ export const fr = {
       time: "Temps",
       totalScore: "Score Total"
     }
-  }
+  },
+  // Lobby of the multiplayer mode (components/MultiplayerRoom.jsx)
+  room: {
+    title: "Room Multijoueur",
+    createRoom: "Créer une room",
+    joinRoom: "Rejoindre une room",
+    players: "Joueurs",
+    maxPlayers: "Nombre maximum de joueurs",
+    roomCode: "Code de la room",
+    enterCode: "Entrer le code",
+    join: "Rejoindre",
+    waiting: "En attente...",
+    ready: "Prêt",
+    notReady: "Pas prêt",
+    toggleReady: "Changer statut",
+    startGame: "Lancer le jeu",
+    leave: "Quitter",
+    host: "(Hôte)",
+    copyCode: "Copier le code",
+    codeCopied: "Code copié dans le presse-papier !",
+    sizeHint: "(Entre 2 et 7 joueurs)",
+    or: "OU",
+    errors: {
+      "unknown-room": "Cette salle n’existe pas.",
+      "room-full": "La salle est pleine.",
+      "pseudo-taken": "Ce pseudo est déjà utilisé dans la salle.",
+      "already-started": "La partie a déjà commencé.",
+      "not-ready": "Tous les joueurs doivent être prêts (2 joueurs au moins).",
+      "not-host": "Seul l’hôte peut lancer la partie.",
+      default: "Une erreur est survenue.",
+    },
+  },
 };

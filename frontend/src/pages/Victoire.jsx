@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "../styles/Victoire.css"; 
 import bgImage from "../assets/background.png";
 import logoTerra from "../assets/logo-terraNumerica.png";
-import socket from "../socket";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import { formatTime } from "../utils/time";
@@ -18,7 +17,7 @@ const Victoire = () => {
   const pseudo = stateData.pseudo || "Détective";
   //const score = stateData.score || 0;
   const temps = stateData.temps || 0;
-  const roomCode = stateData.roomCode;
+  const team = Array.isArray(stateData.players) && stateData.players.length > 0 ? stateData.players : null; // coop
   const language = stateData.language || "fr";
 
   // 2. Initialiser les traductions
@@ -28,25 +27,10 @@ const Victoire = () => {
   const [leaderboard, setLeaderboard] = useState([]);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showCopy, setShowCopy] = useState(true); 
-  const [sessionRanking, setSessionRanking] = useState([]); // Pour le multi
 
   const datePartie = new Date().toLocaleDateString(language === "en" ? 'en-US' : 'fr-FR', {
     day: '2-digit', month: '2-digit', year: 'numeric'
   });
-
-  // 4. Écouter le classement multijoueur
-  useEffect(() => {
-    if (roomCode && roomCode !== "SOLO") {
-      socket.on('session-ranking-update', (data) => {
-        setSessionRanking(data);
-      });
-      // Envoyer le score pour apparaître dans le classement de la session
-      socket.emit("submit-multi-score", { roomCode, pseudo, temps });
-    }
-    return () => { 
-      socket.off('session-ranking-update'); 
-    };
-  }, [roomCode, pseudo, temps]);
 
   const formatChrono = formatTime;
 
@@ -84,28 +68,11 @@ const Victoire = () => {
           <h1 className="congrats-title">{t.victory.congrats} {pseudo} !</h1>
           <p className="victory-text">{t.victory.text}</p>
 
-          {/* CLASSEMENT MULTIJOUEUR EN DIRECT */}
-          {roomCode && roomCode !== "SOLO" && (
-            <div className="session-ranking-multi" style={{ 
-              margin: "20px 0", 
-              background: "rgba(255, 255, 255, 0.1)", 
-              padding: "15px", 
-              borderRadius: "10px" 
-            }}>
-              <h3 style={{ color: '#fff', textAlign: 'center', marginBottom: "10px" }}>🏆 Classement de la session</h3>
-              {sessionRanking.map((player, index) => (
-                <div key={index} style={{
-                  display: 'flex', 
-                  justifyContent: 'space-between', 
-                  padding: '8px',
-                  background: player.pseudo === pseudo ? 'rgba(40, 167, 69, 0.4)' : 'transparent',
-                  borderBottom: '1px solid rgba(255,255,255,0.1)',
-                  color: '#fff'
-                }}>
-                  <span>{index + 1}. {player.pseudo}</span>
-                  <span>{formatChrono(player.temps)}</span>
-                </div>
-              ))}
+          {/* The team of a cooperative game */}
+          {team && (
+            <div className="victory-team">
+              <h3>{t.victory.team}</h3>
+              <p>{team.join(", ")}</p>
             </div>
           )}
 
