@@ -47,46 +47,96 @@
   padding-bottom: 10px;
 }
 
-/* Grille du clavier */
+/* Keyboard of a retro typewriter: round black keys with a metal ring, cream legends, staggered rows */
 .morse-keyboard {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
-  gap: 10px;
-  max-height: 60vh;
-  overflow-y: auto;
-  padding: 10px;
-}
-
-/* Touche individuelle */
-.morse-key {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  padding: 10px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 12px;
+  padding: 22px 16px 24px;
+  border-radius: 14px;
+  border: 1px solid #4a4f58;
+  background: linear-gradient(160deg, #3a3f48 0%, #23272e 60%, #1a1d22 100%);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.12), inset 0 -8px 16px rgba(0, 0, 0, 0.45);
+}
+
+.morse-row {
+  display: flex;
   justify-content: center;
-  transition: background 0.2s;
+  gap: 12px;
 }
+.morse-row--1 { transform: translateX(14px); }
+.morse-row--2 { transform: translateX(28px); }
+.morse-row--3 { transform: translateX(42px); }
 
-.morse-key:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #ffd700;
-}
-
-.morse-char {
-  font-size: 1.2rem;
+.morse-key {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #55524c 0%, #1c1b19 62%, #0d0d0c 100%);
+  color: #f1e8cc;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
   font-weight: bold;
-  color: #ffd700;
-  margin-bottom: 5px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+  /* the metal ring around the key, then its shadow on the plate */
+  box-shadow:
+    0 0 0 3px #c5c8ce,
+    0 0 0 4px #5b5f68,
+    0 6px 8px 2px rgba(0, 0, 0, 0.65),
+    inset 0 2px 3px rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
-.morse-code {
-  font-family: monospace;
-  font-size: 1rem;
-  color: #fff;
-  letter-spacing: 1px;
+.morse-key--wide {
+  width: 96px;
+  border-radius: 23px;
+  color: #ff6a5c;
+}
+
+.morse-key:hover { box-shadow: 0 0 0 3px #ffd700, 0 0 0 4px #7a6700, 0 6px 8px 2px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.18); }
+.morse-key:focus-visible { box-shadow: 0 0 0 3px #00d4ff, 0 0 0 4px #005f73, 0 6px 8px 2px rgba(0, 0, 0, 0.65); }
+.morse-key:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 3px #c5c8ce, 0 0 0 4px #5b5f68, 0 2px 3px 1px rgba(0, 0, 0, 0.65);
+}
+.morse-key:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* the Morse code of a letter, in a tooltip (hover; on touch screens, the key just pressed) */
+.morse-key[data-code]::after {
+  content: attr(data-code);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ffd700;
+  background: rgba(8, 8, 12, 0.96);
+  color: #ffd700;
+  font: bold 1.3rem/1 "Courier New", monospace;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  z-index: 5;
+}
+.morse-key[data-code]:hover::after { opacity: 1; }
+@media (hover: none) { .morse-key[data-code]:focus::after { opacity: 1; } }
+
+@media (max-width: 640px) {
+  .morse-key { width: 34px; height: 34px; font-size: 1.15rem; }
+  .morse-key--wide { width: 70px; border-radius: 17px; }
+  .morse-row { gap: 9px; }
+  .morse-row--1 { transform: translateX(8px); }
+  .morse-row--2 { transform: translateX(16px); }
+  .morse-row--3 { transform: translateX(24px); }
 }
 
 .morse-display {
@@ -121,50 +171,6 @@
   to {
     box-shadow: 0 0 25px rgba(0, 255, 0, 0.9);
   }
-}
-
-/* Modification des touches pour ressembler à des boutons */
-.morse-key {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.1s;
-  cursor: pointer;
-  outline: none;
-}
-
-.morse-key:active {
-  transform: scale(0.95);
-  background: rgba(255, 215, 0, 0.2);
-}
-
-.morse-key:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #ffd700;
-}
-
-.morse-key:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.delete-key {
-  background: rgba(255, 0, 0, 0.2);
-  border-color: rgba(255, 0, 0, 0.5);
-  grid-column: span 2; /* Prend plus de place */
-}
-
-.delete-key:hover {
-  background: rgba(255, 0, 0, 0.4);
-}
-
-.delete-key .morse-char {
-  color: #ff4d4d;
 }
 
 .success-message {

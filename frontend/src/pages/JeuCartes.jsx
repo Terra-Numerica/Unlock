@@ -577,6 +577,7 @@ function JeuCartes() {
         <ClavierMorse
           onClose={() => setShowMorseHelp(false)}
           onSuccess={handleMorseSuccess}
+          lang={currentLang}
         />
       )}
     </div>

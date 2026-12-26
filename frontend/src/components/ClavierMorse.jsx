@@ -41,7 +41,16 @@ const MORSE_CODE = {
   9: "----.",
 };
 
-const ClavierMorse = ({ onClose, onSuccess }) => {
+// Rows of the keyboard, like the typewriter of the language (AZERTY in French, QWERTY in English)
+const ROWS = {
+  fr: ["1234567890", "AZERTYUIOP", "QSDFGHJKLM", "WXCVBN"],
+  en: ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
+};
+
+// Morse code drawn with dots and dashes, shown when the key is hovered
+const drawCode = (code) => [...code].map((c) => (c === "." ? "•" : "–")).join(" ");
+
+const ClavierMorse = ({ onClose, onSuccess, lang = "fr" }) => {
   const [input, setInput] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -102,22 +111,26 @@ const ClavierMorse = ({ onClose, onSuccess }) => {
         )}
 
         <div className="morse-keyboard">
-          {Object.entries(MORSE_CODE).map(([char, code]) => (
-            <button
-              key={char}
-              className="morse-key"
-              onClick={() => handleKeyPress(char)}
-              disabled={isSuccess}
-            >
-              <span className="morse-char">{char}</span>
-              <span className="morse-code">{code}</span>
-            </button>
+          {(ROWS[lang] ?? ROWS.fr).map((row, r) => (
+            <div key={row} className={`morse-row morse-row--${r}`}>
+              {[...row].map((char) => (
+                <button
+                  key={char}
+                  className="morse-key"
+                  data-code={drawCode(MORSE_CODE[char])}
+                  onClick={() => handleKeyPress(char)}
+                  disabled={isSuccess}
+                >
+                  {char}
+                </button>
+              ))}
+              {r === 3 && (
+                <button className="morse-key morse-key--wide" onClick={handleBackspace} aria-label="Effacer">
+                  <span aria-hidden="true">⌫</span>
+                </button>
+              )}
+            </div>
           ))}
-
-          <button className="morse-key delete-key" onClick={handleBackspace}>
-            <span className="morse-char">⌫</span>
-            <span className="morse-code">EFFACER</span>
-          </button>
         </div>
       </div>
     </div>
