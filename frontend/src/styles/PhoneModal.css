@@ -9,20 +9,47 @@
 }
 
 .phone-container {
-  position: relative; /* anchors the close button */
-  background: #333;
-  padding: 46px 20px 20px; /* room for the close button above the hints */
-  border-radius: 20px;
-  border: 4px solid #555;
-  width: 280px;
-  box-shadow: 0 0 20px cyan;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Bar of tools above the handset */
+.phone-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.phone-bar-gap { flex: 1; }
+.phone-bar .modal-close { position: static; }
+
+/* ---- the handset: a schematic first-generation mobile (drawn after a photo, without brand or model) ---- */
+.mobile {
+  position: relative;
+  width: 260px;
+  height: 638px;
+  filter: drop-shadow(0 0 22px rgba(0, 212, 255, 0.35));
+}
+
+.mobile-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .phone-screen {
+  position: absolute;
+  left: 34px;
+  top: 168px;
+  width: 192px;
+  height: 112px;
+  box-sizing: border-box;
   background: #9cad7d;
-  height: 80px;
-  margin-bottom: 20px;
-  border: 4px inset #444;
+  border: 6px solid #0f1426;
+  border-radius: 6px;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -32,38 +59,72 @@
   color: #222;
 }
 
+/* controls laid over the drawing */
 .phone-keypad {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.phone-keypad button { pointer-events: auto; cursor: pointer; }
+
+/* silver keys: clear (left) and validation (right) under the screen, then the twelve keys of the keypad */
+.phone-keypad .btn-clear,
+.phone-keypad .btn-ok,
+.phone-keys .key {
+  box-sizing: border-box;
+  border: 1px solid #8e97aa;
+  background: linear-gradient(#fafbfd, #b5bdcc);
+  box-shadow: 0 2px 0 #7b8599, 0 3px 6px rgba(0, 0, 0, 0.4);
+  color: #1b2433;
+  transition: transform 0.08s ease, border-color 0.15s ease;
 }
 
-.phone-keypad button {
-  background: #222;
-  color: white;
-  border: 1px solid #444;
-  padding: 10px;
-  border-radius: 5px;
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-}
-
-.num {
-  font-size: 1.2rem;
+.phone-keypad .btn-clear,
+.phone-keypad .btn-ok {
+  position: absolute;
+  top: 294px;
+  width: 64px;
+  height: 40px;
+  padding: 0;
+  border-radius: 20px;
+  font-size: 1.25rem;
   font-weight: bold;
 }
-.letters {
-  font-size: 0.7rem;
-  color: #888;
+.phone-keypad .btn-clear { left: 30px; }
+.phone-keypad .btn-ok { right: 30px; font-size: 1.1rem; letter-spacing: 1px; }
+
+.phone-keys {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 392px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px 8px;
 }
 
-.btn-ok {
-  background: darkgreen !important;
-  grid-column: span 1;
+.phone-keys .key {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 6px;
+  border-radius: 50%;
 }
-.btn-clear {
-  background: darkred !important;
+.phone-keypad button:hover { border-color: var(--color-accent, #00d4ff); }
+.phone-keypad button:active { transform: translateY(2px); box-shadow: 0 0 0 #7b8599, 0 1px 2px rgba(0, 0, 0, 0.4); }
+.key--dummy { cursor: default; }
+
+.num {
+  font-size: 1.15rem;
+  font-weight: bold;
+  line-height: 1;
+}
+.letters {
+  font-size: 0.65rem;
+  color: #4a5468;
+  line-height: 1;
 }
 
 .cursor-letter {
@@ -90,7 +151,7 @@
 }
 /* Note for the players of the English version (the answer is a French word) */
 .phone-note {
-  margin: -8px 0 16px;
+  margin: 0;
   padding: 8px 10px;
   font-size: 0.8rem;
   line-height: 1.35;
@@ -103,8 +164,6 @@
 
 /* Tool buttons of the top bar (same look as the close button of the other windows) */
 .phone-tool {
-  position: absolute;
-  top: 10px;
   width: 28px;
   height: 28px;
   padding: 0;
@@ -117,12 +176,10 @@
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   cursor: pointer;
-  z-index: 3001;
   transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.phone-replay { left: 10px; }
-.phone-info { right: 46px; font: italic 700 1.1rem/1 Georgia, serif; }
+.phone-info { font: italic 700 1.1rem/1 Georgia, serif; }
 .phone-tool .sound-icon { width: 16px; height: 16px; }
 
 .phone-tool:hover,
@@ -136,7 +193,7 @@
 
 /* Complementary information: amber, like the help blocks of the tools */
 .phone-help {
-  margin: 0 0 16px;
+  margin: 0;
   padding: 10px 12px;
   border-left: 3px solid var(--color-warning, #ff9800);
   border-radius: 6px;
@@ -146,3 +203,7 @@
   line-height: 1.45;
   text-wrap: balance;
 }
+
+/* Short windows: the handset shrinks instead of overflowing */
+@media (max-height: 820px) { .phone-container { zoom: 0.86; } }
+@media (max-height: 700px) { .phone-container { zoom: 0.7; } }
