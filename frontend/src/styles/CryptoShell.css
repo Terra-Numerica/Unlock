@@ -437,7 +437,8 @@
   outline: none;
 }
 
-.crypto-panel > h1 {
+.crypto-panel > h1,
+.crypto-title-row {
   padding-right: 44px;          /* room for the close box */
 }
 
@@ -452,6 +453,97 @@
   color: #00d4ff;
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+.crypto-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.9rem;
+}
+
+.crypto-title-row h1 {
+  margin: 0;
+}
+
+/* round "i" button, as the information button of the home page */
+.crypto-info-btn {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #00d4ff;
+  background: transparent;
+  color: #00d4ff;
+  font: italic 700 1rem/1 Georgia, serif;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.crypto-info-btn:hover,
+.crypto-info-btn:focus-visible,
+.crypto-info-btn[aria-expanded="true"] {
+  background: rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  outline: none;
+}
+
+.crypto-help {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid #00d4ff;
+  border-radius: 6px;
+  background: rgba(0, 212, 255, 0.08);
+  color: #d6e3ea;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.crypto-help p,
+.crypto-help ol {
+  margin: 0 0 0.6rem;
+}
+
+.crypto-help ol {
+  padding-left: 1.3rem;
+}
+
+.crypto-help > :last-child {
+  margin-bottom: 0;
+}
+
+/* the three rotors and the reflector in a 2 x 2 grid */
+.crypto-enigma-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+}
+
+.crypto-enigma-grid .crypto-form-row {
+  min-width: 0;
+}
+
+.crypto-enigma-grid select,
+.crypto-enigma-grid input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.crypto-inline {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.crypto-inline input {
+  flex: 1;
+  min-width: 0;
+}
+
+.crypto-inline .crypto-btn {
+  margin: 0;
+  white-space: nowrap;
 }
 
 .crypto-form-row {
@@ -525,11 +617,22 @@
 }
 
 .crypto-result-block {
-  margin-top: 1.25rem;
-  padding: 1rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.8rem 0.6rem;
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* small label above the value, which keeps the block short */
+.crypto-result-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: #9fb0bd;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .crypto-result-block code {
@@ -537,7 +640,7 @@
   white-space: pre-wrap;
   word-break: break-word;
   font-family: ui-monospace, "Cascadia Code", monospace;
-  font-size: 0.88rem;
+  font-size: 1rem;
   color: #c5e8df;
 }
 
@@ -657,7 +760,17 @@
   margin: 0;
 }
 
-/* fixed value: same look as the other fields, without the text cursor */
-.crypto-form-row input[readonly] {
+/* fixed value (reflector, user name): flat, dashed and muted, with a padlock, so that it clearly cannot be changed */
+.crypto-form-row input[readonly],
+.crypto-form-row input[readonly]:focus {
+  padding-right: 2.4rem;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.03);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fb0bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 15px;
+  box-shadow: none;
+  color: #9fb8c4;
   cursor: default;
 }
