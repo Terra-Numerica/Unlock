@@ -27,25 +27,17 @@ export const fr = {
   rulesBtn: "Règles du jeu",
   rulesTitle: "Règles de la Mission",
   rulesContent: [
-    "Le but principal du jeu est de résoudre une série d’énigmes afin de progresser dans l’aventure",
-
-    "Chaque énigme résolue permet d’obtenir de nouveaux indices menant à l’objectif final qui est la récupération de la fameuse copie d’examen",
-
-    "Le jeu peut se jouer en mode solo ou en mode multijoueur",
-    "En mode multijoueur, une équipe peut être composée de n joueurs maximum",
-
+    "Votre mission : récupérer la fameuse copie d’examen en résolvant une série d’énigmes. Chaque énigme résolue vous donne de nouveaux indices qui vous rapprochent de l’objectif final.",
+    "Le jeu se joue seul (mode solo) ou en équipe (mode multijoueur).",
+    "En mode multijoueur, une salle correspond à une équipe : tous les joueurs de la salle coopèrent, avec le même plateau de cartes et le même chronomètre, pour atteindre ensemble l’objectif. Il n’y a pas d’adversaire : le seul ennemi, c’est le temps.",
+    "Déroulement type : un joueur crée la salle (de 2 à 7 joueurs) et communique le code aux autres ; chacun rejoint la salle avec son pseudo et se déclare prêt ; le créateur lance alors la partie pour toute l’équipe.",
+    "Pendant la partie, ce que fait un joueur (cartes retournées, retirées ou découvertes) est visible par toute l’équipe, et une carte malus pénalise tout le monde. Répartissez-vous les cartes et les énigmes, et partagez vos découvertes à voix haute.",
     "Chaque partie dure au maximum 60 minutes.",
-    "Des indices sont disponibles sur les cartes.",
-
-    "Les joueurs disposent de plusieurs éléments pour avancer dans le jeu, notamment des cartes",
-    "Faites attention aux cartes malus car elles entraînent directement des pénalités importantes, comme une perte de temps d’au moins 5 minutes par carte malus piochée",
-
-    "Les énigmes sont variées et font appel à de nombreux systèmes de décodage tels que : le code Morse, le chiffrement de César, la machine Enigma, le SHA-256, et bien d’autres",
-
-    "La rapidité est un atout important, mais prendre le temps d’analyser les indices peut parfois faciliter la résolution d’une série d’énigmes",
-
-    "Pour gagner la partie, les joueurs doivent résoudre toutes les énigmes avant la fin du temps imparti et mettre la main sur la copie d’examen",
-
+    "Les cartes sont votre principal outil : observez-les, cliquez sur les numéros repérés pour en découvrir de nouvelles, et cherchez les indices qu’elles contiennent.",
+    "Faites attention aux cartes malus : chacune entraîne une pénalité importante, avec une perte de temps d’au moins 5 minutes.",
+    "Les énigmes sont variées et font appel à de nombreux systèmes de décodage tels que : le code Morse, le chiffrement de César, la machine Enigma, le SHA-256, et bien d’autres.",
+    "La rapidité est un atout important, mais prendre le temps d’analyser les indices peut parfois faciliter la résolution d’une série d’énigmes.",
+    "Pour gagner, les joueurs (ou l’équipe) doivent résoudre toutes les énigmes avant la fin du temps imparti et mettre la main sur la copie d’examen.",
     "Bonne chance à vous, chers détectives !!!"
   ],
   close: "Fermer",

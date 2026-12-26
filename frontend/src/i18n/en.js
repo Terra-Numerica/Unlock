@@ -27,24 +27,18 @@ export const en = {
   rulesBtn: "Game Rules",
   rulesTitle: "Mission Rules",
 rulesContent: [
-    "Each puzzle solved allows players to obtain new clues leading to the final objective which is to recover the famous exam paper",
-
-    "The game can be played in solo mode or in multiplayer mode",
-    "In multiplayer mode, a team can be composed of up to n players",
-
+    "Your mission: recover the famous exam paper by solving a series of puzzles. Each puzzle you solve gives you new clues that bring you closer to the final goal.",
+    "The game is played alone (solo mode) or as a team (multiplayer mode).",
+    "In multiplayer mode, a room is a team: all the players in the room cooperate, with the same board of cards and the same timer, to reach the goal together. There is no opponent: your only enemy is time.",
+    "Typical flow: one player creates the room (2 to 7 players) and gives the code to the others; everyone joins the room with their nickname and declares themselves ready; the creator then starts the game for the whole team.",
+    "During the game, what one player does (cards flipped, removed or discovered) is visible to the whole team, and a penalty card penalizes everyone. Split the cards and puzzles between you, and share your discoveries out loud.",
     "Each game lasts a maximum of 60 minutes.",
-    "Clues are available on the cards.",
-
-    "Players have several elements to help them progress in the game, including cards",
-    "Be careful with penalty cards, as they directly cause significant penalties, such as a loss of at least 5 minutes per penalty card drawn",
-
-    "The puzzles are varied and involve many decoding systems such as: Morse code, Caesar cipher, the Enigma machine, SHA-256, and many others",
-
-    "Speed is an important asset, but taking the time to analyze clues can sometimes make it easier to solve a series of puzzles",
-
-    "To win the game, players must solve all the puzzles before the allotted time runs out and get their hands on the exam paper",
-
-    "Good luck to you, dear detectives !!!"
+    "Cards are your main tool: examine them, click the numbers you spot to discover new ones, and look for the clues they contain.",
+    "Be careful with penalty cards: each one causes a significant penalty, a loss of at least 5 minutes.",
+    "The puzzles are varied and involve many decoding systems such as: Morse code, Caesar cipher, the Enigma machine, SHA-256, and many others.",
+    "Speed is an important asset, but taking the time to analyze clues can sometimes make it easier to solve a series of puzzles.",
+    "To win, players (or the team) must solve all the puzzles before the allotted time runs out and get their hands on the exam paper.",
+    "Good luck, dear detectives !!!"
   ],
   close: "Close",
   phrases: [
