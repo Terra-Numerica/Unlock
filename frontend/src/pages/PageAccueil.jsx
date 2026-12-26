@@ -237,9 +237,11 @@ const PageAccueil = () => {
           </div>
 
         <h2 className="web-version-title">{t.webVersion}</h2>
-        <div className="typewriter-box">
-          <span className="typewriter-text">{text}</span>
-          <span className="cursor">|</span>
+        <div className="typewriter-box" aria-hidden="true">
+          <div className="crt-screen">
+            <span className="typewriter-text">{text}</span>
+            <span className="cursor"></span>
+          </div>
         </div>
         <div className="content-box">
           <h1 className="mission-title">{t.missionTitle}</h1>
