@@ -513,7 +513,7 @@ function JeuCartes() {
       <div className="game-toasts">
         {busyTeammates.map((p) => (
           <Toast key={p.pseudo}>
-            {p.pseudo} · {t.team.tools[p.tool]}
+            {p.pseudo} {t.team.tools[p.tool]}
           </Toast>
         ))}
         <CustomAlert
