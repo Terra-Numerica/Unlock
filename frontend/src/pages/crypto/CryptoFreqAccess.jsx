@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FREQ_MDP, CRYPTO_FREQ_SESSION_KEY } from "../../crypto/cryptoConstants";
 
 export default function CryptoFreqAccess() {
@@ -19,6 +19,9 @@ export default function CryptoFreqAccess() {
 
   return (
     <div className="crypto-panel crypto-panel--narrow">
+      <Link to="/crypto" className="crypto-close" aria-label="Fermer" title="Fermer">
+        ×
+      </Link>
       <h1>Analyse fréquentielle</h1>
       <form onSubmit={submit}>
         {/* fixed: the user name is only there for the look, it is not checked */}

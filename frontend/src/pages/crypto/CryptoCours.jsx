@@ -5,8 +5,8 @@ export default function CryptoCours() {
   return (
     <div className="crypto-panel crypto-panel--narrow">
       <h1>cours_crypto.txt</h1>
-      <Link to="/crypto" className="crypto-btn" style={{ textDecoration: "none", display: "inline-block", marginBottom: "1rem" }}>
-        ← Retour
+      <Link to="/crypto" className="crypto-close" aria-label="Fermer" title="Fermer">
+        ×
       </Link>
       <div className="crypto-form-row">
         <label>Contenu</label>

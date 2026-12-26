@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   TEXTE_ORIGINAL,
   changeLettre,
@@ -41,6 +41,9 @@ export default function CryptoAnalyseFreq() {
 
   return (
     <div className="crypto-panel">
+      <Link to="/crypto" className="crypto-close" aria-label="Fermer" title="Fermer">
+        ×
+      </Link>
       <h1>Outil d’analyse fréquentielle</h1>
       <p className="crypto-muted">
         Échangez des lettres dans le texte courant ; les pourcentages utilisent

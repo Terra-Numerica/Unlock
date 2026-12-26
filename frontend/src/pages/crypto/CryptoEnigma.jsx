@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ROTOR_OPTIONS, DEFAULT_REFLECTOR } from "./enigmaOptions";
 import { apiUrl } from "../../utils/paths";
 
@@ -57,6 +58,9 @@ export default function CryptoEnigma() {
 
   return (
     <div className="crypto-panel crypto-panel--narrow">
+      <Link to="/crypto" className="crypto-close" aria-label="Fermer" title="Fermer">
+        ×
+      </Link>
       <h1>Machine Enigma</h1>
       <p className="crypto-muted">
         Trois rotors de 26 lettres distinctes chacun, réflecteur fixe, puis

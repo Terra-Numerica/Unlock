@@ -1,9 +1,25 @@
+import { useEffect, useState } from "react";
 import { Outlet, NavLink, Link, useLocation } from "react-router-dom";
 import bgImage from "../../assets/background.png";
 import logoTerra from "../../assets/logo-terraNumerica.png";
 import keyboardImg from "../../assets/laptop-keyboard.svg";
 import { FREQ_MDP } from "../../crypto/cryptoConstants";
+import CryptoIcon from "./CryptoIcon";
+import { CRYPTO_ITEMS } from "./cryptoItems";
 import "../../styles/CryptoShell.css";
+
+const clockText = () =>
+  new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+// Clock of the task bar
+function Clock() {
+  const [text, setText] = useState(clockText);
+  useEffect(() => {
+    const id = setInterval(() => setText(clockText()), 15000);
+    return () => clearInterval(id);
+  }, []);
+  return <span className="crypto-clock">{text}</span>;
+}
 
 // The professor's computer: the pages of the tools are displayed inside the screen of a laptop.
 // A post-it stuck on the frame gives the password of the login screen of the frequency analysis.
@@ -34,16 +50,24 @@ export default function CryptoLayout() {
                 <span className="crypto-cursor" />
               </span>
             </div>
-            <nav className="crypto-nav" aria-label="Outils de cryptographie">
-              <NavLink to="/crypto" end>
-                Accueil
-              </NavLink>
-              <NavLink to="/crypto/enigma">Enigma</NavLink>
-              <NavLink to="/crypto/frequences">Analyse fréquentielle</NavLink>
-            </nav>
             <main className="crypto-main">
               <Outlet />
             </main>
+            <nav className="crypto-taskbar" aria-label="Barre des tâches">
+              <NavLink to="/crypto" end aria-label="Bureau" title="Bureau">
+                <CryptoIcon className="crypto-task-icon">
+                  <path d="M3 11l9-8 9 8" />
+                  <path d="M5 10v10h5v-6h4v6h5V10" />
+                </CryptoIcon>
+              </NavLink>
+              <span className="crypto-task-separator" aria-hidden="true" />
+              {CRYPTO_ITEMS.map(({ to, label, icon }) => (
+                <NavLink key={to} to={to} aria-label={label} title={label}>
+                  <CryptoIcon className="crypto-task-icon">{icon}</CryptoIcon>
+                </NavLink>
+              ))}
+              <Clock />
+            </nav>
           </div>
           {pathname === "/crypto/frequences" && (
             <div className="crypto-postit" role="note">
