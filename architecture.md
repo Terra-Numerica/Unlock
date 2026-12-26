@@ -83,12 +83,12 @@ Il est développé avec **React** et **Vite**, afin de proposer une interface mo
 Le dossier `src` contient le code source du frontend, organisé ainsi :
 - `pages/` — pages principales (`PageAccueil`, `JeuCartes`, `Victoire`, module `/crypto`)
 - `components/` — composants réutilisables (`Chronometre`, `PhoneModal`, `MultiplayerRoom`, etc.)
-- `components/game/` — composants extraits du jeu (modales, en-tête, `GameCard`, etc.)
+- `components/game/` — composants du jeu (`GameBoard`, `Card`, `MalusCard`, marqueurs, modales, en-tête, etc.)
 - `hooks/` — hooks partagés (`useCardRegistry`, `useCustomAlert`, `useGameAudio`, …)
 - `utils/` — utilitaires (`cardImages`, `cardLocks`, `time`)
 - `data/` — données de jeu (`hintsData`)
 - `constants/` — constantes (`game.js`)
-- `game/` — logique cartes (`cardRegistry`, flip handlers)
+- `game/` — logique des cartes (registre et règles de retrait, métadonnées lues dans `assets-src/cards/cards.yml`, ordre et disposition du plateau, contexte de jeu) ; voir `docs/maintenance-jeu.md`
 - `styles/` — CSS (dont `tokens.css` pour variables partagées)
 - `i18n/` — traductions FR/EN
 - `socket.js` — client Socket.IO singleton
@@ -133,24 +133,11 @@ L’ancienne application Django « decryptage » a été **fusionnée** dans le 
 
 Cela supprime le besoin d’un second port HTTP (ex. 8000) pour le joueur.
 
-## 5. Initialisation de la base de données MySQL
-
-### 5.1 Dossier `mysql-init`
-
-Le dossier `mysql-init` contient les scripts nécessaires au **lancement et à l’initialisation de la base de données MySQL** utilisée par certains services du projet.
-
-Ces scripts permettent :
-- la création automatique des bases,
-- l’initialisation des schémas,
-- la préparation de l’environnement de données au démarrage.
-
----
-
-## 6. Interactions entre les différentes composantes
+## 5. Interactions entre les différentes composantes
 
 L’architecture modulaire du projet repose non seulement sur la séparation des composants, mais également sur leur **communication fluide et coordonnée**. Voici comment les différentes parties interagissent :
 
-### 6.1 Frontend ↔ Backend
+### 5.1 Frontend ↔ Backend
 
 - Le **frontend** communique avec le **backend** via :
   - des **requêtes HTTP** (API REST) pour récupérer ou mettre à jour des données de jeu,
@@ -160,7 +147,7 @@ L’architecture modulaire du projet repose non seulement sur la séparation des
   - met à jour l’état du jeu dans SQLite,
   - notifie tous les autres joueurs connectés via WebSockets.
 
-### 6.2 Backend ↔ Base de données
+### 5.2 Backend ↔ Base de données
 
 - Le **backend** est le seul point d’accès direct à la base de données SQLite.
 - Il gère :
@@ -169,11 +156,11 @@ L’architecture modulaire du projet repose non seulement sur la séparation des
   - la récupération d’informations pour le frontend.
 - Cette centralisation garantit la **cohérence des données** et la **sécurité** des informations.
 
-### 6.3 Backend ↔ Outils crypto intégrés
+### 5.3 Backend ↔ Outils crypto intégrés
 
 - La logique **Enigma** est exposée par le backend via `POST /api/crypto/enigma` ; le frontend `/crypto/enigma` appelle cette route (servi par le même serveur Node en production, via le proxy Vite en développement).
 
-### 6.4 Frontend ↔ Outils crypto
+### 5.4 Frontend ↔ Outils crypto
 
 - Les pages sous `/crypto` sont des composants React ; l’analyse fréquentielle s’exécute entièrement côté client avec les mêmes règles que l’ancien module.
 - Le joueur n’a plus besoin de changer de port ou d’URL externe pour l’« ordinateur du professeur ».
@@ -184,7 +171,7 @@ Cette organisation permet de visualiser clairement **comment chaque composant co
 
 ---
 
-## 7. Conclusion
+## 6. Conclusion
 
 L’architecture du projet repose sur une séparation claire des responsabilités entre :
 - le backend (logique, multijoueur, API),

@@ -3,8 +3,7 @@
 Ce document s'adresse aux personnes qui reprennent le code. Il décrit la
 page de jeu (le « bureau » de cartes) et indique **où intervenir** selon ce
 que l'on veut modifier. Il ne remplace pas `architecture.md` (vue d'ensemble
-des services, en partie historique : les passages sur MySQL ne
-sont plus d'actualité) ni `deploy/README.md` (déploiement).
+des services) ni `deploy/README.md` (déploiement).
 
 Les chemins sont relatifs à `frontend/src/` sauf mention contraire.
 
