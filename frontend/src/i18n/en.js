@@ -43,7 +43,7 @@ export const en = {
     "The game is played alone (solo mode) or as a team (multiplayer mode).",
     "In multiplayer mode, a room is a team: all the players in the room cooperate, with the same board of cards and the same timer, to reach the goal together. There is no opponent: your only enemy is time.",
     "Typical flow: one player creates the room (2 to 7 players) and gives the code to the others; everyone joins the room with their nickname and declares themselves ready; the creator then starts the game for the whole team.",
-    "During the game, what one player does (cards flipped, removed or discovered) is visible to the whole team, and a penalty card penalizes everyone. Split the cards and puzzles between you, and share your discoveries out loud.",
+    "During the game, what one player does (cards flipped, removed or discovered) is visible to the whole team, and a penalty card penalizes everyone. Split the cards and puzzles between you, and share your discoveries out loud. A disconnected player can come back by reloading the page: they get the team’s board back. When you win, the team takes a single line of the leaderboard.",
     "Each game lasts a maximum of 60 minutes.",
     "Cards are your main tool: examine them, click the numbers you spot to discover new ones, and look for the clues they contain.",
     "Be careful with penalty cards: each one causes a significant penalty, a loss of at least 5 minutes.",
