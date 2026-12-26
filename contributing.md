@@ -297,6 +297,23 @@ make run    # http://localhost:3001
 - Un seul serveur Node (API + frontend statique) : Clever Cloud ou serveur interne
   (lighttpd + systemd), voir [deploy/README.md](deploy/README.md)
 
+## Numéro de version
+
+Le numéro de version du projet est celui du `package.json` **racine** (par exemple `1.0.0`). Les
+`package.json` de `backend/` et `frontend/` en sont une copie, tenue à jour par le script
+`scripts/sync-version.mjs` : on ne les modifie pas à la main. Le numéro apparaît dans le coin inférieur
+droit de l'accueil et dans la bulle d'information (« i »).
+
+Pour publier une version, depuis `main`, arbre de travail propre (les fichiers non suivis sont ignorés) :
+
+```bash
+npm version patch        # ou minor, ou major : 1.0.0 -> 1.0.1 / 1.1.0 / 2.0.0
+git push --follow-tags   # publie le commit de version et le tag vX.Y.Z
+```
+
+`npm version` met à jour les trois `package.json` (et leurs `package-lock.json`), crée le commit
+« 1.0.1 » et le tag annoté `v1.0.1`. Pour personnaliser le message : `npm version minor -m "Release %s : …"`.
+
 ## Bonnes pratiques Git
 
 ### Commits fréquents
