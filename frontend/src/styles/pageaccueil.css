@@ -20,13 +20,16 @@ body, html {
     background-repeat: no-repeat;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;   /* the wrapper centres itself (auto margins) when there is room */
     align-items: center;
     color: white;
+    overflow-y: auto;              /* a short window scrolls instead of pushing the title under the header */
+    box-sizing: border-box;
+    padding: 90px 0 24px;
 }
 
 .overlay {
-    position: absolute;
+    position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
     background: radial-gradient(circle, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 90%);
@@ -250,7 +253,7 @@ body, html {
     align-items: center;
     width: 100%;
     max-width: 800px;
-    margin-top: 0;
+    margin: auto 0;
 }
 
 .chrono-badge {
