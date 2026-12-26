@@ -31,12 +31,13 @@ describe("lobby", () => {
     expect(store.join(room.code, "Sam").error).toBe("room-full");
   });
 
-  it("starts only when the host asks, with everybody ready and at least two players", () => {
+  it("starts only when the host asks, once another player is ready (the others may be missing or late)", () => {
     const store = createRoomStore();
-    const { room, player: host } = store.create("Ana", 3);
-    expect(store.start(room.code, host.id).error).toBe("not-ready");
+    const { room, player: host } = store.create("Ana", 4);
+    expect(store.start(room.code, host.id).error).toBe("nobody-ready");
     const { player: guest } = store.join(room.code, "Leo");
-    expect(store.start(room.code, host.id).error).toBe("not-ready");
+    store.join(room.code, "Mia");
+    expect(store.start(room.code, host.id).error).toBe("nobody-ready");
     store.toggleReady(room.code, guest.id);
     expect(store.start(room.code, guest.id).error).toBe("not-host");
     expect(store.start(room.code, host.id).room.status).toBe("playing");

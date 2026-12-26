@@ -151,7 +151,10 @@ function createRoomStore() {
       if (!player) return { error: "unknown-room" };
       if (!player.isHost) return { error: "not-host" };
       if (room.status !== "lobby") return { error: "already-started" };
-      if (room.players.length < MIN_PLAYERS || !room.players.every((p) => p.ready)) return { error: "not-ready" };
+      // One other player at least must be ready; the others may be missing or late, the host decides
+      if (room.players.length < MIN_PLAYERS || !room.players.some((p) => !p.isHost && p.ready)) {
+        return { error: "nobody-ready" };
+      }
       room.status = "playing";
       room.timeLeft = GAME_TIME_SECONDS;
       return { room };

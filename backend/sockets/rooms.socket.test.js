@@ -46,7 +46,8 @@ describe("cooperative room, with sockets", () => {
     expect(created.ok).toBe(true);
     const joined = await ask(leo, "join-room", { roomCode: created.roomCode.toLowerCase(), pseudo: "Leo" });
     expect(joined.ok).toBe(true);
-    expect((await ask(ana, "start-game")).error).toBe("not-ready");
+
+    expect((await ask(ana, "start-game")).error).toBe("nobody-ready");
     leo.emit("toggle-ready");
     await wait(50);
 
