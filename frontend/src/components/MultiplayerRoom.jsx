@@ -5,6 +5,31 @@ import { en } from "../i18n/en";
 import { saveRoomSession, clearRoomSession } from "../multiplayer/roomSession";
 import "../styles/MultiplayerRoom.css";
 
+// Line icons of the buttons of the waiting room (same style as the other icons of the game)
+const ICONS = {
+  check: <path d="M4 12.5l5 5L20 6.5" />,
+  cross: <path d="M6 6l12 12M18 6L6 18" />,
+  play: <path d="M7 4.5v15l12-7.5z" />,
+  exit: <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />,
+};
+
+function RoomIcon({ name }) {
+  return (
+    <svg
+      className="room-btn-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {ICONS[name]}
+    </svg>
+  );
+}
+
 const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
   const [maxPlayers, setMaxPlayers] = useState(3);
   const [roomCode, setRoomCode] = useState("");
@@ -198,15 +223,18 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
               <div className="section-footer section-footer--actions">
                 {!isHost && (
                   <button onClick={toggleReady} className="ready-btn">
+                    <RoomIcon name={me?.ready ? "cross" : "check"} />
                     {me?.ready ? text.notReady : text.ready}
                   </button>
                 )}
                 {isHost && (
                   <button onClick={handleStartGame} className="start-btn" disabled={!someoneReady}>
+                    <RoomIcon name="play" />
                     {text.start}
                   </button>
                 )}
                 <button onClick={handleLeave} className="leave-btn">
+                  <RoomIcon name="exit" />
                   {text.leave}
                 </button>
               </div>

@@ -348,6 +348,13 @@
 .section-footer .input-hint {
   margin: 0;
   text-align: center;
+  text-wrap: balance; /* two lines of the same length, not a word alone on the second */
+}
+
+.room-btn-icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
 }
 
 .section-footer--actions {
@@ -358,6 +365,10 @@
 .ready-btn,
 .start-btn,
 .leave-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-width: 9rem;
   padding: 12px 24px;
   background: rgba(0, 212, 255, 0.18);
