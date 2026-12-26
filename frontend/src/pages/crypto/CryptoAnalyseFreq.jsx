@@ -1,27 +1,19 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import CryptoIcon from "./CryptoIcon";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   TEXTE_ORIGINAL,
   changeLettre,
   calculerFrequences,
   sortedRefFrequencies,
 } from "../../crypto/cryptoConstants";
-import { CRYPTO_FREQ_SESSION_KEY } from "../../crypto/cryptoConstants";
 
 export default function CryptoAnalyseFreq() {
-  const navigate = useNavigate();
   const [texte, setTexte] = useState(TEXTE_ORIGINAL);
   const [letter, setLetter] = useState("");
   const [replacement, setReplacement] = useState("");
   const [showHelp, setShowHelp] = useState(false);
   const helpId = useId();
-
-  useEffect(() => {
-    if (sessionStorage.getItem(CRYPTO_FREQ_SESSION_KEY) !== "1") {
-      navigate("/crypto/frequences", { replace: true });
-    }
-  }, [navigate]);
 
   const freqCalc = useMemo(() => calculerFrequences(texte), [texte]);
   const freqRef = useMemo(() => sortedRefFrequencies(), []);

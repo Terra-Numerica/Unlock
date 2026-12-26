@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Outlet, NavLink, Link, useLocation, useNavigate } from "react-router-dom";
+import { Outlet, NavLink, Link, useNavigate } from "react-router-dom";
 import bgImage from "../../assets/background.png";
 import logoTerra from "../../assets/logo-terraNumerica.png";
 import keyboardFr from "../../assets/laptop-keyboard.svg";
 import keyboardEn from "../../assets/laptop-keyboard-en.svg";
 import { readCryptoLanguage } from "../../utils/cryptoLang";
-import { FREQ_MDP } from "../../crypto/cryptoConstants";
+import { CRYPTO_PASSWORD, CRYPTO_UNLOCK_KEY } from "../../crypto/cryptoConstants";
+import CryptoLock from "./CryptoLock";
 import CryptoIcon from "./CryptoIcon";
 import { CRYPTO_ITEMS } from "./cryptoItems";
 import "../../styles/CryptoShell.css";
@@ -36,6 +37,7 @@ function usePowerOff() {
   const powerOff = () => {
     if (off) return;
     setOff(true);
+    sessionStorage.removeItem(CRYPTO_UNLOCK_KEY); // the next start asks for the password again
     timers.current.push(
       setTimeout(() => {
         window.close();
@@ -47,10 +49,10 @@ function usePowerOff() {
 }
 
 // The professor's computer: the pages of the tools are displayed inside the screen of a laptop.
-// A post-it stuck on the frame gives the password of the login screen of the frequency analysis.
+// The computer is locked at start: a post-it stuck on the frame gives the password of the session.
 export default function CryptoLayout() {
-  const { pathname } = useLocation();
   const [off, powerOff] = usePowerOff();
+  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(CRYPTO_UNLOCK_KEY) === "1");
   // AZERTY keyboard for the French version, QWERTY for the English one
   const [keyboardImg] = useState(() => (readCryptoLanguage() === "en" ? keyboardEn : keyboardFr));
   return (
@@ -68,29 +70,31 @@ export default function CryptoLayout() {
           <span className="laptop-camera" aria-hidden="true" />
           <div className="laptop-screen">
             <main className="crypto-main">
-              <Outlet />
+              {unlocked ? <Outlet /> : <CryptoLock onUnlock={() => setUnlocked(true)} />}
             </main>
-            <nav className="crypto-taskbar" aria-label="Barre des tâches">
-              <NavLink to="/crypto" end aria-label="Bureau" title="Bureau">
-                <CryptoIcon className="crypto-task-icon">
-                  <path d="M3 11l9-8 9 8" />
-                  <path d="M5 10v10h5v-6h4v6h5V10" />
-                </CryptoIcon>
-              </NavLink>
-              <span className="crypto-task-separator" aria-hidden="true" />
-              {CRYPTO_ITEMS.map(({ to, label, icon }) => (
-                <NavLink key={to} to={to} aria-label={label} title={label}>
-                  <CryptoIcon className="crypto-task-icon">{icon}</CryptoIcon>
+            {unlocked && (
+              <nav className="crypto-taskbar" aria-label="Barre des tâches">
+                <NavLink to="/crypto" end aria-label="Bureau" title="Bureau">
+                  <CryptoIcon className="crypto-task-icon">
+                    <path d="M3 11l9-8 9 8" />
+                    <path d="M5 10v10h5v-6h4v6h5V10" />
+                  </CryptoIcon>
                 </NavLink>
-              ))}
-              <Clock />
-            </nav>
+                <span className="crypto-task-separator" aria-hidden="true" />
+                {CRYPTO_ITEMS.map(({ to, label, icon }) => (
+                  <NavLink key={to} to={to} aria-label={label} title={label}>
+                    <CryptoIcon className="crypto-task-icon">{icon}</CryptoIcon>
+                  </NavLink>
+                ))}
+                <Clock />
+              </nav>
+            )}
           </div>
           <div className="laptop-off" aria-hidden="true" />
-          {pathname === "/crypto/frequences" && (
+          {!unlocked && (
             <div className="crypto-postit" role="note">
               Mot de passe :
-              <strong>{FREQ_MDP}</strong>
+              <strong>{CRYPTO_PASSWORD}</strong>
             </div>
           )}
         </div>

@@ -2,10 +2,11 @@
 export const TEXTE_ORIGINAL =
   "\tInymh ! Rz d'zbyfb lya eyrfkz oyfa mhsa ymzj efdykzozdb nzsaaf y pzrhpzn bhsa kza ozaaytza csags'y k'zbylz efdykz. Ezkfrfbybfhda. Mhsa mhsa pzoydpzj lzsb zbnz gsf mhsa y pfb gsz mhsa pzmfzj bnhsmzn kz rhnnftz pz k'zqyozd pz pzoyfd. Zb ifzd r'zbyfb ohf. Zd zeezb, k'zqyozd zbyfb df lksa df ohfda gsz rz gsz mhsa mzdzj pz eyfnz. Afdrznza ezkfrfbybfhda ysq chszsna, mhsa ymzj phdr ybbzfdb ky dhbz oyqfoykz !";
 
-export const FREQ_MDP = "frequence";
+/** Mot de passe de l’ordinateur du professeur (écran verrouillé de /crypto). */
+export const CRYPTO_PASSWORD = "frequence";
 
-/** Accès sessionStorage à l’outil d’analyse fréquentielle */
-export const CRYPTO_FREQ_SESSION_KEY = "unlock_crypto_freq_ok";
+/** Clé sessionStorage : l’ordinateur a été déverrouillé dans cet onglet. */
+export const CRYPTO_UNLOCK_KEY = "unlock_crypto_ok";
 
 /** Référence français (%) triée par fréquence décroissante — logique Django. */
 const ALPHABET_REF = {

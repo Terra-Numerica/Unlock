@@ -5,7 +5,6 @@ import Victoire from "./pages/Victoire";
 import CryptoLayout from "./pages/crypto/CryptoLayout";
 import CryptoHome from "./pages/crypto/CryptoHome";
 import CryptoEnigma from "./pages/crypto/CryptoEnigma";
-import CryptoFreqAccess from "./pages/crypto/CryptoFreqAccess";
 import CryptoAnalyseFreq from "./pages/crypto/CryptoAnalyseFreq";
 import CryptoCours from "./pages/crypto/CryptoCours";
 
@@ -19,8 +18,7 @@ function App() {
       <Route path="/crypto" element={<CryptoLayout />}>
         <Route index element={<CryptoHome />} />
         <Route path="enigma" element={<CryptoEnigma />} />
-        <Route path="frequences" element={<CryptoFreqAccess />} />
-        <Route path="frequences/outil" element={<CryptoAnalyseFreq />} />
+        <Route path="frequences" element={<CryptoAnalyseFreq />} />
         <Route path="cours" element={<CryptoCours />} />
       </Route>
     </Routes>
