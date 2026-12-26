@@ -167,7 +167,7 @@ socket.on('event-name', (data) => {
 sae-s5-but3-escapegame/
 ├── backend/
 │   ├── server.js           # Serveur principal avec Socket.IO
-│   ├── database.sqlite     # Base de données SQLite
+│   ├── data/database.sqlite  # Base de données SQLite (créée au démarrage, non versionnée)
 │   ├── package.json        # Dépendances backend
 │   └── package-lock.json
 ├── frontend/
