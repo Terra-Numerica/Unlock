@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { Outlet, NavLink, Link, useLocation } from "react-router-dom";
 import bgImage from "../../assets/background.png";
 import logoTerra from "../../assets/logo-terraNumerica.png";
-import keyboardImg from "../../assets/laptop-keyboard.svg";
+import keyboardFr from "../../assets/laptop-keyboard.svg";
+import keyboardEn from "../../assets/laptop-keyboard-en.svg";
+import { readCryptoLanguage } from "../../utils/cryptoLang";
 import { FREQ_MDP } from "../../crypto/cryptoConstants";
 import CryptoIcon from "./CryptoIcon";
 import { CRYPTO_ITEMS } from "./cryptoItems";
@@ -25,6 +27,8 @@ function Clock() {
 // A post-it stuck on the frame gives the password of the login screen of the frequency analysis.
 export default function CryptoLayout() {
   const { pathname } = useLocation();
+  // AZERTY keyboard for the French version, QWERTY for the English one
+  const [keyboardImg] = useState(() => (readCryptoLanguage() === "en" ? keyboardEn : keyboardFr));
   return (
     <div className="crypto-shell" style={{ "--crypto-bg": `url(${bgImage})`, "--crypto-keys": `url(${keyboardImg})` }}>
       <header className="crypto-top-bar">

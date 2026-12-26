@@ -195,11 +195,11 @@ function JeuCartes() {
   useEffect(() => {
     if (isFlipped22) {
       const timer = setTimeout(() => {
-        window.open(`${window.location.origin}${publicUrl("/crypto")}`, "_blank");
+        window.open(`${window.location.origin}${publicUrl("/crypto")}?lang=${currentLang}`, "_blank");
       }, 1000);
       return () => clearTimeout(timer);
     }
-  }, [isFlipped22]);
+  }, [isFlipped22, currentLang]);
 
   const lock97 = getLockInfoForCard97(hasCard17, hasCard18, flipped(17), flipped(18));
   const lock56 = getLockInfoForCard56(hasCard74, hasCard71);
