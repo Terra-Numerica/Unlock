@@ -335,24 +335,11 @@ body, html {
     font-weight: bold;
 }
 
-.home-lead {
-    max-width: 720px;
-    padding: 0 16px;
-    box-sizing: border-box;
-    text-wrap: balance;
-    margin: 0 0 34px;
-    text-align: center;
-    line-height: 1.5;
-    font-size: 1.45rem;
-    color: #e6e6e6;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
-}
-
 /* Animated phrase: an old CRT monitor set into a control panel */
 .typewriter-box {
     --crt-green: #3dff7a;
     box-sizing: border-box;
-    width: min(560px, 92vw);
+    width: min(640px, 92vw);
     margin: 0 auto 32px;
     padding: 14px;
     border-radius: 14px;
@@ -371,10 +358,9 @@ body, html {
 
 .crt-screen {
     position: relative;
-    display: flex;
-    align-items: center;
-    height: 64px;
-    padding: 0 18px;
+    height: calc(var(--crt-lines, 5) * 1.5em + 32px);   /* fixed room for the lines, so the panel never changes size */
+    box-sizing: border-box;
+    padding: 16px 18px;
     overflow: hidden;
     border-radius: 12px;
     border: 3px solid #101114;           /* bezel */
@@ -384,11 +370,11 @@ body, html {
         inset 0 0 6px rgba(61, 255, 122, 0.25),
         0 1px 0 rgba(255, 255, 255, 0.15);
     font-family: var(--font-card-mono);
-    font-size: clamp(1.1rem, 4.4vw, 2rem);
+    font-size: clamp(1rem, 3.6vw, 1.4rem);
+    line-height: 1.5;
     font-weight: bold;
     color: var(--crt-green);
     text-shadow: 0 0 6px rgba(61, 255, 122, 0.8), 0 0 14px rgba(61, 255, 122, 0.4);
-    white-space: nowrap;
     animation: crt-flicker 6s infinite;
 }
 
@@ -403,8 +389,30 @@ body, html {
         repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
 }
 
-.typewriter-text::before {
+/* On a narrow screen the two long lines wrap onto a second line */
+@media (max-width: 640px) {
+    .typewriter-box { --crt-lines: 7; }
+}
+
+.crt-line {
+    padding-left: 2ch;        /* hanging indent: a wrapped line stays under the text, not under the prompt */
+    text-indent: -2ch;
+    word-break: break-word;
+}
+.crt-line::before {
     content: "> ";
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .cursor {

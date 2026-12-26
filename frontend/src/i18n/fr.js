@@ -21,7 +21,13 @@ export const fr = {
   },
   subtitle: "ESCAPE GAME VERSION WEB",
   missionTitle: "Mission cryptographie :\nrécupérer un cours",
-  lead: "Infiltrez le bureau. Décryptez les codes. Récupérez le support du cours que vous avez manqué.",
+  terminalLines: [
+    "Le professeur est parti, mais il revient dans 1 heure.",
+    "Infiltrez son bureau.",
+    "Décryptez les codes.",
+    "Récupérez le support du cours que vous avez manqué.",
+    "Le temps vous est compté...",
+  ],
   placeholder: "Votre pseudonyme...",
   pseudoHelp: "Lettres, chiffres, tiret ou espace, 15 maximum",
   pseudoRequired: "Veuillez saisir votre pseudonyme",
@@ -45,10 +51,6 @@ export const fr = {
     "Bonne chance à vous, chers détectives !!!"
   ],
   close: "Fermer",
-  phrases: [
-    "Le temps vous est compté",
-    "Le professeur est parti"
-  ],
   modes: {
     solo: "Mode solo",
     multi: "Mode multijoueur",

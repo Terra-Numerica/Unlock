@@ -4,6 +4,7 @@ import "../styles/pageaccueil.css";
 import bgImage from "../assets/background.png";
 import logoTerra from "../assets/logo-terraNumerica.png";
 import MultiplayerRoom from "../components/MultiplayerRoom";
+import CrtTerminal from "../components/CrtTerminal";
 import logoAudio from "../assets/audio.png";
 import musicFile from "../assets/audio/audioJeu.mp3";
 import { fr } from "../i18n/fr";
@@ -23,13 +24,9 @@ const PageAccueil = () => {
   const [language, setLanguage] = useState(localStorage.getItem("appLanguage") || "fr");
   const [showRules, setShowRules] = useState(false);
   const [showMultiplayerRoom, setShowMultiplayerRoom] = useState(false);
-  const [text, setText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
   const [isMuted, setIsMuted] = useState(localStorage.getItem("isMuted") === "true");
   const audioRef = useRef(globalAudio);
   const t = language === "fr" ? fr : en;
-  const [typingSpeed, setTypingSpeed] = useState(150);
   const [gameMode, setGameMode] = useState("solo");
   // The multiplayer mode is still under development: its switch is only enabled with ?multi in the URL
   const multiplayerEnabled = new URLSearchParams(location.search).has("multi");
@@ -83,28 +80,6 @@ const PageAccueil = () => {
       audioRef.current.play().catch(() => {});
     }
   }, [isMuted]);
-
-  useEffect(() => {
-    const handleType = () => {
-      const i = loopNum % t.phrases.length;
-      const fullText = t.phrases[i];
-      setText(
-        isDeleting
-          ? fullText.substring(0, text.length - 1)
-          : fullText.substring(0, text.length + 1),
-      );
-      setTypingSpeed(isDeleting ? 50 : 150);
-      if (!isDeleting && text === fullText) {
-        setTimeout(() => setIsDeleting(true), 1000);
-      } else if (isDeleting && text === "") {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-      }
-    };
-
-    const timer = setTimeout(handleType, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [text, isDeleting, loopNum, typingSpeed, t]);
 
   const handleStartGame = () => {
     if (!cleanPseudo) {
@@ -227,12 +202,9 @@ const PageAccueil = () => {
       <div className="main-content-wrapper">
         <h1 className="home-title">{t.missionTitle}</h1>
         <h2 className="home-subtitle">{t.subtitle}</h2>
-        <p className="home-lead">{t.lead}</p>
+        <p className="sr-only">{t.terminalLines.join(" ")}</p>
         <div className="typewriter-box" aria-hidden="true">
-          <div className="crt-screen">
-            <span className="typewriter-text">{text}</span>
-            <span className="cursor"></span>
-          </div>
+          <CrtTerminal key={language} lines={t.terminalLines} />
         </div>
         <form
           className="content-box"

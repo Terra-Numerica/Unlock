@@ -21,7 +21,13 @@ export const en = {
   },
   subtitle: "ESCAPE GAME WEB VERSION",
   missionTitle: "Cryptography Mission:\nRetrieve a Lesson",
-  lead: "Infiltrate the office. Decrypt the codes. Retrieve the material of the class you missed.",
+  terminalLines: [
+    "The professor is gone, but he will be back in 1 hour.",
+    "Infiltrate his office.",
+    "Decrypt the codes.",
+    "Retrieve the material of the class you missed.",
+    "Time is running out...",
+  ],
   placeholder: "Your nickname...",
   pseudoHelp: "Letters, digits, hyphen or space, 15 maximum",
   pseudoRequired: "Please enter your nickname",
@@ -45,10 +51,6 @@ export const en = {
     "Good luck, dear detectives !!!"
   ],
   close: "Close",
-  phrases: [
-    "Time is running out",
-    "Professor Lune is gone"
-  ],
   modes: {
     solo: "Solo mode",
     multi: "Multiplayer mode",
