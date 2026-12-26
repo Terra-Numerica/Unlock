@@ -18,7 +18,7 @@ export default function CryptoFreqAccess() {
   };
 
   return (
-    <div className="crypto-panel" style={{ maxWidth: 480, margin: "0 auto" }}>
+    <div className="crypto-panel crypto-panel--narrow">
       <h1>Analyse fréquentielle</h1>
       <p className="crypto-muted">
         Connexion requise (même mot de passe que dans le scénario d’origine).

@@ -1,61 +1,130 @@
-/* Espace « ordinateur prof » — aligné sur l’esthétique sombre / cyan du jeu */
+/* Espace « ordinateur prof » — même univers que la page d'accueil (fond, en-tête « verre », panneaux) */
 
+/* A scroll container of its own: the global body { overflow: hidden } of the home page does not apply */
 .crypto-shell {
-  min-height: 100vh;
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
   color: #e8e6e3;
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-family: "Arial", sans-serif;
+  --crypto-mono: ui-monospace, "Cascadia Code", "DejaVu Sans Mono", Menlo, Consolas, monospace;
   background:
-    radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.08), transparent 45%),
-    radial-gradient(circle at 80% 80%, rgba(0, 136, 132, 0.12), transparent 50%),
-    linear-gradient(160deg, #0f1419 0%, #1a2229 50%, #0d1116 100%);
+    radial-gradient(circle, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.8) 90%),
+    var(--crypto-bg) center / cover no-repeat;
+}
+
+.crypto-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 16px 28px;
+  box-sizing: border-box;
+}
+
+.crypto-logo {
+  display: block;
+  height: 68px;
+  width: auto;
 }
 
 .crypto-nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.25rem;
-  padding: 0.75rem 1.25rem;
-  background: rgba(8, 12, 16, 0.92);
-  border-bottom: 1px solid rgba(0, 212, 255, 0.25);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  gap: 10px;
 }
 
+.crypto-nav-separator {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.35);
+  margin: 0 4px;
+}
+
+/* Same glass look as the header buttons of the home page and of the game */
 .crypto-nav a {
-  padding: 0.45rem 0.9rem;
-  border-radius: 6px;
-  text-decoration: none;
-  color: #b8c5ce;
+  padding: 9px 19px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8e8e8;
   font-size: 0.95rem;
-  transition: color 0.15s, background 0.15s;
+  font-weight: bold;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
 
-.crypto-nav a:hover {
-  color: #fff;
+.crypto-nav a:hover,
+.crypto-nav a:focus-visible {
+  border-color: var(--color-accent, #00d4ff);
   background: rgba(0, 212, 255, 0.12);
+  color: #fff;
+  outline: none;
 }
 
 .crypto-nav a.active {
-  color: #00d4ff;
-  font-weight: 600;
-  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--color-accent, #00d4ff);
+  background: rgba(0, 212, 255, 0.18);
+  color: #fff;
+}
+
+/* home of the tools: the shortcuts in a panel, as the box of the home page */
+.crypto-desktop {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.6rem 2rem;
+  background: rgba(18, 18, 25, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid #00d4ff;
+  border-radius: 20px;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
 }
 
 .crypto-main {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 3rem;
+  padding: 1rem 1.25rem 3rem;
 }
 
 .crypto-panel {
-  background: rgba(22, 28, 36, 0.85);
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  border-radius: 12px;
-  padding: 1.5rem 1.75rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  background: rgba(18, 18, 25, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid #00d4ff;
+  border-radius: 20px;
+  padding: 1.6rem 2rem;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+
+/* Title and subtitle, as on the home page */
+.crypto-title {
+  margin: 8px 0 14px;
+  font-size: clamp(1.9rem, 6vw, 3.2rem);
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.crypto-subtitle {
+  margin: 0 0 30px;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  letter-spacing: 6px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #00d4ff;
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.7);
+}
+
+.crypto-panel--narrow {
+  max-width: 520px;
+  margin: 0 auto;
 }
 
 .crypto-panel h1,
@@ -71,7 +140,6 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
-  margin-top: 1rem;
 }
 
 .crypto-icon-card {
@@ -79,26 +147,31 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  min-width: 120px;
-  padding: 1.25rem;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #d2dce4;
+  min-width: 170px;
+  padding: 1.4rem 1.25rem;
+  border-radius: 12px;
+  background: transparent;           /* desktop icons: they only show a frame on hover */
+  border: 1px solid transparent;
+  color: #e8e8e8;
+  font-weight: bold;
   text-decoration: none;
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
-.crypto-icon-card:hover {
-  border-color: rgba(0, 212, 255, 0.45);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(0, 212, 255, 0.12);
+.crypto-icon-card:hover,
+.crypto-icon-card:focus-visible {
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.12);
+  transform: scale(1.04);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.5);
   color: #fff;
+  outline: none;
 }
 
-.crypto-icon-card span:first-child {
-  font-size: 2.25rem;
-  line-height: 1;
+.crypto-icon {
+  width: 46px;
+  height: 46px;
+  color: #00d4ff;
 }
 
 .crypto-form-row {
@@ -119,8 +192,8 @@
 .crypto-form-row input[type="password"] {
   padding: 0.55rem 0.65rem;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(0, 212, 255, 0.55);
+  background: rgba(255, 255, 255, 0.09);
   color: #fff;
   font-size: 0.95rem;
   max-width: 100%;
@@ -136,18 +209,24 @@
 .crypto-btn {
   display: inline-block;
   margin-top: 0.5rem;
-  padding: 0.65rem 1.25rem;
-  border: none;
+  padding: 0.65rem 1.5rem;
+  border: 2px solid #00d4ff;
   border-radius: 8px;
-  background: linear-gradient(135deg, #008884, #00a8a0);
-  color: #fff;
-  font-weight: 600;
+  background: rgba(0, 212, 255, 0.18);
+  color: #e8e8e8;
+  font-weight: 900;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: filter 0.15s, transform 0.1s;
+  transition: transform 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
-.crypto-btn:hover {
-  filter: brightness(1.08);
+.crypto-btn:hover:not(:disabled),
+.crypto-btn:focus-visible {
+  transform: scale(1.04);
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+  outline: none;
 }
 
 .crypto-btn:disabled {
@@ -210,6 +289,10 @@
 }
 
 .crypto-freq-form input[type="text"] {
+  border: 1px solid rgba(0, 212, 255, 0.55);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
   width: 2.25rem;
   height: 2.25rem;
   text-align: center;
@@ -248,4 +331,36 @@
 .crypto-muted {
   color: #8a9aa8;
   font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .crypto-top-bar {
+    padding: 12px 16px;
+  }
+  .crypto-logo {
+    height: 52px;
+  }
+  .crypto-nav a {
+    padding: 7px 12px;
+  }
+  .crypto-nav-separator {
+    display: none;
+  }
+}
+
+/* Values (rotors, reflector, texts to decode, results, frequencies) are shown in a monospace font */
+.crypto-form-row select,
+.crypto-form-row input[type="text"],
+.crypto-form-row input[type="password"],
+.crypto-result-block code,
+.crypto-freq-form input[type="text"],
+.crypto-freq-table td,
+.crypto-texte p,
+.crypto-value {
+  font-family: var(--crypto-mono);
+}
+
+.crypto-value {
+  font-size: 1.1rem;
+  margin: 0;
 }

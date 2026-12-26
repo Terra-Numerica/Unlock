@@ -56,7 +56,7 @@ export default function CryptoEnigma() {
   };
 
   return (
-    <div className="crypto-panel">
+    <div className="crypto-panel crypto-panel--narrow">
       <h1>Machine Enigma</h1>
       <p className="crypto-muted">
         Trois rotors de 26 lettres distinctes chacun, réflecteur fixe, puis

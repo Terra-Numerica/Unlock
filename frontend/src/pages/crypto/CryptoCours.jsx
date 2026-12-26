@@ -3,7 +3,7 @@ import { TEXTE_ORIGINAL } from "../../crypto/cryptoConstants";
 
 export default function CryptoCours() {
   return (
-    <div className="crypto-panel">
+    <div className="crypto-panel crypto-panel--narrow">
       <h1>cours_crypto.txt</h1>
       <Link to="/crypto" className="crypto-btn" style={{ textDecoration: "none", display: "inline-block", marginBottom: "1rem" }}>
         ← Retour
@@ -16,9 +16,7 @@ export default function CryptoCours() {
       </div>
       <div className="crypto-form-row">
         <label>Mot secret</label>
-        <p style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.1rem" }}>
-          bphsvbpzo
-        </p>
+        <p className="crypto-value">bphsvbpzo</p>
       </div>
     </div>
   );
