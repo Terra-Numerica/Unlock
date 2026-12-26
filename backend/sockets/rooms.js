@@ -6,9 +6,10 @@ const ROOM_IDLE_MS = 10 * 60 * 1000; // a room nobody is connected to for that l
 //
 // Client -> server (each with an acknowledgement `{ ok, ... }` or `{ ok: false, error }`):
 //   create-room {pseudo, maxPlayers}, join-room {roomCode, pseudo}, toggle-ready, start-game,
-//   rejoin-room {roomCode, playerId} (the lobby, or the game after a reload), game-action {action}, finish-game.
-// Server -> clients: room-update, game-started, game-action (from another player), timer-update, game-over,
-//   game-finished.
+//   rejoin-room {roomCode, playerId} (the lobby, or the game after a reload), game-action {action}, finish-game,
+//   set-tool {tool}, phone-state {state}.
+// Server -> clients: room-update, game-started, game-action (from another player), phone-state, timer-update,
+//   game-over, game-finished.
 function registerRoomSockets(io, db) {
   const store = createRoomStore();
   const timers = new Map(); // room code -> setInterval
@@ -130,7 +131,22 @@ function registerRoomSockets(io, db) {
         if (store.checkTimeOut(current.code)) endGame(room);
         return;
       }
-      socket.to(current.code).emit("game-action", done.action);
+      // the teammates are told who did it (not kept in the log)
+      socket.to(current.code).emit("game-action", { ...done.action, by: done.by });
+    });
+
+    // Ephemeral shared state of the puzzles (not kept in the log): who has which tool open, what is typed
+    // on the phone. The teammates get it as it comes; a player who reloads gets the phone back from the state.
+    socket.on("set-tool", ({ tool } = {}) => {
+      if (!current) return;
+      const room = store.setTool(current.code, current.playerId, tool);
+      if (room) broadcastRoom(room);
+    });
+
+    socket.on("phone-state", ({ state } = {}) => {
+      if (!current) return;
+      const phone = store.setPhone(current.code, current.playerId, state);
+      if (phone) socket.to(current.code).emit("phone-state", phone);
     });
 
     socket.on("finish-game", (_payload, ack) => {

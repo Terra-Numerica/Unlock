@@ -54,6 +54,18 @@ function cleanAction(action) {
   }
 }
 
+const TOOLS = ["phone", "morse"];
+
+// What is typed on the phone: the letters confirmed, the letter being chosen, and the key pressed last
+function cleanPhone(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const input = typeof raw.input === "string" ? raw.input.slice(0, 40) : "";
+  const temp = typeof raw.temp === "string" ? raw.temp.slice(0, 1) : "";
+  const lastKey = typeof raw.lastKey === "string" && raw.lastKey.length === 1 ? raw.lastKey : null;
+  const count = Number.isInteger(raw.count) && raw.count >= 0 && raw.count <= 1000 ? raw.count : 0;
+  return { input, temp, lastKey, count };
+}
+
 function cleanPseudo(pseudo) {
   const text = String(pseudo ?? "").trim().slice(0, MAX_PSEUDO_LENGTH);
   return text.length > 0 ? text : null;
@@ -71,7 +83,7 @@ function createRoomStore() {
   };
 
   const publicPlayers = (room) =>
-    room.players.map(({ pseudo, ready, isHost, connected }) => ({ pseudo, ready, isHost, connected }));
+    room.players.map(({ pseudo, ready, isHost, connected, tool }) => ({ pseudo, ready, isHost, connected, tool: tool || null }));
 
   const publicRoom = (room) => ({
     players: publicPlayers(room),
@@ -104,6 +116,7 @@ function createRoomStore() {
         timeLeft: GAME_TIME_SECONDS,
         completed: false,
         penaltyKeys: new Set(),
+        phone: null, // what is typed on the phone of the team (shared live, not part of the log)
         result: null,
         emptySince: null,
       };
@@ -163,6 +176,7 @@ function createRoomStore() {
         const player = room.players[index];
         player.socketId = null;
         player.connected = false;
+        player.tool = null;
         if (room.status === "lobby") {
           room.players.splice(index, 1);
           if (player.isHost && room.players.length > 0) {
@@ -178,6 +192,23 @@ function createRoomStore() {
 
     remove(code) {
       rooms.delete(code);
+    },
+
+    // The tool (puzzle window) a player has open, shown to the teammates: "phone", "morse" or null
+    setTool(code, playerId, tool) {
+      const room = rooms.get(code);
+      const player = room && findPlayer(room, playerId);
+      if (!player || room.status !== "playing") return null;
+      player.tool = TOOLS.includes(tool) ? tool : null;
+      return room;
+    },
+
+    // The content of the phone, typed by any player. Returns the clean state to send to the others, or null.
+    setPhone(code, playerId, raw) {
+      const room = rooms.get(code);
+      if (!room || room.status !== "playing" || !findPlayer(room, playerId)) return null;
+      room.phone = cleanPhone(raw);
+      return room.phone;
     },
 
     // An action of a player on the board. Returns what must be sent to the other players, or null.
@@ -204,7 +235,7 @@ function createRoomStore() {
         room.completed = true;
       }
       if (room.log.length < MAX_LOG_SIZE) room.log.push(action);
-      return { action };
+      return { action, by: findPlayer(room, playerId).pseudo };
     },
 
     // One second of the chronometer. Returns the time left, and whether the game is over.
@@ -244,6 +275,7 @@ function createRoomStore() {
       return {
         ...publicRoom(room),
         log: room.log,
+        phone: room.phone,
         timeLeft: room.timeLeft,
         completed: room.completed,
         result: room.result,
