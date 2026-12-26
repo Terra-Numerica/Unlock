@@ -50,6 +50,7 @@ export function usePenalty({
           currentLang === "fr"
             ? "Vous avez déjà cliqué sur cette carte"
             : "You already clicked this card",
+          "warning",
         );
         return;
       }

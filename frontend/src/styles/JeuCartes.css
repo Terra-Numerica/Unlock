@@ -40,61 +40,6 @@
   align-items: center;
 }
 
-/* Feedback pill, shown in the centre of the HUD (scoped: pageaccueil.css has its own global
-   .custom-alert-box, so the positioning properties it sets are reset here) */
-.hud-feedback .custom-alert-box {
-  position: relative;
-  top: auto;
-  left: auto;
-  width: auto;
-  z-index: auto;
-  box-shadow: none;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 8px 16px 10px;
-  background-color: #ff9800;
-  color: #000;
-  border: 2px solid #e68a00;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  line-height: 1.25;
-  text-align: center;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(-8px);
-  pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.hud-feedback .custom-alert-box.slide-down {
-  opacity: 1;
-  transform: none;
-}
-
-.hud-feedback .custom-alert-box::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 4px;
-  background: rgba(233, 10, 10, 0.907);
-  width: 0%;
-}
-
-.hud-feedback .custom-alert-box.slide-down::after {
-  animation: alert-timer 3s linear;
-}
-
-@keyframes alert-timer {
-  from {
-    width: 100%;
-  }
-  to {
-    width: 0%;
-  }
-}
-
 .quit-modal-overlay {
   position: fixed;
   top: 0;
@@ -1223,8 +1168,8 @@
   box-sizing: border-box;
   padding: 12px var(--page-gutter);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
-  grid-template-areas: "left msg answer tools";
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "left answer tools";
   align-items: center;
   gap: 12px;
   background: linear-gradient(rgba(8, 8, 12, 0.94), rgba(8, 8, 12, 0.78));
@@ -1241,8 +1186,7 @@
 }
 
 .hud-left { grid-area: left; gap: 12px; }
-.hud-feedback { grid-area: msg; display: flex; justify-content: center; min-width: 0; }
-.hud-answer { grid-area: answer; }
+.hud-answer { grid-area: answer; justify-self: end; }
 .hud-tools {
   grid-area: tools;
   padding-left: 12px;
@@ -1427,27 +1371,73 @@
   .game-hud {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "left msg tools"
+      "left . tools"
       "answer answer answer";
   }
   .hud-answer { justify-self: end; }
 }
 
-/* What the teammates have open (phone, Morse keypad), in a cooperative game */
-.team-presence {
+/* Messages of the game and what the teammates have open (phone, Morse keypad), under the header */
+.game-toasts {
   position: fixed;
-  top: 76px; /* under the header of the game */
+  top: 84px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 900;
+  width: min(620px, calc(100vw - 2 * var(--page-gutter)));
   display: flex;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(0, 20, 30, 0.88);
-  border: 1px solid #00d4ff;
-  color: #fff;
-  font-size: 1.1rem;
-  box-shadow: 0 0 14px rgba(0, 212, 255, 0.45);
+  flex-direction: column;
+  gap: 10px;
   pointer-events: none;
+}
+
+.game-toast-slot { display: contents; }
+
+.game-toast {
+  --toast-color: #00d4ff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px 18px;
+  background: rgba(18, 18, 25, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 3px solid var(--toast-color);
+  border-radius: 6px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6), 0 0 18px color-mix(in srgb, var(--toast-color) 35%, transparent);
+  color: #fff;
+  overflow: hidden;
+  animation: toast-in 0.3s ease-out;
+}
+
+.game-toast--success { --toast-color: #3dff7a; }
+.game-toast--warning { --toast-color: #ffb020; }
+.game-toast--error { --toast-color: #ff4d4d; }
+
+.toast-icon {
+  flex: none;
+  width: 2.8rem;
+  height: 2.8rem;
+  color: var(--toast-color);
+}
+
+.toast-text {
+  font-size: 1.5rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.toast-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0;
+  background: var(--toast-color);
+  animation: alert-timer var(--toast-ms, 3s) linear;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
 }

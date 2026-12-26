@@ -13,15 +13,6 @@
   --card-zoom-size: 570px;
 }
 
-@keyframes progress {
-  from {
-    width: 100%;
-  }
-  to {
-    width: 0%;
-  }
-}
-
 @keyframes alert-timer {
   from {
     width: 100%;

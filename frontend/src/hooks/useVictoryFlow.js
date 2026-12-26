@@ -21,9 +21,10 @@ export function useVictoryFlow({
       send({ type: "complete" }); // in a room, the whole team can end the game
       triggerAlert(
         "Mot de passe correct ! Vous pouvez maintenant terminer la partie.",
+        "success",
       );
     } else {
-      triggerAlert("Mot de passe incorrect. Réessayez !");
+      triggerAlert("Mot de passe incorrect. Réessayez !", "error");
       setPasswordInput("");
     }
   }, [passwordInput, triggerAlert, send]);

@@ -22,7 +22,7 @@ export function useHints({ hintsData, applyTimePenalty, triggerAlert }) {
     applyTimePenalty(300);
     hintsData[activeHintCard]?.solve();
     setActiveHintCard(null);
-    triggerAlert("Pénalité de 5 minutes appliquée !");
+    triggerAlert("Pénalité de 5 minutes appliquée !", "warning");
   }, [activeHintCard, hintsData, applyTimePenalty, triggerAlert]);
 
   return {

@@ -31,6 +31,7 @@ import { useCardRegistry } from "../hooks/useCardRegistry";
 import { publicUrl } from "../utils/paths";
 import { useGameAudio } from "../hooks/useGameAudio";
 import { useCustomAlert } from "../hooks/useCustomAlert";
+import CustomAlert, { Toast } from "../components/game/CustomAlert";
 import { useGameTimer } from "../hooks/useGameTimer";
 import { usePenalty } from "../hooks/usePenalty";
 import { useHints } from "../hooks/useHints";
@@ -194,7 +195,7 @@ function JeuCartes() {
 
   const handleMorseSuccess = () => {
     setCardVisible(88, true);
-    triggerAlert("Code Morse correct ! La carte 88 est apparue.");
+    triggerAlert("Code Morse correct ! La carte 88 est apparue.", "success");
   };
 
   useEffect(() => {
@@ -211,6 +212,7 @@ function JeuCartes() {
         currentLang === "fr"
           ? "Vous avez déjà cliqué sur cette carte"
           : "You already clicked this card",
+        "warning",
       );
       return;
     }
@@ -267,11 +269,11 @@ function JeuCartes() {
         // The puzzle was solved by a teammate: its window closes here too
         if (action.value && action.id === 37) {
           setShowPhone(false);
-          if (live) triggerAlert(t.team.unlockedOffice.replace("{name}", action.by ?? "?"));
+          if (live) triggerAlert(t.team.unlockedOffice.replace("{name}", action.by ?? "?"), "success");
         }
         if (action.value && action.id === 88) {
           setShowMorseHelp(false);
-          if (live) triggerAlert(t.team.solvedMorse.replace("{name}", action.by ?? "?"));
+          if (live) triggerAlert(t.team.solvedMorse.replace("{name}", action.by ?? "?"), "success");
         }
         break;
       case "flipped":
@@ -450,9 +452,9 @@ function JeuCartes() {
       setShowPhone(false);
       changePhone(EMPTY_PHONE);
       handleSafeCardClick("reveal-37", () => setCardVisible(37, true));
-      triggerAlert("Accès autorisé : Bureau déverrouillé !");
+      triggerAlert("Accès autorisé : Bureau déverrouillé !", "success");
     } else {
-      triggerAlert("Essayez encore !");
+      triggerAlert("Essayez encore !", "error");
     }
   };
 
@@ -493,7 +495,6 @@ function JeuCartes() {
         temps={temps}
         isMuted={isMuted}
         historyCount={deletedCards.length}
-        customAlert={customAlert}
         onToggleMute={() => setIsMuted(!isMuted)}
         onQuit={handleQuitRequest}
         onToggleHistory={() => setShowHistory(!showHistory)}
@@ -509,15 +510,20 @@ function JeuCartes() {
         />
       </GameHeader>
 
-      {busyTeammates.length > 0 && (
-        <div className="team-presence" role="status">
-          {busyTeammates.map((p) => (
-            <span key={p.pseudo}>
-              {p.pseudo} · {t.team.tools[p.tool]}
-            </span>
-          ))}
-        </div>
-      )}
+      <div className="game-toasts">
+        {busyTeammates.map((p) => (
+          <Toast key={p.pseudo}>
+            {p.pseudo} · {t.team.tools[p.tool]}
+          </Toast>
+        ))}
+        <CustomAlert
+          show={customAlert.show}
+          message={customAlert.message}
+          level={customAlert.level}
+          duration={customAlert.duration}
+          id={customAlert.key}
+        />
+      </div>
 
       <HistoryModal
         show={showHistory}

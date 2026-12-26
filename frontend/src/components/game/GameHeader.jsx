@@ -1,15 +1,12 @@
 import Chronometre from "../Chronometre";
-import CustomAlert from "./CustomAlert";
 import logoAbandon from "../../assets/abandonner.png";
 import SoundIcon from "../SoundIcon";
 
-// Top HUD of the game page: timer + journal on the left, feedback message in the
-// middle, then the answer panel (children) and the sound / quit controls.
+// Top HUD of the game page: timer + journal on the left, then the answer panel (children) and the sound / quit controls.
 function GameHeader({
   temps,
   isMuted,
   historyCount,
-  customAlert,
   onToggleMute,
   onQuit,
   onToggleHistory,
@@ -65,10 +62,6 @@ function GameHeader({
           </svg>
           <span className="hud-history-label">Retour</span>
         </button>
-      </div>
-
-      <div className="hud-feedback" aria-live="polite">
-        <CustomAlert show={customAlert.show} message={customAlert.message} />
       </div>
 
       <div className="hud-answer">{children}</div>
