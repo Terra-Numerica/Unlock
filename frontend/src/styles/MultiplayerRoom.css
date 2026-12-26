@@ -99,7 +99,10 @@
 
 .section-footer {
   display: flex;
+  align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  min-height: 6.4rem; /* the footers of two blocks side by side line up */
   margin: 0 30px; /* the line stops at the margins of the body, like the one under the title */
   padding: 16px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -260,183 +263,143 @@
   font-weight: bold;
 }
 
+/* Waiting room: the code and the players, side by side, in the same blocks as the setup */
 .room-container {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
 }
 
-.code-box {
-  background: rgba(0, 0, 0, 0.5);
-  padding: 20px;
-  border-radius: 15px;
+.section-body--column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* the code is centred in what is left under the title */
+.room-code-area {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
-  border: 2px solid #00d4ff;
-  flex-wrap: wrap;
-}
-
-.code-label {
-  color: #cbd5e1;
-  font-size: 1.1rem;
 }
 
 .room-code {
+  margin: 0;
   color: #00d4ff;
-  font-size: 2rem;
+  font-size: 3rem;
   font-weight: bold;
-  letter-spacing: 5px;
-  font-family: 'Courier New', monospace;
-}
-
-.copy-btn {
-  padding: 8px 16px;
-  background: rgba(0, 212, 255, 0.2);
-  border: 1px solid #00d4ff;
-  border-radius: 8px;
-  color: #00d4ff;
-  cursor: pointer;
-  font-size: 0.9rem;
-  transition: all 0.3s;
-}
-
-.copy-btn:hover {
-  background: rgba(0, 212, 255, 0.3);
-  transform: scale(1.05);
-}
-
-.players-container {
-  background: rgba(0, 0, 0, 0.3);
-  padding: 30px;
-  border-radius: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.players-title {
-  color: #ffffff;
-  font-size: 1.3rem;
-  margin-bottom: 20px;
-  text-align: center;
+  letter-spacing: 6px;
+  font-family: var(--font-card-mono);
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.5);
 }
 
 .players-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  list-style: none;
+  margin: 0 0 0 36px;
+  padding: 0;
 }
 
-.player-card {
-  background: rgba(0, 0, 0, 0.5);
-  padding: 15px 20px;
-  border-radius: 10px;
+.player-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.player-row:last-child {
+  border-bottom: none;
 }
 
 .player-name {
-  color: #ffffff;
-  font-size: 1.1rem;
+  flex: 1;
   font-weight: bold;
 }
 
+.player-host,
 .player-status {
-  font-size: 0.9rem;
-  font-weight: bold;
+  color: #8a96a8; /* dimmed */
+  font-size: 1.1rem;
+  font-weight: normal;
 }
 
-.player-status.ready {
-  color: #4ade80;
-}
-
-.player-status.not-ready {
-  color: #ef4444;
-}
-
-.empty-slot {
-  background: rgba(0, 0, 0, 0.2);
-  padding: 15px 20px;
-  border-radius: 10px;
-  border: 1px dashed rgba(255, 255, 255, 0.2);
-}
-
-.empty-text {
+.player-row--empty .player-name {
   color: #64748b;
-  font-size: 1rem;
+  font-weight: normal;
   font-style: italic;
 }
 
-.action-buttons {
-  display: flex;
-  gap: 15px;
-  justify-content: center;
-  flex-wrap: wrap;
+/* LED of the player: lit when ready, like the one of the computer of the professor */
+.led {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a3f4a;
 }
 
-.ready-btn {
-  padding: 15px 30px;
-  background: #4ade80;
-  border: none;
-  border-radius: 10px;
-  color: #000;
-  font-size: 1.1rem;
-  font-weight: bold;
-  cursor: pointer;
+.led--on {
+  background: #3dff7a;
+  box-shadow: 0 0 8px rgba(61, 255, 122, 0.9);
+}
+
+.section-footer .input-hint {
+  margin: 0;
+  text-align: center;
+}
+
+.section-footer--actions {
+  gap: 12px;
+}
+
+/* Buttons of the waiting room: same outline button as the setup; the one that leaves is neutral */
+.ready-btn,
+.start-btn,
+.leave-btn {
+  min-width: 9rem;
+  padding: 12px 24px;
+  background: rgba(0, 212, 255, 0.18);
+  border: 2px solid #00d4ff;
+  color: #e8e8e8;
+  font-size: 1.2rem;
+  font-weight: 900;
   text-transform: uppercase;
-  transition: all 0.3s;
-}
-
-.ready-btn:hover {
-  background: #3bc76a;
-  transform: scale(1.05);
-  box-shadow: 0 0 20px rgba(74, 222, 128, 0.4);
-}
-
-.start-btn {
-  padding: 15px 30px;
-  background: #00d4ff;
-  border: none;
-  border-radius: 10px;
-  color: #000;
-  font-size: 1.1rem;
-  font-weight: bold;
   cursor: pointer;
-  text-transform: uppercase;
-  transition: all 0.3s;
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  transition: transform 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
-.start-btn:hover:not(:disabled) {
-  background: #00b8e6;
+.ready-btn:hover,
+.ready-btn:focus-visible,
+.start-btn:hover:not(:disabled),
+.start-btn:focus-visible:not(:disabled) {
   transform: scale(1.05);
-  box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  color: #00d4ff;
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+  outline: none;
 }
 
 .start-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
 .leave-btn {
-  padding: 15px 30px;
-  background: #ef4444;
-  border: none;
-  border-radius: 10px;
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: bold;
-  cursor: pointer;
-  text-transform: uppercase;
-  transition: all 0.3s;
+  background: transparent;
+  border-color: #64748b;
+  color: #cbd5e1;
 }
 
-.leave-btn:hover {
-  background: #dc2626;
+.leave-btn:hover,
+.leave-btn:focus-visible {
   transform: scale(1.05);
-  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+  border-color: #ef4444;
+  color: #ef4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+  outline: none;
 }
 
 .player-number-input::-webkit-inner-spin-button,
@@ -470,22 +433,11 @@
     font-size: 2rem;
   }
   
+  .room-container {
+    grid-template-columns: 1fr;
+  }
+
   .room-code {
-    font-size: 1.5rem;
-  }
-  
-  .code-box {
-    flex-direction: column;
-  }
-  
-  .action-buttons {
-    flex-direction: column;
-    width: 100%;
-  }
-  
-  .ready-btn,
-  .start-btn,
-  .leave-btn {
-    width: 100%;
+    font-size: 2.2rem;
   }
 }

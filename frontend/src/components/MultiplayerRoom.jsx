@@ -76,27 +76,10 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
     onBack();
   };
 
-  const handleCopyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(roomCode);
-      alert(text.codeCopied);
-    } catch {
-      const textArea = document.createElement("textarea");
-      textArea.value = roomCode;
-      document.body.appendChild(textArea);
-      textArea.select();
-      try {
-        document.execCommand("copy");
-        alert(text.codeCopied);
-      } catch (copyErr) {
-        console.error("Copy failed:", copyErr);
-      }
-      document.body.removeChild(textArea);
-    }
-  };
-
-  const isHost = players.find((p) => p.pseudo === pseudo)?.isHost;
-  const allReady = players.length >= 2 && players.every((p) => p.ready === true);
+  // the host can start once another player is ready (the others may be missing or late)
+  const someoneReady = players.some((p) => !p.isHost && p.ready);
+  const me = players.find((p) => p.pseudo === pseudo);
+  const isHost = me?.isHost;
 
 
   return (
@@ -172,63 +155,64 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
           </div>
         ) : (
           <div className="room-container">
-            <div className="code-box">
-              <span className="code-label">{text.roomCode}:</span>
-              <span className="room-code">{roomCode}</span>
-              <button onClick={handleCopyCode} className="copy-btn">
-                {text.copyCode}
-              </button>
-            </div>
-
-            <div className="players-container">
-              <h3 className="players-title">
-                {text.players} ({players.length}/{maxPlayers})
-              </h3>
-              <div className="players-list">
-                {players.map((player, index) => (
-                  <div key={index} className="player-card">
-                    <span className="player-name">
-                      {player.pseudo} {player.isHost && text.host}
-                    </span>
-                    <span
-                      className={`player-status ${player.ready ? "ready" : "not-ready"}`}
-                    >
-                      {player.ready ? text.ready : text.notReady}
-                    </span>
-                  </div>
-                ))}
-                {Array(Math.max(0, maxPlayers - players.length))
-                  .fill(0)
-                  .map((_, index) => (
-                    <div key={`empty-${index}`} className="empty-slot">
-                      <span className="empty-text">{text.waiting}</span>
-                    </div>
-                  ))}
+            <div className="room-section">
+              <div className="section-body section-body--column">
+                <h2 className="section-title">{text.roomCode}</h2>
+                <div className="room-code-area">
+                  <p className="room-code">{roomCode}</p>
+                </div>
+              </div>
+              <div className="section-footer">
+                <p className="input-hint">{isHost ? text.shareCode : text.waitHost}</p>
               </div>
             </div>
 
-            <div className="action-buttons">
-              {!isHost && (
-                <button onClick={toggleReady} className="ready-btn">
-                  {text.toggleReady}
+            <div className="room-section">
+              <div className="section-body">
+                <h2 className="section-title">
+                  {text.players} ({players.length}/{maxPlayers})
+                </h2>
+                <ul className="players-list">
+                  {players.map((player) => (
+                    <li key={player.pseudo} className="player-row">
+                      <span className={`led ${player.ready ? "led--on" : ""}`} aria-hidden="true" />
+                      <span className="player-name">
+                        {player.pseudo}
+                        {player.isHost && <span className="player-host"> {text.host}</span>}
+                      </span>
+                      <span className="player-status">{player.ready ? text.ready : text.notReady}</span>
+                    </li>
+                  ))}
+                  {Array(Math.max(0, maxPlayers - players.length))
+                    .fill(0)
+                    .map((_, index) => (
+                      <li key={`empty-${index}`} className="player-row player-row--empty">
+                        <span className="led" aria-hidden="true" />
+                        <span className="player-name">{text.waiting}</span>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+              <div className="section-footer section-footer--actions">
+                {!isHost && (
+                  <button onClick={toggleReady} className="ready-btn">
+                    {me?.ready ? text.notReady : text.ready}
+                  </button>
+                )}
+                {isHost && (
+                  <button onClick={handleStartGame} className="start-btn" disabled={!someoneReady}>
+                    {text.start}
+                  </button>
+                )}
+                <button onClick={handleLeave} className="leave-btn">
+                  {text.leave}
                 </button>
-              )}
-              {isHost && (
-                <button
-                  onClick={handleStartGame}
-                  className="start-btn"
-                  disabled={!allReady}
-                >
-                  {text.startGame}
-                </button>
-              )}
-              <button onClick={handleLeave} className="leave-btn">
-                {text.leave}
-              </button>
+              </div>
             </div>
           </div>
         )}
       </div>
+
     </div>
   );
 };

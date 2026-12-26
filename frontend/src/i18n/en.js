@@ -101,7 +101,7 @@ export const en = {
   // Lobby of the multiplayer mode (components/MultiplayerRoom.jsx)
   room: {
     title: "Room access",
-    lobbyTitle: "Assemble your team",
+    lobbyTitle: "Wait for your teammates",
     createRoom: "Open a room",
     create: "Create",
     joinRoom: "Join Room",
@@ -113,12 +113,11 @@ export const en = {
     waiting: "Waiting...",
     ready: "Ready",
     notReady: "Not ready",
-    toggleReady: "Toggle status",
-    startGame: "Start Game",
+    start: "Start",
+    shareCode: "Give this code to the other players.",
+    waitHost: "The host starts the game when everybody is ready.",
     leave: "Leave",
     host: "(Host)",
-    copyCode: "Copy code",
-    codeCopied: "Code copied to the clipboard!",
     sizeHint: "Between 2 and 7 players",
     or: "OR",
     errors: {
@@ -126,7 +125,7 @@ export const en = {
       "room-full": "The room is full.",
       "pseudo-taken": "This nickname is already used in the room.",
       "already-started": "The game has already started.",
-      "not-ready": "All the players must be ready (2 players at least).",
+      "nobody-ready": "At least one other player must be ready to start the game.",
       "not-host": "Only the host can start the game.",
       default: "Something went wrong.",
     },
