@@ -93,6 +93,7 @@ const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr", value = EMPTY_PHO
   return (
     <div className="phone-overlay">
       <div className="phone-container">
+        <button type="button" className="modal-close" onClick={onClose} aria-label={lang === "en" ? "Close" : "Fermer"}></button>
         <div className="phone-hints">
           <div className="hint-numbers">
             <p>988667</p>
@@ -137,9 +138,6 @@ const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr", value = EMPTY_PHO
             OK
           </button>
         </div>
-        <button className="phone-close" onClick={onClose}>
-          {lang === "en" ? "Quit" : "Quitter"}
-        </button>
       </div>
     </div>
   );
