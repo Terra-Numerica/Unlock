@@ -9,18 +9,20 @@ import { CRYPTO_PASSWORD, CRYPTO_UNLOCK_KEY } from "../../crypto/cryptoConstants
 import CryptoLock from "./CryptoLock";
 import CryptoIcon from "./CryptoIcon";
 import { CRYPTO_ITEMS } from "./cryptoItems";
+import { CRYPTO_TEXTS, CryptoLangContext, useCryptoText } from "./cryptoText";
 import "../../styles/CryptoShell.css";
 
-const clockText = () =>
-  new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+const clockText = (locale) =>
+  new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 
 // Clock of the task bar
 function Clock() {
-  const [text, setText] = useState(clockText);
+  const { locale } = useCryptoText();
+  const [text, setText] = useState(() => clockText(locale));
   useEffect(() => {
-    const id = setInterval(() => setText(clockText()), 15000);
+    const id = setInterval(() => setText(clockText(locale)), 15000);
     return () => clearInterval(id);
-  }, []);
+  }, [locale]);
   return <span className="crypto-clock">{text}</span>;
 }
 
@@ -53,16 +55,20 @@ function usePowerOff() {
 export default function CryptoLayout() {
   const [off, powerOff] = usePowerOff();
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(CRYPTO_UNLOCK_KEY) === "1");
+  // language of the tab (?lang= in the address), kept for the pages through a context
+  const [lang] = useState(readCryptoLanguage);
+  const t = CRYPTO_TEXTS[lang];
   // AZERTY keyboard for the French version, QWERTY for the English one
-  const [keyboardImg] = useState(() => (readCryptoLanguage() === "en" ? keyboardEn : keyboardFr));
+  const keyboardImg = lang === "en" ? keyboardEn : keyboardFr;
   return (
+    <CryptoLangContext.Provider value={lang}>
     <div className={`crypto-shell${off ? " is-off" : ""}`} style={{ "--crypto-bg": `url(${bgImage})`, "--crypto-keys": `url(${keyboardImg})` }}>
       <header className="crypto-top-bar">
         <Link to="/" className="crypto-logo-link" aria-label="Terra Numerica">
           <img src={logoTerra} alt="Terra Numerica" className="crypto-logo" />
         </Link>
         <button type="button" className="crypto-exit" onClick={powerOff}>
-          Éteindre l’ordinateur
+          {t.shell.powerOff}
         </button>
       </header>
       <div className="laptop">
@@ -73,16 +79,16 @@ export default function CryptoLayout() {
               {unlocked ? <Outlet /> : <CryptoLock onUnlock={() => setUnlocked(true)} />}
             </main>
             {unlocked && (
-              <nav className="crypto-taskbar" aria-label="Barre des tâches">
-                <NavLink to="/crypto" end aria-label="Bureau" title="Bureau">
+              <nav className="crypto-taskbar" aria-label={t.shell.taskbar}>
+                <NavLink to="/crypto" end aria-label={t.shell.desktop} title={t.shell.desktop}>
                   <CryptoIcon className="crypto-task-icon">
                     <path d="M3 11l9-8 9 8" />
                     <path d="M5 10v10h5v-6h4v6h5V10" />
                   </CryptoIcon>
                 </NavLink>
                 <span className="crypto-task-separator" aria-hidden="true" />
-                {CRYPTO_ITEMS.map(({ to, label, icon }) => (
-                  <NavLink key={to} to={to} aria-label={label} title={label}>
+                {CRYPTO_ITEMS.map(({ to, id, icon }) => (
+                  <NavLink key={to} to={to} aria-label={t.items[id]} title={t.items[id]}>
                     <CryptoIcon className="crypto-task-icon">{icon}</CryptoIcon>
                   </NavLink>
                 ))}
@@ -93,7 +99,7 @@ export default function CryptoLayout() {
           <div className="laptop-off" aria-hidden="true" />
           {!unlocked && (
             <div className="crypto-postit" role="note">
-              Mot de passe :
+              {t.shell.postit}
               <strong>{CRYPTO_PASSWORD}</strong>
             </div>
           )}
@@ -104,8 +110,8 @@ export default function CryptoLayout() {
               type="button"
               className="laptop-power"
               onClick={powerOff}
-              aria-label="Éteindre l’ordinateur"
-              title="Éteindre l’ordinateur"
+              aria-label={t.shell.powerOff}
+              title={t.shell.powerOff}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3v8" />
@@ -118,5 +124,6 @@ export default function CryptoLayout() {
         <div className="laptop-base" aria-hidden="true" />
       </div>
     </div>
+    </CryptoLangContext.Provider>
   );
 }

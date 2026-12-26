@@ -2,8 +2,11 @@ import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { ROTOR_OPTIONS, DEFAULT_REFLECTOR } from "./enigmaOptions";
 import { apiUrl } from "../../utils/paths";
+import { useCryptoText } from "./cryptoText";
 
 export default function CryptoEnigma() {
+  const t = useCryptoText().enigma;
+  const { close, instructions } = useCryptoText();
   const [rotor1, setRotor1] = useState("");
   const [rotor2, setRotor2] = useState("");
   const [rotor3, setRotor3] = useState("");
@@ -17,7 +20,7 @@ export default function CryptoEnigma() {
 
   const selectOptions = (
     <>
-      <option value="">-- Choisissez une valeur --</option>
+      <option value="">{t.choose}</option>
       {ROTOR_OPTIONS.map((v) => (
         <option key={v} value={v}>
           {v}
@@ -46,13 +49,13 @@ export default function CryptoEnigma() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error || "Erreur serveur");
+        setError(t.serverError);
         return;
       }
       setInvalidRotors(Boolean(data.invalidRotors));
       setDecoded(data.decoded_message ?? null);
     } catch {
-      setError("Impossible de contacter le serveur.");
+      setError(t.noServer);
     } finally {
       setLoading(false);
     }
@@ -60,7 +63,7 @@ export default function CryptoEnigma() {
 
   return (
     <div className="crypto-panel crypto-panel--narrow">
-      <Link to="/crypto" className="crypto-close" aria-label="Fermer" title="Fermer">
+      <Link to="/crypto" className="crypto-close" aria-label={close} title={close}>
         ×
       </Link>
       <button
@@ -68,78 +71,66 @@ export default function CryptoEnigma() {
         className="crypto-info-btn"
         aria-expanded={showHelp}
         aria-controls={helpId}
-        aria-label="Instructions"
-        title="Instructions"
+        aria-label={instructions}
+        title={instructions}
         onClick={() => setShowHelp((v) => !v)}
       >
         i
       </button>
-      <h1>Machine Enigma</h1>
+      <h1>{t.title}</h1>
 
       <div className="crypto-panel-body">
 
         {showHelp ? (
-          <div id={helpId} className="crypto-help" role="region" aria-label="Instructions">
-            <p>
-              Enigma est une machine à chiffrer utilisée pendant la Seconde Guerre mondiale. Chaque
-              lettre traverse trois rotors, un réflecteur, puis de nouveau les trois rotors. Les
-              rotors sont réglés sur leur position de départ.
-            </p>
+          <div id={helpId} className="crypto-help" role="region" aria-label={instructions}>
+            <p>{t.helpIntro}</p>
             <ol>
-              <li>
-                Choisissez le câblage de chacun des trois rotors dans les listes : un câblage est un
-                alphabet mélangé de 26 lettres, sans doublon.
-              </li>
-              <li>Le réflecteur est fixe, vous n'avez rien à régler.</li>
-              <li>
-                Saisissez le texte à traiter puis validez : la machine affiche le message obtenu.
-              </li>
+              {t.helpSteps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
             </ol>
-            <p>
-              Si le résultat n'a pas de sens, vérifiez le choix et l'ordre des rotors : le moindre
-              échange donne un message illisible.
-            </p>
+            <p>{t.helpOutro}</p>
           </div>
         ) : null}
 
         <form onSubmit={handleSubmit}>
           <div className="crypto-enigma-grid">
             <div className="crypto-form-row">
-              <label htmlFor="r1">1er rotor</label>
+              <label htmlFor="r1">{t.rotor1}</label>
               <select id="r1" value={rotor1} onChange={(e) => setRotor1(e.target.value)} required>
                 {selectOptions}
               </select>
             </div>
             <div className="crypto-form-row">
-              <label htmlFor="r2">2e rotor</label>
+              <label htmlFor="r2">{t.rotor2}</label>
               <select id="r2" value={rotor2} onChange={(e) => setRotor2(e.target.value)} required>
                 {selectOptions}
               </select>
             </div>
             <div className="crypto-form-row">
-              <label htmlFor="r3">3e rotor</label>
+              <label htmlFor="r3">{t.rotor3}</label>
               <select id="r3" value={rotor3} onChange={(e) => setRotor3(e.target.value)} required>
                 {selectOptions}
               </select>
             </div>
             <div className="crypto-form-row">
-              <label htmlFor="rf">Réflecteur</label>
+              <label htmlFor="rf">{t.reflector}</label>
               <input id="rf" type="text" value={DEFAULT_REFLECTOR} readOnly />
             </div>
           </div>
           <div className="crypto-form-row">
-            <label htmlFor="tx">Texte</label>
+            <label htmlFor="tx">{t.text}</label>
             <div className="crypto-inline">
               <input
                 id="tx"
                 type="text"
                 value={texte}
                 onChange={(e) => setTexte(e.target.value)}
-                placeholder="Texte à déchiffrer"
+                placeholder={t.textPlaceholder}
                 autoComplete="off"
               />
               <button type="submit" className="crypto-btn" disabled={loading}>
-                {loading ? "Calcul…" : "Soumettre"}
+                {loading ? t.computing : t.submit}
               </button>
             </div>
           </div>
@@ -148,14 +139,13 @@ export default function CryptoEnigma() {
 
         {invalidRotors ? (
           <div className="crypto-alert">
-            Chaque rotor doit contenir exactement les 26 lettres de l’alphabet, sans doublon.
-            Corrigez votre sélection.
+            {t.invalidRotors}
           </div>
         ) : null}
 
         {decoded != null && !invalidRotors ? (
           <div className="crypto-result-block">
-            <span className="crypto-result-label">Message traité</span>
+            <span className="crypto-result-label">{t.result}</span>
             <code>{decoded}</code>
           </div>
         ) : null}

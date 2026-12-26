@@ -1,8 +1,8 @@
-// The programs of the professor's computer: icons of the desktop and of the task bar
+// The programs of the professor's computer: icons of the desktop and of the task bar (labels: i18n/crypto, items)
 export const CRYPTO_ITEMS = [
   {
     to: "/crypto/cours",
-    label: "cours_crypto.txt",
+    id: "cours",
     icon: (
       <>
         <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
@@ -14,7 +14,7 @@ export const CRYPTO_ITEMS = [
   },
   {
     to: "/crypto/frequences",
-    label: "Analyse fréquentielle",
+    id: "frequences",
     icon: (
       <>
         <line x1="5" y1="20" x2="5" y2="12" />
@@ -26,7 +26,7 @@ export const CRYPTO_ITEMS = [
   },
   {
     to: "/crypto/enigma",
-    label: "Enigma",
+    id: "enigma",
     icon: (
       <>
         <circle cx="8" cy="15" r="4" />

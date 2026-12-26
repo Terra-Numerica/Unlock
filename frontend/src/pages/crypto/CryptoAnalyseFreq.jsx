@@ -7,8 +7,10 @@ import {
   calculerFrequences,
   sortedRefFrequencies,
 } from "../../crypto/cryptoConstants";
+import { useCryptoText } from "./cryptoText";
 
 export default function CryptoAnalyseFreq() {
+  const { freq: t, close, instructions, percent } = useCryptoText();
   const [texte, setTexte] = useState(TEXTE_ORIGINAL);
   const [letter, setLetter] = useState("");
   const [replacement, setReplacement] = useState("");
@@ -36,7 +38,7 @@ export default function CryptoAnalyseFreq() {
 
   return (
     <div className="crypto-panel crypto-panel--wide">
-      <Link to="/crypto" className="crypto-close" aria-label="Fermer" title="Fermer">
+      <Link to="/crypto" className="crypto-close" aria-label={close} title={close}>
         ×
       </Link>
       <button
@@ -44,66 +46,59 @@ export default function CryptoAnalyseFreq() {
         className="crypto-info-btn"
         aria-expanded={showHelp}
         aria-controls={helpId}
-        aria-label="Instructions"
-        title="Instructions"
+        aria-label={instructions}
+        title={instructions}
         onClick={() => setShowHelp((v) => !v)}
       >
         i
       </button>
-      <h1>Outil d’analyse fréquentielle</h1>
+      <h1>{t.title}</h1>
 
       <div className="crypto-panel-body">
 
         {showHelp ? (
-          <div id={helpId} className="crypto-help" role="region" aria-label="Instructions">
-            <p>
-              Dans une langue, certaines lettres reviennent bien plus souvent que d’autres. Si un texte a
-              été chiffré en remplaçant chaque lettre par une autre, la lettre la plus fréquente du
-              message chiffré correspond probablement à l’une des lettres les plus fréquentes de la langue.
-            </p>
+          <div id={helpId} className="crypto-help" role="region" aria-label={instructions}>
+            <p>{t.helpIntro}</p>
             <ol>
-              <li>
-                Comparez, dans « Fréquences », la colonne « Texte » avec la « Référence français » :
-                les pourcentages sont calculés sur la longueur totale du texte.
-              </li>
-              <li>
-                Saisissez deux lettres dans « Échanger » puis cliquez sur « Appliquer » : elles sont
-                échangées partout dans le texte courant, et les fréquences se mettent à jour.
-              </li>
-              <li>
-                Recommencez jusqu’à obtenir un texte qui a du sens. « Réinitialiser » revient au texte
-                de départ.
-              </li>
+              {t.helpSteps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
             </ol>
-            <p>Le texte original, en haut, sert de point de repère.</p>
+            <p>{t.helpOutro}</p>
           </div>
         ) : null}
 
         <div className="crypto-freq-layout">
           <div className="crypto-freq-form">
-            <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>Fréquences</h2>
+            <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>{t.frequencies}</h2>
             <div className="crypto-freq-cols">
               <div>
-                <h3 className="crypto-freq-subtitle">Texte</h3>
+                <h3 className="crypto-freq-subtitle">{t.textColumn}</h3>
                 <table className="crypto-freq-table">
                   <tbody>
                     {Object.entries(freqCalc).map(([lettre, pct]) => (
                       <tr key={lettre}>
                         <td>{lettre}</td>
-                        <td>{pct} %</td>
+                        <td>
+                          {pct}
+                          {percent}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               <div>
-                <h3 className="crypto-freq-subtitle">Référence français</h3>
+                <h3 className="crypto-freq-subtitle">{t.referenceColumn}</h3>
                 <table className="crypto-freq-table">
                   <tbody>
                     {Object.entries(freqRef).map(([lettre, pct]) => (
                       <tr key={lettre}>
                         <td>{lettre}</td>
-                        <td>{pct} %</td>
+                        <td>
+                          {pct}
+                          {percent}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -114,19 +109,19 @@ export default function CryptoAnalyseFreq() {
 
           <div className="crypto-freq-main">
             <div className="crypto-texte">
-              <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>Texte original (référence)</h2>
+              <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>{t.original}</h2>
               <p className="crypto-muted">{TEXTE_ORIGINAL}</p>
             </div>
 
             <form className="crypto-freq-form crypto-freq-swap" onSubmit={applySwap}>
-              <h2>Échanger</h2>
+              <h2>{t.swap}</h2>
               <input
                 type="text"
                 maxLength={1}
                 value={letter}
                 onChange={(e) => setLetter(e.target.value)}
                 placeholder="a"
-                aria-label="Lettre source"
+                aria-label={t.sourceLetter}
               />
               <span className="crypto-muted">⇄</span>
               <input
@@ -135,13 +130,13 @@ export default function CryptoAnalyseFreq() {
                 value={replacement}
                 onChange={(e) => setReplacement(e.target.value)}
                 placeholder="e"
-                aria-label="Lettre cible"
+                aria-label={t.targetLetter}
               />
               <button type="submit" className="crypto-btn">
                 <CryptoIcon className="crypto-btn-icon">
                   <path d="M4 12.5l5 5L20 6.5" />
                 </CryptoIcon>
-                Appliquer
+                {t.apply}
               </button>
               <button
                 type="button"
@@ -153,12 +148,12 @@ export default function CryptoAnalyseFreq() {
                   <path d="M4 12a8 8 0 1 0 2.7-6" />
                   <path d="M4 4v5h5" />
                 </CryptoIcon>
-                Réinitialiser
+                {t.reset}
               </button>
             </form>
 
             <div className="crypto-texte">
-              <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>Texte courant</h2>
+              <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>{t.current}</h2>
               <p>{texte}</p>
             </div>
           </div>
