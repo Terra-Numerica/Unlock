@@ -61,6 +61,11 @@ export const fr = {
     yes: "OUI",
     no: "NON"
   },
+  // cards taken off the board by the game ({cards}: their numbers)
+  board: {
+    cardRemoved: "Carte retirée du plateau : {cards}",
+    cardsRemoved: "Cartes retirées du plateau : {cards}",
+  },
   team: {
     // puzzle window open on the screen of a teammate
     tools: { phone: "est au téléphone", morse: "est sur le clavier Morse" },

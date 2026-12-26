@@ -28,18 +28,23 @@ export const FLIP_REMOVES = {
   97: [9, 96],
 };
 
-/** Returns flipCard(id): flip a card and apply the removals attached to it, if any. */
+/**
+ * Returns flipCard(id): flip a card and apply the removals attached to it, if any.
+ * It returns the cards which were on the board and have been removed (`isVisible`: what is on the board).
+ */
 export function createCardFlip(actions) {
-  const { setCardVisible, setCardFlipped, setMinimizedCards, setDeletedCards } =
+  const { setCardVisible, setCardFlipped, setMinimizedCards, setDeletedCards, isVisible } =
     actions;
 
   return (id) => {
     setCardFlipped(id, true);
     const removed = FLIP_REMOVES[id];
-    if (!removed) return;
+    if (!removed) return [];
+    const onBoard = removed.filter((removedId) => isVisible(removedId));
     removed.forEach((removedId) => setCardVisible(removedId, false));
     setMinimizedCards((prev) => prev.filter((cardId) => !removed.includes(cardId)));
     setDeletedCards((prev) => [...prev, ...removed]);
+    return onBoard;
   };
 }
 

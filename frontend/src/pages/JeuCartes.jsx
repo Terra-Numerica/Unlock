@@ -219,6 +219,16 @@ function JeuCartes() {
   };
 
   // Flip a card with the removals attached to it: on this screen only, then told to the team
+  // (what is on the board is read when a card is flipped, not when the callback is built)
+  const isVisibleRef = useRef(registry.isCardVisible);
+  useEffect(() => {
+    isVisibleRef.current = registry.isCardVisible;
+  }, [registry.isCardVisible]);
+  const announceRemoved = (ids) => {
+    if (!ids?.length) return;
+    const cards = ids.map(getCardLabel).join(", ");
+    triggerAlert((ids.length > 1 ? t.board.cardsRemoved : t.board.cardRemoved).replace("{cards}", cards), "info", 5000);
+  };
   const flipCardLocal = useMemo(
     () =>
       // eslint-disable-next-line react-hooks/refs -- originRef / ownFlip22 are only read when these callbacks run (events, effects)
@@ -227,14 +237,16 @@ function JeuCartes() {
         setCardFlipped: setCardFlippedLocal,
         setMinimizedCards,
         setDeletedCards,
+        isVisible: (id) => isVisibleRef.current(id),
       }),
     [setCardVisibleLocal, setCardFlippedLocal, setMinimizedCards, setDeletedCards],
   );
   const flipCard = useCallback(
     (id) => {
-      flipCardLocal(id);
+      const removed = flipCardLocal(id);
       if (id === 22) ownFlip22.current = true;
       send({ type: "flip", id });
+      return removed;
     },
     [flipCardLocal, send],
   );
@@ -266,7 +278,10 @@ function JeuCartes() {
         setCardFlippedLocal(action.id, action.value);
         break;
       case "flip":
-        flipCardLocal(action.id);
+        {
+          const removed = flipCardLocal(action.id);
+          if (live) announceRemoved(removed);
+        }
         break;
       case "visited":
         setVisitedCards((prev) => (prev.includes(action.key) ? prev : [...prev, action.key]));
@@ -457,7 +472,7 @@ function JeuCartes() {
     isVisible: registry.isCardVisible,
     isFlipped: registry.isCardFlipped,
     isMinimized: (id) => minimizedCards.includes(id),
-    flip: (id) => handleSafeCardClick(`card${id}`, () => flipCard(id)),
+    flip: (id) => handleSafeCardClick(`card${id}`, () => announceRemoved(flipCard(id))),
     minimize: (id) => setMinimizedCards((prev) => [...prev, id]),
     hasHint: (id) => `card${id}` in hintsData,
     openHint: (id) => openHintModal(`card${id}`),

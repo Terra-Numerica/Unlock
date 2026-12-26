@@ -62,6 +62,11 @@ export const en = {
     yes: "YES",
     no: "NO"
   },
+  // cards taken off the board by the game ({cards}: their numbers)
+  board: {
+    cardRemoved: "Card removed from the board: {cards}",
+    cardsRemoved: "Cards removed from the board: {cards}",
+  },
   team: {
     // puzzle window open on the screen of a teammate
     tools: { phone: "is on the phone", morse: "is on the Morse keypad" },
