@@ -11,7 +11,7 @@ L'objectif principal est de proposer une expérience ludique, mettant l'accent s
 - Prérequis : Node.js ≥ 22.
 - `npm run install:all` puis, dans deux terminaux : `npm run dev:backend` (port 3001) et `npm run dev:frontend` (Vite, proxy vers le backend).
 - Version « production » locale : `make build && npm start` → [http://localhost:3001/](http://localhost:3001/) (le backend sert aussi le frontend).
-- Les outils de l’« ordinateur du professeur » (Enigma, analyse fréquentielle, corrige) sont intégrés dans la même application : `/crypto`.
+- Les outils de l’« ordinateur du professeur » (Enigma, analyse fréquentielle, cours) sont intégrés dans la même application : `/crypto`.
 - Déploiement (Clever Cloud, serveur interne) : voir [deploy/README.md](deploy/README.md).
 
 ## Technologies employées :

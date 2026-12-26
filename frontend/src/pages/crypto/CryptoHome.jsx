@@ -9,9 +9,9 @@ export default function CryptoHome() {
         séparé.
       </p>
       <div className="crypto-grid-icons">
-        <Link to="/crypto/corrige" className="crypto-icon-card">
+        <Link to="/crypto/cours" className="crypto-icon-card">
           <span>📄</span>
-          <span>corrige_ds.txt</span>
+          <span>cours_crypto.txt</span>
         </Link>
         <Link to="/crypto/frequences" className="crypto-icon-card">
           <span>📊</span>

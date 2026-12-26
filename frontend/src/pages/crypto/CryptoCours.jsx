@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { TEXTE_ORIGINAL } from "../../crypto/cryptoConstants";
 
-export default function CryptoCorrige() {
+export default function CryptoCours() {
   return (
     <div className="crypto-panel">
-      <h1>corrige_ds.txt</h1>
+      <h1>cours_crypto.txt</h1>
       <Link to="/crypto" className="crypto-btn" style={{ textDecoration: "none", display: "inline-block", marginBottom: "1rem" }}>
         ← Retour
       </Link>

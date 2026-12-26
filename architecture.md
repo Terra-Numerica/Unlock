@@ -127,7 +127,7 @@ Tous les éléments (composants, styles, assets) sont **triés dans des dossiers
 
 L’ancienne application Django « decryptage » a été **fusionnée** dans le monorepo :
 
-- **Interface** : route React `/crypto` (Enigma, analyse fréquentielle avec mot de passe `frequence`, fichier corrige).
+- **Interface** : route React `/crypto` (Enigma, analyse fréquentielle avec mot de passe `frequence`, fichier `cours_crypto.txt`, route `/crypto/cours`).
 - **Logique Enigma** : endpoint `POST /api/crypto/enigma` sur le serveur Node (port 3001, route `/api`).
 - **Analyse fréquentielle** : calculs côté client (même algorithme que l’ancien `analyseFreq/views.py`).
 

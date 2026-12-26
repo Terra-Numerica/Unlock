@@ -7,7 +7,7 @@ import CryptoHome from "./pages/crypto/CryptoHome";
 import CryptoEnigma from "./pages/crypto/CryptoEnigma";
 import CryptoFreqAccess from "./pages/crypto/CryptoFreqAccess";
 import CryptoAnalyseFreq from "./pages/crypto/CryptoAnalyseFreq";
-import CryptoCorrige from "./pages/crypto/CryptoCorrige";
+import CryptoCours from "./pages/crypto/CryptoCours";
 
 function App() {
   return (
@@ -21,7 +21,7 @@ function App() {
         <Route path="enigma" element={<CryptoEnigma />} />
         <Route path="frequences" element={<CryptoFreqAccess />} />
         <Route path="frequences/outil" element={<CryptoAnalyseFreq />} />
-        <Route path="corrige" element={<CryptoCorrige />} />
+        <Route path="cours" element={<CryptoCours />} />
       </Route>
     </Routes>
   );
