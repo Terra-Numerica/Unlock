@@ -286,20 +286,19 @@ const PageAccueil = () => {
         <div className="modal-overlay">
           <div className="modal-content">
             <h2>{t.rulesTitle}</h2>
-            <ul>
-              {Array.isArray(t.rulesContent) ? (
-                t.rulesContent.map((rule, index) => (
-                  <li key={index} style={{ marginBottom: "10px" }}>
-                    {rule}
-                  </li>
-                ))
-              ) : (
-                <li>{t.rulesContent}</li>
-              )}
-            </ul>
-            <button className="btn-close" onClick={() => setShowRules(false)}>
-              {t.close}
-            </button>
+            <div className="rules-scroll">
+              {t.rulesContent.map((rule, index) => (
+                <p key={index} className="rules-text">
+                  {rule}
+                </p>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setShowRules(false)}
+              aria-label={t.close}
+            ></button>
           </div>
         </div>
       )}
