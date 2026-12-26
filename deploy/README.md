@@ -27,6 +27,11 @@ Mise en place, une fois :
 Déployer : `git commit …` puis `make deploy-cc` (refuse de s'exécuter hors de `main` ou avec des modifications non commitées).
 Pour publier une version avant de déployer : `make bump-patch|minor|major`, puis `git push --follow-tags`.
 
+Contrôler l'instance en ligne : `make health` (`GET /api/health`) et `make leaderboard` (`GET /api/leaderboard`).
+Par défaut, l'adresse est celle de l'application liée dans `.clever.json` (`https://app-<id>.cleverapps.io`) ;
+`HOST=<hôte ou URL>` vise une autre instance (`make health HOST=http://localhost:3001`), `CC_ALIAS=<alias>`
+choisit l'application si plusieurs sont liées.
+
 ## 2. Serveur interne (lighttpd + systemd --user)
 
 Prérequis sur le serveur, en tant que `apps` : Node ≥ 22, `rsync`, lighttpd ≥ 1.4.65 (mod_proxy + WebSocket).
