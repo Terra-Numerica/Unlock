@@ -67,17 +67,6 @@ export default function CryptoLayout() {
         <div className="laptop-lid">
           <span className="laptop-camera" aria-hidden="true" />
           <div className="laptop-screen">
-            <div className="crypto-titlebar" aria-hidden="true">
-              <span className="crypto-titlebar-dots">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="crypto-titlebar-text">
-                prof@bureau: ~{pathname.replace(/\/$/, "")}
-                <span className="crypto-cursor" />
-              </span>
-            </div>
             <main className="crypto-main">
               <Outlet />
             </main>

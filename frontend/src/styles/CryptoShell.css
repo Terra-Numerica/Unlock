@@ -264,68 +264,6 @@
   transform: rotate(-2deg);
 }
 
-/* title bar of the screen: window buttons and the path of the page, with a blinking cursor */
-.crypto-titlebar {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 6px 14px;
-  background: rgba(0, 0, 0, 0.55);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-card-mono, "Courier New", monospace);
-  font-size: 0.8rem;
-  color: #7fb8c8;
-  user-select: none;
-}
-
-.crypto-titlebar-dots {
-  display: flex;
-  gap: 6px;
-}
-
-.crypto-titlebar-dots i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-}
-
-.crypto-titlebar-dots i:first-child {
-  background: #d9534f;
-}
-
-.crypto-titlebar-dots i:nth-child(2) {
-  background: #e8b13c;
-}
-
-.crypto-titlebar-dots i:nth-child(3) {
-  background: #4cc26b;
-}
-
-.crypto-cursor {
-  display: inline-block;
-  width: 0.55em;
-  height: 1em;
-  margin-left: 3px;
-  vertical-align: text-bottom;
-  background: #00d4ff;
-  animation: crypto-blink 1.1s steps(1) infinite;
-}
-
-@keyframes crypto-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .crypto-cursor {
-    animation: none;
-  }
-}
-
 /* task bar at the bottom of the screen: desktop, pinned programs, clock */
 .crypto-taskbar {
   position: relative;
@@ -472,7 +410,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 1.25rem 1.5rem 2rem;
+  padding: 2rem 1.5rem 2rem;
   scrollbar-width: thin;
   scrollbar-color: rgba(0, 212, 255, 0.45) transparent;
 }
