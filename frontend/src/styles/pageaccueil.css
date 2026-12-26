@@ -446,6 +446,91 @@ body, html {
     gap: 28px;
 }
 
+.pseudo-field {
+    position: relative;
+    width: 240px;
+    max-width: 100%;
+    text-align: center;
+}
+
+.pseudo-input-wrap {
+    position: relative;
+}
+
+.pseudo-field .input-pseudo {
+    padding: 12px;
+    width: 240px;
+    max-width: 100%;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 2px solid rgba(0, 212, 255, 0.55);   /* clearly an input, not a disabled field */
+    background: rgba(255, 255, 255, 0.09);
+    color: white;
+    caret-color: var(--color-accent);
+    font-size: 1.1rem;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.15);
+    transition: 0.3s;
+}
+.input-pseudo::placeholder {
+    color: #c4c4c4;
+}
+
+.pseudo-field .input-pseudo--error,
+.pseudo-field .input-pseudo--error:focus {
+    border-color: var(--color-warning);
+    box-shadow: 0 0 12px rgba(255, 152, 0, 0.45);
+    animation: pseudo-shake 0.35s;
+}
+
+@keyframes pseudo-shake {
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+/* Constraint of the field, shown before any error */
+.pseudo-help {
+    margin: 8px 0 0;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    color: #999;
+}
+
+.pseudo-help--hidden {
+    visibility: hidden;     /* keeps its room, so nothing moves when the bubble appears */
+}
+
+/* Error bubble under the field, with an arrow pointing at it; it covers the help text */
+.pseudo-bubble {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    margin-top: 10px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    color: #111;
+    background: var(--color-warning);
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+.pseudo-bubble::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: var(--color-warning);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .input-pseudo--error { animation: none; }
+}
+
 .input-pseudo {
     padding: 12px;
     width: 240px;

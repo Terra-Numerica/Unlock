@@ -17,7 +17,9 @@ const PageAccueil = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [pseudo, setPseudo] = useState("");
-  const [customAlert, setCustomAlert] = useState({ show: false, message: "" });
+  const [pseudoMissing, setPseudoMissing] = useState(false);
+  const cleanPseudo = pseudo.trim();
+  const pseudoInputRef = useRef(null);
   const [language, setLanguage] = useState(localStorage.getItem("appLanguage") || "fr");
   const [showRules, setShowRules] = useState(false);
   const [showMultiplayerRoom, setShowMultiplayerRoom] = useState(false);
@@ -105,8 +107,9 @@ const PageAccueil = () => {
   }, [text, isDeleting, loopNum, typingSpeed, t]);
 
   const handleStartGame = () => {
-    if (!pseudo.trim()) {
-      triggerAlert(language === "fr" ? "Veuillez entrer votre pseudonyme" : "Please enter your nickname");
+    if (!cleanPseudo) {
+      setPseudoMissing(true);
+      pseudoInputRef.current?.focus();
       return;
     }
 
@@ -127,22 +130,15 @@ const PageAccueil = () => {
       } else {
         clearInterval(fadeOut);
         audio.pause();
-        navigate("/jeu", { state: { pseudo, language, gameMode, initialAudioTime: quitTime } });
+        navigate("/jeu", { state: { pseudo: cleanPseudo, language, gameMode, initialAudioTime: quitTime } });
       }
     }, 15);
-  };
-
-  const triggerAlert = (msg) => {
-    setCustomAlert({ show: true, message: msg });
-    setTimeout(() => {
-      setCustomAlert({ show: false, message: "" });
-    }, 3000);
   };
 
   const handleMultiplayerStart = (roomData) => {
     navigate(`/jeu/${roomData.roomCode}`, {
       state: {
-        pseudo,
+        pseudo: cleanPseudo,
         language,
         gameMode: "multi",
         ...roomData
@@ -157,7 +153,7 @@ const PageAccueil = () => {
   if (showMultiplayerRoom) {
     return (
       <MultiplayerRoom
-        pseudo={pseudo}
+        pseudo={cleanPseudo}
         language={language}
         onBack={handleBackFromRoom}
         onStartGame={handleMultiplayerStart}
@@ -170,9 +166,6 @@ const PageAccueil = () => {
       className="home-container"
       style={{ backgroundImage: `url(${bgImage})` }}
     >
-      <div className={`custom-alert-box ${customAlert.show ? "slide-down" : ""}`}>
-        {customAlert.message}
-      </div>
       <div className="overlay"></div>
       <header className="home-top-bar">
         <div className="home-top-bar-left">
@@ -241,18 +234,48 @@ const PageAccueil = () => {
             <span className="cursor"></span>
           </div>
         </div>
-        <div className="content-box">
-          <input
-            type="text"
-            className="input-pseudo"
-            placeholder={t.placeholder}
-            value={pseudo}
-            onChange={(e) => {
-              const cleanValue = e.target.value.replace(/[^a-zA-Z]/g, "");
-              setPseudo(cleanValue);
-            }}
-            maxLength={15}
-          />
+        <form
+          className="content-box"
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleStartGame();
+          }}
+        >
+          <div className="pseudo-field">
+            <div className="pseudo-input-wrap">
+            <input
+              ref={pseudoInputRef}
+              type="text"
+              className={`input-pseudo ${pseudoMissing ? "input-pseudo--error" : ""}`}
+              placeholder={t.placeholder}
+              value={pseudo}
+              onChange={(e) => {
+                // letters (accents included), digits, hyphen and single spaces; no leading space
+                const cleanValue = e.target.value
+                  .replace(/[^\p{L}\p{N} -]/gu, "")
+                  .replace(/^ +/, "")
+                  .replace(/ {2,}/g, " ");
+                setPseudo(cleanValue);
+                setPseudoMissing(false);
+              }}
+              maxLength={15}
+              aria-invalid={pseudoMissing}
+              aria-describedby="pseudo-help"
+            />
+            {pseudoMissing && (
+              <div className="pseudo-bubble" role="alert">
+                {t.pseudoRequired}
+              </div>
+            )}
+            </div>
+            <p
+              className={`pseudo-help ${pseudoMissing ? "pseudo-help--hidden" : ""}`}
+              id="pseudo-help"
+            >
+              {t.pseudoHelp}
+            </p>
+          </div>
           <div
             className={`mode-switch ${multiplayerEnabled ? "" : "mode-switch--locked"}`}
             title={multiplayerEnabled ? undefined : t.modes.soon}
@@ -281,10 +304,10 @@ const PageAccueil = () => {
               {t.modes.multi}
             </span>
           </div>
-          <button className="btn-play-special" onClick={handleStartGame}>
+          <button type="submit" className="btn-play-special">
             {t.startGame}
           </button>
-        </div>
+        </form>
       </div>
       {showRules && (
         <div className="modal-overlay">

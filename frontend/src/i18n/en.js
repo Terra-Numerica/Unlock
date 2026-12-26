@@ -23,6 +23,8 @@ export const en = {
   missionTitle: "Cryptography Mission:\nRetrieve a Lesson",
   lead: "Infiltrate the office. Decrypt the codes. Retrieve the material of the class you missed.",
   placeholder: "Your nickname...",
+  pseudoHelp: "Letters, digits, hyphen or space, 15 maximum",
+  pseudoRequired: "Please enter your nickname",
   startGame: "START THE ADVENTURE",
   rulesBtn: "Game Rules",
   rulesTitle: "Mission Rules",

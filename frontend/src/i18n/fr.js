@@ -23,6 +23,8 @@ export const fr = {
   missionTitle: "Mission cryptographie :\nrécupérer un cours",
   lead: "Infiltrez le bureau. Décryptez les codes. Récupérez le support du cours que vous avez manqué.",
   placeholder: "Votre pseudonyme...",
+  pseudoHelp: "Lettres, chiffres, tiret ou espace, 15 maximum",
+  pseudoRequired: "Veuillez saisir votre pseudonyme",
   startGame: "DÉMARRER L'AVENTURE",
   rulesBtn: "Règles du jeu",
   rulesTitle: "Règles de la Mission",
