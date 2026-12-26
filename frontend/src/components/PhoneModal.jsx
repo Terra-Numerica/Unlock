@@ -1,5 +1,5 @@
-import moonImage from "../assets/lune-telephone.png";
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
+import SoundIcon from "./SoundIcon";
 import "../styles/PhoneModal.css";
 import { EMPTY_PHONE } from "../multiplayer/phoneState";
 import audioTelephone from "../assets/audio/audio-telephone.mp3"; 
@@ -8,6 +8,7 @@ import audioTelephone from "../assets/audio/audio-telephone.mp3";
 
 const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr", value = EMPTY_PHONE, onChange }) => {
   const { input: inputValue, temp: tempLetter, lastKey, count: clickCount } = value;
+  const [showHelp, setShowHelp] = useState(false);
   const timerRef = useRef(null);
   const valueRef = useRef(value);
   useEffect(() => {
@@ -93,18 +94,34 @@ const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr", value = EMPTY_PHO
   return (
     <div className="phone-overlay">
       <div className="phone-container">
+        <button
+          type="button"
+          className="phone-tool phone-replay"
+          onClick={replaySound}
+          aria-label={lang === "en" ? "Replay the sound" : "Réécouter le son"}
+          title={lang === "en" ? "Replay the sound" : "Réécouter le son"}
+        >
+          <SoundIcon muted={false} />
+        </button>
+        <button
+          type="button"
+          className="phone-tool phone-info"
+          aria-expanded={showHelp}
+          aria-controls="phone-help"
+          aria-label="Instructions"
+          title="Instructions"
+          onClick={() => setShowHelp((v) => !v)}
+        >
+          i
+        </button>
         <button type="button" className="modal-close" onClick={onClose} aria-label={lang === "en" ? "Close" : "Fermer"}></button>
-        <div className="phone-hints">
-          <div className="hint-numbers">
-            <p>988667</p>
-            <p>5338899</p>
-            <p>555886633</p>
-            <p>888444833</p>
+        {showHelp && (
+          <div id="phone-help" className="phone-help" role="region" aria-label="Instructions">
+            {lang === "en"
+              ? "If you don't know how to enter text on this kind of keypad, do some research on first-generation mobile phones."
+              : "Si vous ne savez pas comment saisir un texte sur ce type de clavier, faites quelques recherches sur les téléphones mobiles de première génération."}
           </div>
-          <div className="hint-image" onClick={replaySound} style={{cursor: 'pointer'}} title={lang === "en" ? "Replay the sound" : "Rejouer le son"}>
-            <img src={moonImage} alt={lang === "en" ? "Moon" : "Lune"} />
-          </div>
-        </div>
+        )}
 
         {lang === "en" && (
           <p className="phone-note">
