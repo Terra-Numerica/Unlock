@@ -169,8 +169,7 @@ sae-s5-but3-escapegame/
 │   ├── server.js           # Serveur principal avec Socket.IO
 │   ├── database.sqlite     # Base de données SQLite
 │   ├── package.json        # Dépendances backend
-│   ├── package-lock.json
-│   └── Dockerfile
+│   └── package-lock.json
 ├── frontend/
 │   ├── public/
 │   │   └── assets/         # Ressources statiques
@@ -199,9 +198,7 @@ sae-s5-but3-escapegame/
 │   │   ├── socket.js       # Configuration Socket.IO client
 │   │   └── main.jsx        # Point d'entrée
 │   ├── package.json        # Dépendances frontend
-│   ├── vite.config.js      # Configuration Vite
-│   └── Dockerfile
-├── docker-compose.yml      # Orchestration Docker
+│   └── vite.config.js      # Configuration Vite
 ├── README.md               # Documentation principale
 ├── architecture.md         # Architecture du projet
 └── contributing.md         # Guide de contribution (ce fichier)
@@ -267,18 +264,18 @@ git push origin feature/ma-branche
 git clone <url-du-depot>
 cd sae-s5-but3-escapegame
 
-# 2. Lancer avec Docker 
-docker-compose up -d --build
+# 2. Installer les dépendances (Node.js ≥ 22)
+npm run install:all
 
-# 3. Accéder à l'application
-# Frontend: http://localhost:80 (ou http://localhost)
-# Backend: http://localhost:3001
+# 3. Lancer en mode développement (backend + frontend avec rechargement à chaud)
+make dev
 
-# 4. Arrêter les conteneurs
-docker-compose down
+# 4. Accéder à l'application
+# Frontend (Vite) : http://localhost:5173
+# Backend         : http://localhost:3001
 
-# 5. Voir les logs
-docker-compose logs -f
+# 5. Lancer comme en production (frontend buildé, tout servi par le backend)
+make run    # http://localhost:3001
 ```
 
 
@@ -296,62 +293,9 @@ docker-compose logs -f
 - **SQLite3** pour la base de données
 - **CORS** pour les requêtes cross-origin
 
-### DevOps
-- **Docker** et **Docker Compose**
-- **Nginx** (configuration incluse)
-
-## Utilisation de Docker
-
-Le projet est configuré pour fonctionner avec Docker Compose. Voici les commandes principales :
-
-### Démarrer le projet
-```bash
-# Construire et démarrer en arrière-plan
-docker-compose up -d --build
-
-# Construire sans démarrer
-docker-compose build
-
-# Démarrer sans reconstruire
-docker-compose up -d
-```
-
-### Gérer les conteneurs
-```bash
-# Voir l'état des conteneurs
-docker-compose ps
-
-# Voir les logs en temps réel
-docker-compose logs -f
-
-# Voir les logs d'un service spécifique
-docker-compose logs -f frontend
-docker-compose logs -f backend
-
-# Arrêter les conteneurs
-docker-compose down
-
-# Arrêter et supprimer les volumes
-docker-compose down -v
-```
-
-### Reconstruire après modifications
-```bash
-# Si vous modifiez le code, redémarrez avec :
-docker-compose restart
-
-# Si vous modifiez package.json ou Dockerfile :
-docker-compose up -d --build
-```
-
-### Accéder aux conteneurs
-```bash
-# Accéder au shell du conteneur backend
-docker-compose exec backend sh
-
-# Accéder au shell du conteneur frontend
-docker-compose exec frontend sh
-```
+### Déploiement
+- Un seul serveur Node (API + frontend statique) : Clever Cloud ou serveur interne
+  (lighttpd + systemd), voir [deploy/README.md](deploy/README.md)
 
 ## Bonnes pratiques Git
 
