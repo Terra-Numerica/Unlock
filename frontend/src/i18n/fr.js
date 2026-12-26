@@ -20,14 +20,14 @@ export const fr = {
     revisionAuthor: "Pascual Eric (Terra Numerica Sophia)"
   },
   subtitle: "ESCAPE GAME VERSION WEB",
-  missionTitle: "Mission cryptographie :\nrécupérer le sujet d'examen",
-  lead: "Infiltrez le bureau. Décryptez les codes. Récupérez le sujet.",
+  missionTitle: "Mission cryptographie :\nrécupérer un cours",
+  lead: "Infiltrez le bureau. Décryptez les codes. Récupérez le support du cours que vous avez manqué.",
   placeholder: "Votre pseudonyme...",
   startGame: "DÉMARRER L'AVENTURE",
   rulesBtn: "Règles du jeu",
   rulesTitle: "Règles de la Mission",
   rulesContent: [
-    "Bienvenue dans un escape game consacré à la cryptographie, l’art de protéger et de décoder des messages. Votre mission : récupérer la fameuse copie d’examen en résolvant une série d’énigmes qui vous font découvrir et manipuler des techniques de chiffrement. Chaque énigme résolue vous donne de nouveaux indices qui vous rapprochent de l’objectif final.",
+    "Bienvenue dans un escape game consacré à la cryptographie, l’art de protéger et de décoder des messages. Vous avez manqué un cours essentiel pour l’examen à venir : le support du professeur est enfermé dans son bureau. Votre mission : le récupérer en résolvant une série d’énigmes qui vous font découvrir et manipuler des techniques de chiffrement. Chaque énigme résolue vous donne de nouveaux indices qui vous rapprochent de l’objectif final.",
     "Le jeu se joue seul (mode solo) ou en équipe (mode multijoueur).",
     "En mode multijoueur, une salle correspond à une équipe : tous les joueurs de la salle coopèrent, avec le même plateau de cartes et le même chronomètre, pour atteindre ensemble l’objectif. Il n’y a pas d’adversaire : le seul ennemi, c’est le temps.",
     "Déroulement type : un joueur crée la salle (de 2 à 7 joueurs) et communique le code aux autres ; chacun rejoint la salle avec son pseudo et se déclare prêt ; le créateur lance alors la partie pour toute l’équipe.",
@@ -37,7 +37,7 @@ export const fr = {
     "Faites attention aux cartes malus : chacune entraîne une pénalité importante, avec une perte de temps d’au moins 5 minutes.",
     "Les énigmes sont variées et font appel à de nombreux systèmes de décodage tels que : le code Morse, le chiffrement de César, la machine Enigma, le SHA-256, et bien d’autres.",
     "La rapidité est un atout important, mais prendre le temps d’analyser les indices peut parfois faciliter la résolution d’une série d’énigmes.",
-    "Pour gagner, le joueur ou l’équipe doit résoudre toutes les énigmes avant la fin du temps imparti et mettre la main sur la copie d’examen.",
+    "Pour gagner, le joueur ou l’équipe doit résoudre toutes les énigmes avant la fin du temps imparti et mettre la main sur le support de cours.",
     "Bonne chance à vous, chers détectives !!!"
   ],
   close: "Fermer",
@@ -61,7 +61,7 @@ export const fr = {
   },
   victory: {
     congrats: "BRAVO",
-    text: "Vous avez gagné la partie. La copie d'examen a été récupérée avec succès.",
+    text: "Vous avez gagné la partie. Le support de cours a été récupéré avec succès.",
     seeRanking: "Voir le classement",
     reviewResult: "Revoir votre résultat",
     returnHome: "Retour à l'accueil",
