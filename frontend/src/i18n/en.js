@@ -37,8 +37,6 @@ export const en = {
   soundOn: "Turn the sound on",
   soundOff: "Turn the sound off",
   rulesTitle: "Mission Rules",
-  rulesWarning:
-    "Warning: multiplayer mode is not available in this version. The paragraphs about it describe how it will work.",
   rulesContent: [
     "Welcome to an escape game about cryptography, the art of protecting and decoding messages. You missed a lesson that is essential for the upcoming exam: the professor’s course material is locked in the office. Your mission: retrieve it by solving a series of puzzles that let you discover and use encryption techniques. Each puzzle you solve gives you new clues that bring you closer to the final goal.",
     "The game was designed in France: some answers are French words.",
@@ -57,8 +55,7 @@ export const en = {
   close: "Close",
   modes: {
     solo: "Solo mode",
-    multi: "Multiplayer mode",
-    soon: "Multiplayer mode coming soon"
+    multi: "Multiplayer mode"
   },
   quitModal: {
     title: "Do you really want to quit the game?",

@@ -29,8 +29,6 @@ const PageAccueil = () => {
   const audioRef = useRef(globalAudio);
   const t = language === "fr" ? fr : en;
   const [gameMode, setGameMode] = useState("solo");
-  // The multiplayer mode is still under development: its switch is only enabled with ?multi in the URL
-  const multiplayerEnabled = new URLSearchParams(location.search).has("multi");
 
   useEffect(() => {
     localStorage.setItem("appLanguage", language);
@@ -253,10 +251,7 @@ const PageAccueil = () => {
               {t.pseudoHelp}
             </p>
           </div>
-          <div
-            className={`mode-switch ${multiplayerEnabled ? "" : "mode-switch--locked"}`}
-            title={multiplayerEnabled ? undefined : t.modes.soon}
-          >
+          <div className="mode-switch">
             <span
               className={`mode-switch-label ${gameMode === "solo" ? "active" : ""}`}
               onClick={() => setGameMode("solo")}
@@ -268,7 +263,6 @@ const PageAccueil = () => {
               role="switch"
               aria-checked={gameMode === "multi"}
               aria-label={`${t.modes.solo} / ${t.modes.multi}`}
-              disabled={!multiplayerEnabled}
               className="mode-switch-toggle"
               onClick={() => setGameMode(gameMode === "multi" ? "solo" : "multi")}
             >
@@ -276,7 +270,7 @@ const PageAccueil = () => {
             </button>
             <span
               className={`mode-switch-label ${gameMode === "multi" ? "active" : ""}`}
-              onClick={() => multiplayerEnabled && setGameMode("multi")}
+              onClick={() => setGameMode("multi")}
             >
               {t.modes.multi}
             </span>
@@ -292,9 +286,6 @@ const PageAccueil = () => {
           <div className="modal-content">
             <h2>{t.rulesTitle}</h2>
             <div className="rules-scroll">
-              <p className="rules-warning" role="note">
-                {t.rulesWarning}
-              </p>
               {t.rulesContent.map((rule, index) => (
                 <p key={index} className="rules-text">
                   {rule}
