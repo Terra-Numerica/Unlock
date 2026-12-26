@@ -416,6 +416,7 @@ function JeuCartes() {
           onClose={() => setShowPhone(false)}
           onVerify={handlePhoneVerify}
           isMuted={isMuted}
+          lang={currentLang}
         />
       )}
       {showMorseHelp && (

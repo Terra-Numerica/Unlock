@@ -2,7 +2,7 @@ import moonImage from "../assets/lune-telephone.png";
 import React, { useState, useRef, useEffect } from "react";
 import "../styles/PhoneModal.css";
 import audioTelephone from "../assets/audio/audio-telephone.mp3"; 
-const PhoneModal = ({ onClose, onVerify, isMuted }) => { 
+const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr" }) => { 
   const [inputValue, setInputValue] = useState("");
   const [tempLetter, setTempLetter] = useState("");
   const [lastKey, setLastKey] = useState(null);
@@ -104,10 +104,16 @@ const PhoneModal = ({ onClose, onVerify, isMuted }) => {
             <p>555886633</p>
             <p>888444833</p>
           </div>
-          <div className="hint-image" onClick={replaySound} style={{cursor: 'pointer'}} title="Rejouer le son">
-            <img src={moonImage} alt="Lune" />
+          <div className="hint-image" onClick={replaySound} style={{cursor: 'pointer'}} title={lang === "en" ? "Replay the sound" : "Rejouer le son"}>
+            <img src={moonImage} alt={lang === "en" ? "Moon" : "Lune"} />
           </div>
         </div>
+
+        {lang === "en" && (
+          <p className="phone-note">
+            The professor is French: his name is the French word for what you see here. Type it in French.
+          </p>
+        )}
 
         <div className="phone-screen">
           <div className="screen-text">
@@ -136,7 +142,7 @@ const PhoneModal = ({ onClose, onVerify, isMuted }) => {
           </button>
         </div>
         <button className="phone-close" onClick={onClose}>
-          Quitter
+          {lang === "en" ? "Quit" : "Quitter"}
         </button>
       </div>
     </div>

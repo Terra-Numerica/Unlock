@@ -38,6 +38,7 @@ export const en = {
     "Warning: multiplayer mode is not available in this version. The paragraphs about it describe how it will work.",
   rulesContent: [
     "Welcome to an escape game about cryptography, the art of protecting and decoding messages. You missed a lesson that is essential for the upcoming exam: the professor’s course material is locked in the office. Your mission: retrieve it by solving a series of puzzles that let you discover and use encryption techniques. Each puzzle you solve gives you new clues that bring you closer to the final goal.",
+    "The game was designed in France: some answers are French words.",
     "The game is played alone (solo mode) or as a team (multiplayer mode).",
     "In multiplayer mode, a room is a team: all the players in the room cooperate, with the same board of cards and the same timer, to reach the goal together. There is no opponent: your only enemy is time.",
     "Typical flow: one player creates the room (2 to 7 players) and gives the code to the others; everyone joins the room with their nickname and declares themselves ready; the creator then starts the game for the whole team.",
