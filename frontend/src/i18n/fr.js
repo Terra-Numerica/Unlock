@@ -40,8 +40,8 @@ export const fr = {
   rulesContent: [
     "Bienvenue dans un escape game consacré à la cryptographie, l’art de protéger et de décoder des messages. Vous avez manqué un cours essentiel pour l’examen à venir : le support du professeur est enfermé dans son bureau. Votre mission : le récupérer en résolvant une série d’énigmes qui vous font découvrir et manipuler des techniques de chiffrement. Chaque énigme résolue vous donne de nouveaux indices qui vous rapprochent de l’objectif final.",
     "Le jeu se joue seul (mode solo) ou en équipe (mode multijoueur).",
-    "En mode multijoueur, une salle correspond à une équipe : tous les joueurs de la salle coopèrent, avec le même plateau de cartes et le même chronomètre, pour atteindre ensemble l’objectif. Il n’y a pas d’adversaire : le seul ennemi, c’est le temps.",
-    "Déroulement type : un joueur crée la salle (de 2 à 7 joueurs) et communique le code aux autres ; chacun rejoint la salle avec son pseudo et se déclare prêt ; le créateur lance alors la partie pour toute l’équipe.",
+    "En mode multijoueur, une room correspond à une équipe : tous les joueurs de la room coopèrent, avec le même plateau de cartes et le même chronomètre, pour atteindre ensemble l’objectif. Il n’y a pas d’adversaire : le seul ennemi, c’est le temps.",
+    "Déroulement type : un joueur crée la room (de 2 à 7 joueurs) et communique le code aux autres ; chacun rejoint la room avec son pseudo et se déclare prêt ; le créateur lance alors la partie pour toute l’équipe.",
     "Pendant la partie, ce que fait un joueur (cartes retournées, retirées ou découvertes) est visible par toute l’équipe, et une carte malus pénalise tout le monde. Répartissez-vous les cartes et les énigmes, et partagez vos découvertes à voix haute. Un joueur déconnecté peut revenir en rechargeant la page : il retrouve le plateau de l’équipe. À la victoire, l’équipe n’occupe qu’une seule ligne du classement.",
     "Chaque partie dure au maximum 60 minutes.",
     "Les cartes sont votre principal outil : observez-les, cliquez sur les numéros repérés pour en découvrir de nouvelles, et cherchez les indices qu’elles contiennent.",
