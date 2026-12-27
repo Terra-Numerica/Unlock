@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import "../styles/ClavierMorse.css";
 import morseSound from "../assets/audio/audio-clavier-morse.mp3";
+import { useSoundEffect } from "../hooks/useSoundEffect";
 
 const MORSE_CODE = {
   A: ".-",
@@ -51,27 +52,11 @@ const ROWS = {
 const drawCode = (code) => [...code].map((c) => (c === "." ? "•" : "–")).join(" ");
 
 // `code`: the word to type; `unlocks`: the card it brings (both from cards.yml)
-const ClavierMorse = ({ code, unlocks, onClose, onSuccess, lang = "fr" }) => {
+const ClavierMorse = ({ code, unlocks, onClose, onSuccess, isMuted, lang = "fr" }) => {
   const [input, setInput] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 
-  useEffect(() => {
-    const audio = new Audio(morseSound);
-    audio.loop = true;
-    audio.volume = 0.5;
-
-    const playPromise = audio.play();
-
-    if (playPromise !== undefined) {
-      playPromise.catch((error) => {
-        console.log("Audio playback blocked:", error);
-      });
-    }
-    return () => {
-      audio.pause();
-      audio.currentTime = 0;
-    };
-  }, []);
+  useSoundEffect(morseSound, { muted: isMuted, loop: true, volume: 0.5 });
 
   const handleKeyPress = (char) => {
     if (isSuccess) return;

@@ -1,23 +1,19 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "../styles/pageaccueil.css";
 import bgImage from "../assets/background.webp";
 import logoTerra from "../assets/logo-terraNumerica.png";
 import MultiplayerRoom from "../components/MultiplayerRoom";
 import CrtTerminal from "../components/CrtTerminal";
 import SoundIcon from "../components/SoundIcon";
-import musicFile from "../assets/audio/audioJeu.mp3";
+import { useBackgroundMusic } from "../hooks/useBackgroundMusic";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import { publicUrl } from "../utils/paths";
 import { APP_VERSION } from "../utils/version";
 
-const globalAudio = new Audio(musicFile);
-globalAudio.loop = true;
-
 const PageAccueil = () => {
   const navigate = useNavigate();
-  const location = useLocation();
   const [pseudo, setPseudo] = useState("");
   const [pseudoMissing, setPseudoMissing] = useState(false);
   const cleanPseudo = pseudo.trim();
@@ -25,8 +21,7 @@ const PageAccueil = () => {
   const [language, setLanguage] = useState(localStorage.getItem("appLanguage") || "fr");
   const [showRules, setShowRules] = useState(false);
   const [showMultiplayerRoom, setShowMultiplayerRoom] = useState(false);
-  const [isMuted, setIsMuted] = useState(localStorage.getItem("isMuted") === "true");
-  const audioRef = useRef(globalAudio);
+  const { isMuted, setIsMuted, fadeOut, stop } = useBackgroundMusic();
   const t = language === "fr" ? fr : en;
   const [gameMode, setGameMode] = useState("solo");
 
@@ -34,52 +29,6 @@ const PageAccueil = () => {
     localStorage.setItem("appLanguage", language);
     document.documentElement.lang = language;
   }, [language]);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    const savedTime = localStorage.getItem("lastAudioTime");
-    const startTime = location.state?.initialAudioTime || parseFloat(savedTime) || 0;
-
-    if (audio.paused) {
-      audio.currentTime = startTime;
-    }
-    audio.volume = 0;
-
-    const playAudio = () => {
-      if (localStorage.getItem("isMuted") !== "true") {
-        audio.play().then(() => {
-          let v = 0;
-          const fadeIn = setInterval(() => {
-            if (v < 0.45) {
-              v += 0.05;
-              audio.volume = Math.min(v, 0.45);
-            } else { clearInterval(fadeIn); }
-          }, 30);
-        }).catch(() => {});
-      }
-    };
-
-    const saveInterval = setInterval(() => {
-      if (!audio.paused) localStorage.setItem("lastAudioTime", audio.currentTime);
-    }, 1000);
-
-    window.addEventListener('click', playAudio, { once: true });
-    if (localStorage.getItem("isMuted") !== "true") playAudio();
-
-    return () => {
-      window.removeEventListener('click', playAudio);
-      clearInterval(saveInterval);
-    };
-  }, [location.state]);
-
-  useEffect(() => {
-    localStorage.setItem("isMuted", isMuted);
-    if (isMuted) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play().catch(() => {});
-    }
-  }, [isMuted]);
 
   const handleStartGame = () => {
     if (!cleanPseudo) {
@@ -93,35 +42,16 @@ const PageAccueil = () => {
     return;
   }
 
-    const audio = audioRef.current;
-    const quitTime = audio.currentTime;
-    localStorage.setItem("lastAudioTime", quitTime);
-
-    let vol = audio.volume;
-    const fadeOut = setInterval(() => {
-      if (vol > 0.05) {
-        vol -= 0.1;
-        audio.volume = Math.max(vol, 0);
-      } else {
-        clearInterval(fadeOut);
-        audio.pause();
-        navigate("/jeu", { state: { pseudo: cleanPseudo, language, gameMode, initialAudioTime: quitTime } });
-      }
-    }, 15);
+    fadeOut().then(() => navigate("/jeu", { state: { pseudo: cleanPseudo, language, gameMode } }));
   };
 
   const handleMultiplayerStart = (roomData) => {
-    // the game page has its own player: stop this one, and go on from where it was
-    const audio = audioRef.current;
-    const quitTime = audio.currentTime;
-    localStorage.setItem("lastAudioTime", quitTime);
-    audio.pause();
+    stop();
     navigate(`/jeu/${roomData.roomCode}`, {
       state: {
         pseudo: cleanPseudo,
         language,
         gameMode: "multi",
-        initialAudioTime: quitTime,
         ...roomData
       }
     });

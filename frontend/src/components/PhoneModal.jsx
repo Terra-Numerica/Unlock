@@ -2,7 +2,8 @@ import React, { useRef, useEffect, useState } from "react";
 import SoundIcon from "./SoundIcon";
 import "../styles/PhoneModal.css";
 import { EMPTY_PHONE } from "../multiplayer/phoneState";
-import audioTelephone from "../assets/audio/audio-telephone.mp3"; 
+import audioTelephone from "../assets/audio/audio-telephone.mp3";
+import { useSoundEffect } from "../hooks/useSoundEffect";
 // What is typed on the phone is held by the game page (`value`, changed through `onChange`), so that the
 // players of a team see the same screen (see multiplayer/phoneState.js).
 
@@ -16,20 +17,7 @@ const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr", value = EMPTY_PHO
   });
   const update = (patch) => onChange({ ...valueRef.current, ...patch });
 
-  const audioRef = useRef(new Audio(audioTelephone));
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    
-    if (!isMuted) {
-      audio.play().catch((e) => console.log("Audio playback blocked:", e));
-    }
-
-    return () => {
-      audio.pause();
-      audio.currentTime = 0;
-    };
-  }, [isMuted]);
+  const replaySound = useSoundEffect(audioTelephone, { muted: isMuted });
 
   const keys = {
     1: ".,!",
@@ -84,12 +72,6 @@ const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr", value = EMPTY_PHO
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, []);
-  const replaySound = () => {
-    if (!isMuted) {
-      audioRef.current.currentTime = 0;
-      audioRef.current.play();
-    }
-  };
 
   return (
     <div className="phone-overlay">

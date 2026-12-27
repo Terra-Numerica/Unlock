@@ -249,7 +249,8 @@ sont branchées sur l'état de la page.
 | `hooks/useHints.js` | Indices par énigme (blocs `hint` du YAML, gratuits) ; « Révéler la solution » coûte `defaults.hint_penalty` minutes et fait apparaître la carte `reveals` |
 | `hooks/useGameTimer.js` | Chronomètre |
 | `hooks/useVictoryFlow.js` | Mot de passe final et enregistrement du score |
-| `hooks/useGameAudio.js` | Sons |
+| `audio/music.js` (testé) + `hooks/useBackgroundMusic.js` | Musique de fond, partagée par l'accueil et le jeu : fondus, bouton muet, reprise de la position |
+| `hooks/useSoundEffect.js` | Bruitage d'une fenêtre (téléphone, clavier Morse) ; le bouton muet le coupe aussi, sauf si `MUTE_SILENCES_EFFECTS` (`constants/game.js`) est à `false` |
 | `constants/game.js` | Durée de la partie |
 | `socket.js` | Client Socket.IO (mode équipe) |
 | `i18n/fr.js`, `i18n/en.js` | Textes de l'interface (importés dans `JeuCartes.jsx`, langue choisie à l'accueil) |
@@ -340,7 +341,7 @@ make run      # build puis tout servi sur http://localhost:3001
 make test     # tests backend + frontend
 ```
 
-- Tests frontend : `vitest` (`game/cardsMeta`, `game/boardOrder`, `game/boardLayout`, `utils/cardLocks`, `multiplayer/applyTeamAction`,
+- Tests frontend : `vitest` (`game/cardsMeta`, `game/boardOrder`, `game/boardLayout`, `utils/cardLocks`, `multiplayer/applyTeamAction`, `audio/music`,
   `utils/time`, `crypto/cryptoConstants`, fichiers `*.test.js`).
 - Tests backend : `roomStore.test.js`, `rooms.socket.test.js` (vrais sockets), `scores.test.js`, `cryptoEnigma.test.js`.
 - Pour vérifier un marqueur, ouvrir la carte et survoler : le halo cyan et le

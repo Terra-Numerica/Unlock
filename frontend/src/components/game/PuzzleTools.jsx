@@ -24,6 +24,7 @@ function PuzzleTools({ tools, isMuted, lang }) {
           unlocks={getCardLabel(morse.unlocks)}
           onClose={() => tools.close("morse")}
           onSuccess={tools.solveMorse}
+          isMuted={isMuted}
           lang={lang}
         />
       )}

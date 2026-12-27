@@ -5,7 +5,6 @@ import { readRoomSession } from "../multiplayer/roomSession";
 import { applyTeamAction } from "../multiplayer/applyTeamAction";
 import { EMPTY_PHONE } from "../multiplayer/phoneState";
 import "../styles/JeuCartes.css";
-import musicFile from "../assets/audio/audioJeu.mp3";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import QuitModal from "../components/game/QuitModal";
@@ -25,7 +24,7 @@ import { useBoard } from "../hooks/useBoard";
 import { useVisitedCards } from "../hooks/useVisitedCards";
 import { useCardNavigation } from "../hooks/useCardNavigation";
 import { usePuzzleTools } from "../hooks/usePuzzleTools";
-import { useGameAudio } from "../hooks/useGameAudio";
+import { useBackgroundMusic } from "../hooks/useBackgroundMusic";
 import { useCustomAlert } from "../hooks/useCustomAlert";
 import { useGameTimer } from "../hooks/useGameTimer";
 import { usePenalty } from "../hooks/usePenalty";
@@ -60,14 +59,7 @@ function JeuCartes() {
   const [zoomedCardId, setZoomedCardId] = useState(null);
   const [zoomedProp, setZoomedProp] = useState(null);
 
-  const savedTime = localStorage.getItem("lastAudioTime");
-  const initialAudioTime =
-    location.state?.initialAudioTime || parseFloat(savedTime) || 0;
-
-  const { isMuted, setIsMuted, fadeOutAndNavigate } = useGameAudio({
-    musicFile,
-    initialAudioTime,
-  });
+  const { isMuted, setIsMuted, fadeOut } = useBackgroundMusic();
   const { customAlert, triggerAlert } = useCustomAlert();
 
   const board = useBoard({ send, lang: currentLang, t, triggerAlert });
@@ -182,7 +174,7 @@ function JeuCartes() {
 
   const confirmQuit = () => {
     room.leave();
-    fadeOutAndNavigate(navigate, "/");
+    fadeOut().then(() => navigate("/"));
   };
 
   useEffect(() => {
