@@ -205,7 +205,7 @@ function JeuCartes() {
     }
   }, [showGameOverModal, navigate]);
 
-  const handleSafeCardClick = (cardId, action) => {
+  const handleSafeCardClick = useCallback((cardId, action) => {
     if (!action) return;
     if (visitedCards.includes(cardId)) {
       triggerAlert(
@@ -218,7 +218,7 @@ function JeuCartes() {
     }
     markVisited(cardId);
     action();
-  };
+  }, [visitedCards, currentLang, triggerAlert, markVisited]);
 
   // Flip a card with the removals attached to it: on this screen only, then told to the team
   // (what is on the board is read when a card is flipped, not when the callback is built)

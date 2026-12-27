@@ -136,6 +136,7 @@ export const fr = {
       "already-started": "La partie a déjà commencé.",
       "nobody-ready": "Au moins un autre joueur doit être prêt pour lancer la partie.",
       "not-host": "Seul l’hôte peut lancer la partie.",
+      disconnected: "La connexion au serveur a été coupée : vous n’êtes plus dans la room. Créez-en une ou rejoignez-la de nouveau.",
       default: "Une erreur est survenue.",
     },
   },

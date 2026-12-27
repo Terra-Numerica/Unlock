@@ -137,6 +137,7 @@ export const en = {
       "already-started": "The game has already started.",
       "nobody-ready": "At least one other player must be ready to start the game.",
       "not-host": "Only the host can start the game.",
+      disconnected: "The connection to the server was lost: you are no longer in the room. Create one or join it again.",
       default: "Something went wrong.",
     },
   },

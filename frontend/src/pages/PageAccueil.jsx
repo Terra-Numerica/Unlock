@@ -32,6 +32,7 @@ const PageAccueil = () => {
 
   useEffect(() => {
     localStorage.setItem("appLanguage", language);
+    document.documentElement.lang = language;
   }, [language]);
 
   useEffect(() => {

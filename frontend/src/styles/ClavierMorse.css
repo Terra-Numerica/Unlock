@@ -7,8 +7,9 @@
   height: 100vh;
   background: rgba(0, 0, 0, 0.85);
   display: flex;
-  justify-content: center;
-  align-items: center;
+  overflow: hidden auto;
+  padding: 16px 0; /* room for the close button */
+  box-sizing: border-box;
   z-index: 10000;
   animation: fadeInMorse 0.3s ease;
 }
@@ -30,6 +31,7 @@
   padding: 30px;
   width: 90%;
   max-width: 800px;
+  margin: auto; /* centred, without cutting the top when it does not fit */
   position: relative;
   text-align: center;
   box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
@@ -130,13 +132,37 @@
 .morse-key[data-code]:hover::after { opacity: 1; }
 @media (hover: none) { .morse-key[data-code]:focus::after { opacity: 1; } }
 
+/* Narrow screens: the ten keys of a row share the width, taller than wide to stay easy to touch */
 @media (max-width: 640px) {
-  .morse-key { width: 34px; height: 34px; font-size: 1.15rem; }
-  .morse-key--wide { width: 70px; border-radius: 17px; }
+  .morse-modal-content { width: 96%; padding: 12px 8px; box-sizing: border-box; }
+  .morse-keyboard { padding: 16px 4px 18px; }
+  .morse-key {
+    width: min(34px, calc((96vw - 90px) / 10));
+    height: 40px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    box-shadow: 0 0 0 2px #c5c8ce, 0 4px 6px 1px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.18);
+  }
+  .morse-key--wide { width: min(70px, calc((96vw - 90px) / 5)); }
+  .morse-row { gap: 6px; }
+  .morse-row--1, .morse-row--2, .morse-row--3 { transform: none; }
+  /* the code of a key at the edge of a row stays on screen */
+  .morse-key:first-child::after { left: 0; transform: none; }
+  .morse-key:last-child::after { left: auto; right: 0; transform: none; }
+}
+
+/* Low screens (a phone held sideways) */
+@media (max-height: 500px) {
+  .morse-modal-content { padding: 10px 12px; box-sizing: border-box; }
+  .morse-modal-content h2 { margin: 0 0 8px; padding-bottom: 4px; font-size: 1rem; }
+  .morse-display { min-height: 0; margin-bottom: 8px; padding: 6px; font-size: 1.2rem; }
+  .morse-keyboard { gap: 9px; padding: 10px 8px 12px; }
+  .morse-key { height: 34px; }
+}
+@media (max-height: 500px) and (min-width: 641px) {
+  .morse-key { width: 40px; font-size: 1.25rem; }
+  .morse-key--wide { width: 84px; }
   .morse-row { gap: 9px; }
-  .morse-row--1 { transform: translateX(8px); }
-  .morse-row--2 { transform: translateX(16px); }
-  .morse-row--3 { transform: translateX(24px); }
 }
 
 .morse-display {

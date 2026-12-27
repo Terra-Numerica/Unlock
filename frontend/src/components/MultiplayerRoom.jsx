@@ -57,14 +57,27 @@ const MultiplayerRoom = ({ pseudo, language, onBack, onStartGame }) => {
       onStartGame?.({ roomCode: roomCodeRef.current });
     };
 
+    // In the lobby the server forgets a player whose connection drops: say so, and go back to the entry
+    const onDisconnect = () => {
+      if (!roomCodeRef.current) return;
+      roomCodeRef.current = "";
+      clearRoomSession();
+      setRoomCode("");
+      setRoomCreated(false);
+      setPlayers([]);
+      setMessage(text.errors.disconnected);
+    };
+
     socket.on("room-update", onRoomUpdate);
     socket.on("game-started", onGameStarted);
+    socket.on("disconnect", onDisconnect);
 
     return () => {
       socket.off("room-update", onRoomUpdate);
       socket.off("game-started", onGameStarted);
+      socket.off("disconnect", onDisconnect);
     };
-  }, [onStartGame]);
+  }, [onStartGame, text]);
 
   // The server answers with the code of the room and the token of the player (kept to come back after a reload)
   const enterRoom = (res) => {

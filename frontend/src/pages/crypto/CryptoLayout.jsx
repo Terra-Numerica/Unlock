@@ -58,6 +58,9 @@ export default function CryptoLayout() {
   // language of the tab (?lang= in the address), kept for the pages through a context
   const [lang] = useState(readCryptoLanguage);
   const t = CRYPTO_TEXTS[lang];
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   // AZERTY keyboard for the French version, QWERTY for the English one
   const keyboardImg = lang === "en" ? keyboardEn : keyboardFr;
   return (
