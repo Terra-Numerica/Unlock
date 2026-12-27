@@ -10,3 +10,6 @@ frontend/assets-src/props/
 
 # Solution of the game: not for the public repository
 walkthrough.md
+
+# Generated PDFs
+*.pdf
