@@ -22,7 +22,7 @@ Trois couches se partagent le travail :
 | Couche | Contenu | Où |
 |---|---|---|
 | **Données et règles** | Images des cartes, marqueurs, prérequis, cartes retirées, indices, réponses, pénalités | `frontend/assets-src/cards/` (`card-NNN.png`, `cards.yml`) |
-| **Mécaniques** | Application des règles, clavier Morse, téléphone, rotors, mode équipe | `game/`, `pages/JeuCartes.jsx`, `components/` |
+| **Mécaniques** | Application des règles, clavier Morse, téléphone, rotors, mode équipe | `game/`, `hooks/`, `components/` |
 | **Présentation** | Composition d'une carte, boutons, fenêtres, styles | `components/game/`, `styles/` |
 
 Le YAML décrit le jeu : le graphe des cartes, leur comportement (pénalité, scène, fusion, retraits,
@@ -133,7 +133,7 @@ quel que soit leur numéro. La règle est dans `game/boardOrder.js` (`placeCard`
   trouvée se place à la fin de la rangée de cette carte, juste avant la scène suivante, au
   lieu de tomber après tout le reste.
 
-`JeuCartes.jsx` tient la séquence (`boardSequence`, exposée dans le contexte sous le nom `sequence`) :
+`hooks/useBoard.js` tient la séquence (exposée dans le contexte sous le nom `sequence`) :
 toute apparition passe par `setCardVisible`, et la carte d'origine du marqueur cliqué est transmise
 par `openCard(id, from)`. Les révélations sans marqueur (indices, téléphone, fusion) s'ajoutent
 à la fin.
@@ -194,7 +194,7 @@ Trois mécanismes distincts, à ne pas confondre :
   donc avoir la 67 ne suffit pas (« résous d'abord l'énigme de la carte 67 »).
 - **Bouton « Retour »** (en-tête) : quand le joueur passe d'une carte à une autre qu'il a déjà
   (pastille « requise », marqueur vers une carte possédée), `focusCard(id, from)` mémorise la carte
-  de départ dans `navStack` (`JeuCartes.jsx`). Le bouton revient à la dernière carte mémorisée qui est
+  de départ dans `navStack` (`hooks/useCardNavigation.js`). Le bouton revient à la dernière carte mémorisée qui est
   encore sur le bureau (les cartes retirées par le jeu sont ignorées) ; il est grisé quand il n'y
   en a plus.
 - `handleSafeCardClick` protège contre un double clic : une action donnée n'est
@@ -218,7 +218,12 @@ sont branchées sur l'état de la page.
 
 | Fichier | Rôle |
 |---|---|
-| `pages/JeuCartes.jsx` | Page : assemble tout, tient l'état (réduites, supprimées, visitées), fournit le contexte, calcule les verrous |
+| `pages/JeuCartes.jsx` | Page : assemble les hooks et les composants, ouvre les cartes (`openCard`), fournit le contexte |
+| `hooks/useBoard.js` | Cartes posées, retournées, réduites, retirées, leur ordre ; fusion ; ouverture de l'ordinateur |
+| `hooks/useVisitedCards.js` | Ce qui a déjà servi (une seule fois par carte) |
+| `hooks/useCardNavigation.js` | Passage d'une carte à une autre, bouton « Retour » |
+| `hooks/usePuzzleTools.js` + `components/game/PuzzleTools.jsx` | Claviers (téléphone, Morse) : ouverture, saisie partagée, réponses |
+| `components/game/GameToasts.jsx` | Messages du jeu et coéquipiers occupés sur un clavier |
 | `components/game/GameBoard.jsx` | Le bureau : une boucle sur la séquence des cartes (`Card` ou `MalusCard`), la couche des pénalités et la barre des cartes réduites |
 | `components/game/GameHeader.jsx` | Barre du haut (chronomètre, cartes retirées, retour, son, quitter) |
 | `components/game/PasswordVictoryPanel.jsx` | Saisie du dernier mot, puis bouton « Terminer la partie » |
@@ -279,7 +284,7 @@ les actions.
 Les actions sont `visible`, `flipped`, `flip`, `visited`, `penalty` et `complete`. **Tout nouvel effet
 sur le plateau** doit passer par l'une d'elles ; un nouveau type d'action demande de l'envoyer
 (`send`), de l'accepter dans `cleanAction` et de l'appliquer dans `applyTeamAction`
-(`pages/JeuCartes.jsx`), qui sert aussi à rejouer le journal après un rechargement.
+(`multiplayer/applyTeamAction.js`, testé), qui sert aussi à rejouer le journal après un rechargement.
 
 ---
 
@@ -298,7 +303,7 @@ sur le plateau** doit passer par l'une d'elles ; un nouveau type d'action demand
 | Changer une réponse d'énigme | `cards.yml` : `code` (téléphone, Morse) ou marqueurs (choix) ; vérifier ensuite le bloc `hint` |
 | Changer le mot de passe final | `final_password` dans `cards.yml` |
 | Changer la durée, le coût d'une solution révélée, la pénalité des malus | durée (60 min) : `GAME_TIME_SECONDS` dans `constants/game.js` **et** `backend/sockets/roomStore.js` ; solution : `defaults.hint_penalty` dans `cards.yml` ; malus : `defaults.malus` ou `penalty` dans `cards.yml` |
-| Changer le texte d'un indice ou un message | indices : blocs `hint` de `cards.yml` ; messages : `i18n/fr.js` / `en.js`, mais plusieurs sont encore en dur en français (`JeuCartes.jsx`, `utils/cardLocks.js`, `hooks/`) ; malus : `cards.yml` |
+| Changer le texte d'un indice ou un message | indices : blocs `hint` de `cards.yml` ; messages : `i18n/fr.js` / `en.js`, mais plusieurs sont encore en dur en français (`utils/cardLocks.js`, `hooks/`) ; malus : `cards.yml` |
 | Changer l'en-tête ou la barre de réponse | `GameHeader.jsx`, `PasswordVictoryPanel.jsx` (`.game-hud`, `.hud-*` dans le CSS) |
 | Changer la police des chaînes à déchiffrer (post-it) | `PostItZoom.jsx`, police `assets/fonts/` (FreeMono Bold, voir `README` du dossier) |
 | Changer les polices des éléments de carte | `--font-card` et `--font-card-mono` dans `tokens.css`, fichiers dans `assets/fonts/` (voir son `README`) |
@@ -335,14 +340,14 @@ make run      # build puis tout servi sur http://localhost:3001
 make test     # tests backend + frontend
 ```
 
-- Tests frontend : `vitest` (`game/cardsMeta`, `game/boardOrder`, `game/boardLayout`, `utils/cardLocks`,
+- Tests frontend : `vitest` (`game/cardsMeta`, `game/boardOrder`, `game/boardLayout`, `utils/cardLocks`, `multiplayer/applyTeamAction`,
   `utils/time`, `crypto/cryptoConstants`, fichiers `*.test.js`).
 - Tests backend : `roomStore.test.js`, `rooms.socket.test.js` (vrais sockets), `scores.test.js`, `cryptoEnigma.test.js`.
 - Pour vérifier un marqueur, ouvrir la carte et survoler : le halo cyan et le
   tooltip doivent apparaître ; les marqueurs verrouillés ou épuisés ne réagissent pas.
 - Aucun test automatique ne couvre le parcours complet : lors du refactoring du plateau,
   un script local rejouait la partie dans Chrome sans interface (non versionné). À
-  défaut, un essai à la main du parcours après chaque modification de `JeuCartes.jsx`,
+  défaut, un essai à la main du parcours après chaque modification de `JeuCartes.jsx`, de ses hooks,
   `Card.jsx` ou des règles de `cards.yml` reste nécessaire.
 - Les marqueurs de **toutes** les cartes se contrôlent d'un coup en affichant
   une planche de captures (voir l'historique du projet, dossier local `review/`,
