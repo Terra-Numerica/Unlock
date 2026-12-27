@@ -133,10 +133,10 @@
 }
 
 .blinking-cursor {
-  animation: blink 1s infinite;
+  animation: phone-blink 1s infinite;
 }
 
-@keyframes blink {
+@keyframes phone-blink {
   50% {
     opacity: 0;
   }

@@ -777,18 +777,6 @@
   animation: fadeIn 0.5s ease-in-out;
 }
 
-@keyframes fadeIn {
-
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 /* Card header controls (hint, open keypad): glass buttons in the header band, left of the reduce
    button. Buttons that are children of the card are placed from the card's top-right corner;
    those inside a face are placed from the artwork, hence the header offset. */
@@ -896,17 +884,6 @@
 
 .fade-in {
   animation: fadeIn 0.5s ease-in;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .history-numbers-list {
@@ -1034,15 +1011,6 @@
 }
 
 /* Animation de fade in */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 /* Penalty card in the lists: a red square with its message (no picture) */
 .card-picture--malus {
   display: flex;
@@ -1196,6 +1164,12 @@
 /* Timer: the shared badge, compacted to the HUD control height */
 .game-hud .chrono-badge {
   margin: 0;
+  font-family: 'Courier New', monospace;
+  color: #ffcc00;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid #ffcc00;
+  border-radius: 10px;
+  text-shadow: 0 0 10px rgba(255, 204, 0, 0.8);
   height: var(--hud-ctl);
   box-sizing: border-box;
   display: flex;
@@ -1203,7 +1177,6 @@
   padding: 0 14px;
   font-size: 1.15rem;
   letter-spacing: 1px;
-  animation: none;
   box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
 }
 

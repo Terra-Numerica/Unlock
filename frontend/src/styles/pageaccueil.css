@@ -1,16 +1,3 @@
-html{
-    font-size: 12px;
-}
-
-body, html {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
-    font-family: 'Arial', sans-serif;
-}
-
 .home-container {
     position: relative;
     width: 100vw;
@@ -26,14 +13,6 @@ body, html {
     overflow-y: auto;              /* a short window scrolls instead of pushing the title under the header */
     box-sizing: border-box;
     padding: 90px 0 24px;
-}
-
-.overlay {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: radial-gradient(circle, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 90%);
-    z-index: 1;
 }
 
 .home-top-bar {
@@ -273,21 +252,6 @@ body, html {
     margin: auto 0;
 }
 
-.chrono-badge {
-    font-family: 'Courier New', monospace;
-    font-size: 1.8rem;
-    color: #ffcc00;
-    background: rgba(0,0,0,0.8);
-    padding: 8px 20px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    border: 2px solid #ffcc00;
-    box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
-    text-shadow: 0 0 10px rgba(255, 204, 0, 0.8);
-    letter-spacing: 2px;
-    animation: pulse 2s infinite;
-}
-
 .home-title {
     margin: 20px 0 22px;
     font-size: clamp(1.9rem, 6vw, 3.6rem);
@@ -397,10 +361,10 @@ body, html {
     margin-left: 2px;
     background: var(--crt-green);
     box-shadow: 0 0 8px rgba(61, 255, 122, 0.9);
-    animation: blink 1s step-end infinite;
+    animation: crt-blink 1s step-end infinite;
 }
 
-@keyframes blink { 50% { opacity: 0; } }
+@keyframes crt-blink { 50% { opacity: 0; } }
 
 @keyframes crt-flicker {
     0%, 93%, 100% { opacity: 1; }
@@ -614,16 +578,6 @@ body, html {
     outline: none;
 }
 
-.modal-overlay {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100vw; height: 100vh;
-    background: rgba(0,0,0,0.85);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 100;
-}
 .modal-content {
     background: #1a1a1a;
     padding: 50px;
