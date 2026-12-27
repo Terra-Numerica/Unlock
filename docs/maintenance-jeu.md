@@ -21,16 +21,14 @@ Trois couches se partagent le travail :
 
 | Couche | Contenu | Où |
 |---|---|---|
-| **Données** | Images des cartes, position et cible des marqueurs, prérequis, pénalités | `frontend/assets-src/cards/` (`card-NNN.png`, `cards.yml`) |
-| **Règles** | Quelles cartes disparaissent quand une autre est retournée, verrous spéciaux, énigmes et leurs réponses | `game/`, `pages/JeuCartes.jsx`, `data/hintsData.js` |
+| **Données et règles** | Images des cartes, marqueurs, prérequis, cartes retirées, indices, réponses, pénalités | `frontend/assets-src/cards/` (`card-NNN.png`, `cards.yml`) |
+| **Mécaniques** | Application des règles, clavier Morse, téléphone, rotors, mode équipe | `game/`, `pages/JeuCartes.jsx`, `components/` |
 | **Présentation** | Composition d'une carte, boutons, fenêtres, styles | `components/game/`, `styles/` |
 
-Le YAML décrit **la structure** du jeu : le graphe de cartes, mais aussi leur
-comportement courant (carte pénalité, carte déjà retournée, fusion de deux
-cartes, clavier à ouvrir). Les **réponses aux énigmes** et les mécaniques
-particulières (clavier morse, téléphone, rotors) sont dans le code. Ajouter,
-déplacer un marqueur ou ajouter une carte « ordinaire » se fait sans toucher au
-JavaScript ; créer ou modifier une énigme, non.
+Le YAML décrit le jeu : le graphe des cartes, leur comportement (pénalité, scène, fusion, retraits,
+clavier à ouvrir), les indices et les réponses des claviers. Ajouter ou modifier une carte, un
+prérequis, un indice ou une réponse se fait sans toucher au JavaScript ; créer un **nouveau type**
+d'énigme (un autre clavier, une autre manipulation), non.
 
 Le plateau est une **boucle sur la liste des cartes** : un seul composant
 générique (`Card`) lit les données de la carte et l'état du jeu à travers un
@@ -44,7 +42,8 @@ contexte React. Il n'y a plus de code propre à chaque carte.
   numéro (ils sont ajoutés en HTML). Les `.xcf` (GIMP) sont les sources ; ils
   sont stockés avec **Git LFS**.
 - `cards.yml` : métadonnées de toutes les cartes (marqueurs, prérequis,
-  fusion, étiquette, pénalité, clavier `tool` et sa zone `tool_area`, `face_up`).
+  fusion, étiquette, pénalité, clavier `tool` et sa zone `tool_area`, `face_up`) et règles du jeu
+  (`type: scene`, `start`, `removes`, `hint`, `code`, `unlocks`, `opens`, `final_password`).
 - `CONVENTIONS.md` : **la référence** pour le format du YAML, les règles
   graphiques (zones, polices, tailles) et la procédure d'ajout d'une carte.
   À lire avant de toucher aux images ou au YAML.
@@ -84,8 +83,8 @@ Fichiers concernés :
   est grisé et inerte (`isSpent`). `CardNeeds.jsx` : pastilles des cartes requises ; une
   pastille de carte déjà acquise ramène à cette carte (`focusCard`).
 - `components/game/CardZoomButton.jsx` : bouton loupe (ouvre la modale de zoom).
-- `game/cardKinds.js` : classe CSS `card--scene | clue | malus` selon la carte
-  (`SCENE_CARD_IDS` est écrit en dur). `game/boardOrder.js` : ordre d'affichage, voir §4.
+- `game/cardKinds.js` : classe CSS `card--scene | clue | malus` selon le `type` de la carte
+  dans le YAML. `game/boardOrder.js` : ordre d'affichage, voir §4.
 - `styles/JeuCartes.css` : presque tout le style de la page ; `styles/tokens.css` :
   variables (couleurs, tailles, polices `--font-card`, `--font-card-mono`).
 - Polices des éléments de carte : Liberation Sans (« Card Sans ») et FreeMono Bold,
@@ -128,7 +127,7 @@ L'ordre est celui de la **découverte** : les nouvelles cartes s'ajoutent à la 
 quel que soit leur numéro. La règle est dans `game/boardOrder.js` (`placeCard`, testée) :
 
 - une carte révélée s'ajoute à la fin ;
-- une **scène** (cartes 1, 16, 37, 45, 76 : `SCENE_CARD_IDS`) ouvre une nouvelle rangée et
+- une **scène** (`type: scene` : cartes 1, 16, 37, 45, 76) ouvre une nouvelle rangée et
   s'ajoute toujours à la fin ;
 - si le joueur **revient sur une carte** dont un marqueur n'avait pas été exploré, la carte
   trouvée se place à la fin de la rangée de cette carte, juste avant la scène suivante, au
@@ -155,9 +154,8 @@ simplement absente des rangées.
 L'état de chaque carte est tenu par `hooks/useCardRegistry.js` (un
 `useReducer`) : pour chaque identifiant, `{ visible, flipped }`.
 
-- La liste des cartes du jeu est `CARD_IDS` dans `game/cardRegistry.js`.
-  **Toute nouvelle carte doit y être ajoutée.** Seule la carte 1 est visible
-  au départ.
+- La liste des cartes du jeu est celle de `cards.yml`. Sont visibles au départ celles
+  marquées `start: true` (la carte 1).
 - `visible` : la carte est posée sur le bureau (face cachée tant qu'elle
   n'est pas retournée). `flipped` : elle est retournée, donc lisible, et ses
   marqueurs sont actifs.
@@ -172,9 +170,9 @@ Trois mécanismes distincts, à ne pas confondre :
    `minimizedCards` et apparaît dans la barre « Cartes réduites »
    (`MinimizedBar.jsx`). Réversible : un clic la remet à sa place.
 2. **Retrait par le jeu** : quand certaines cartes sont retournées, d'autres
-   deviennent inutiles et disparaissent. C'est la table `FLIP_REMOVES` de
-   `game/cardRegistry.js` (carte retournée → cartes retirées), appliquée par
-   `createCardFlip` : par exemple retourner la 11 retire les 13 et 78.
+   deviennent inutiles et disparaissent. C'est la clé `removes` de la carte
+   retournée dans `cards.yml`, appliquée par `createCardFlip`
+   (`game/cardRegistry.js`) : par exemple retourner la 11 retire les 13 et 78.
    Ces cartes vont dans `deletedCards` et sont consultables dans la fenêtre **« Cartes retirées »**
    (`HistoryModal.jsx`), mais ne reviennent pas sur le bureau.
 3. **Cartes malus** : elles ne restent pas. La carte apparaît au milieu de la zone visible de la
@@ -191,9 +189,9 @@ Trois mécanismes distincts, à ne pas confondre :
   ramène sous les yeux du joueur (défilement, remise depuis la barre des cartes réduites,
   halo) ou affiche son image si elle a quitté le bureau ; sinon la carte devient `visible`.
 - Un marqueur est **verrouillé** tant que les prérequis (`needs` du YAML) ne
-  sont pas satisfaits : `lockFor(id)`, qui s'appuie sur `utils/cardLocks.js`.
-  Les cartes 31, 56 et 97 ont en plus un verrou spécial (« résous d'abord
-  telle énigme »), codé dans `JeuCartes.jsx` et `utils/cardLocks.js`.
+  sont pas satisfaits : `getCardLock(id)` (`utils/cardLocks.js`). Les prérequis
+  des cartes requises comptent aussi : la 31 demande la 67, qui demande la 62,
+  donc avoir la 67 ne suffit pas (« résous d'abord l'énigme de la carte 67 »).
 - **Bouton « Retour »** (en-tête) : quand le joueur passe d'une carte à une autre qu'il a déjà
   (pastille « requise », marqueur vers une carte possédée), `focusCard(id, from)` mémorise la carte
   de départ dans `navStack` (`JeuCartes.jsx`). Le bouton revient à la dernière carte mémorisée qui est
@@ -235,7 +233,7 @@ sont branchées sur l'état de la page.
 
 | Fichier | Rôle |
 |---|---|
-| `game/cardRegistry.js` | `CARD_IDS`, état initial, **règles de retrait** (`FLIP_REMOVES`, `createCardFlip`) |
+| `game/cardRegistry.js` | État initial et application des retraits (`createCardFlip`) |
 | `game/cardsMeta.js` | Accès aux données du YAML |
 | `game/boardOrder.js`, `game/boardLayout.js` | Ordre et disposition des cartes (testés) |
 | `game/cardKinds.js` | Genre d'une carte (scène, indice, pénalité) |
@@ -243,26 +241,25 @@ sont branchées sur l'état de la page.
 | `game/props.js` | Post-it des rotors (textes tirés de `pages/crypto/enigmaOptions.js`) |
 | `utils/cardLocks.js` | Calcul des verrous et de leurs messages (testé) |
 | `hooks/usePenalty.js` | Pénalités de temps et alertes (cartes malus, mauvaises réponses) |
-| `hooks/useHints.js` + `data/hintsData.js` | Indices par énigme (3 étapes, gratuites) ; « Révéler la solution » coûte 5 min (en dur dans `useHints.js`, et dans le libellé de `HintModal.jsx`) et exécute l'action `solve` définie dans `hintsData.js` |
+| `hooks/useHints.js` | Indices par énigme (blocs `hint` du YAML, gratuits) ; « Révéler la solution » coûte `defaults.hint_penalty` minutes et fait apparaître la carte `reveals` |
 | `hooks/useGameTimer.js` | Chronomètre |
 | `hooks/useVictoryFlow.js` | Mot de passe final et enregistrement du score |
 | `hooks/useGameAudio.js` | Sons |
-| `constants/game.js` | Durée de la partie, `FINAL_PASSWORD` |
+| `constants/game.js` | Durée de la partie |
 | `socket.js` | Client Socket.IO (mode équipe) |
 | `i18n/fr.js`, `i18n/en.js` | Textes de l'interface (importés dans `JeuCartes.jsx`, langue choisie à l'accueil) |
 
 ### Énigmes et mécaniques
 
-Plus de composant par carte. Les **réponses attendues** sont à trois endroits :
+Plus de composant par carte. Les **réponses attendues** sont dans `cards.yml` :
 
-- téléphone : `handlePhoneVerify` dans `pages/JeuCartes.jsx` ;
-- clavier Morse : `components/ClavierMorse.jsx` (réussite traitée par `handleMorseSuccess`) ;
-- énigmes à choix (cliquer le bon marqueur) : `cards.yml`, où les mauvais choix sont des pénalités.
+- claviers (téléphone, Morse) : `code` et `unlocks` sur la carte qui porte le `tool` ;
+- énigmes à choix (cliquer le bon marqueur) : les marqueurs, où les mauvais choix sont des pénalités ;
+- mot de passe final : `final_password`.
 
-`data/hintsData.js` contient les textes des indices et l'action exécutée quand le joueur fait révéler
-la solution : elle doit rester cohérente avec la réponse. Les verrous spéciaux des cartes 31, 56 et 97
-sont dans `utils/cardLocks.js`. Le glisser-déposer de deux cartes fusionnées est dans `Card.jsx`
-(`merge` du YAML).
+Le bloc `hint` d'une carte contient les textes de ses indices et `reveals`, la carte obtenue quand le
+joueur fait révéler la solution : il doit rester cohérent avec la réponse. Le glisser-déposer de deux
+cartes fusionnées est dans `Card.jsx` (`merge` du YAML).
 
 Les outils de cryptographie (`/crypto`, `pages/crypto/`) sont des pages distinctes : écran verrouillé,
 cours, analyse fréquentielle, Enigma (calculée par le serveur, `backend/routes/crypto.js`).
@@ -296,24 +293,21 @@ sur le plateau** doit passer par l'une d'elles ; un nouveau type d'action demand
 | Changer le cadre des cartes (bandeaux marine, pastille du numéro, ombre) | `.card*` dans `JeuCartes.css`, couleurs dans `tokens.css` |
 | Changer les boutons d'une carte (loupe, réduire) | `.btn-zoom-card`, `.minimize-btn`, `.modal-close` dans `JeuCartes.css` |
 | Changer l'ordre ou la disposition des cartes | §4 ci-dessus : `placeCard` dans `game/boardOrder.js` (ordre), `game/boardLayout.js` (chevauchement), `.cards-row` / `.cards-line` (rangées) |
-| Changer quelles cartes disparaissent quand une autre est retournée | table `FLIP_REMOVES` dans `game/cardRegistry.js` |
+| Changer quelles cartes disparaissent quand une autre est retournée | `removes` de la carte dans `cards.yml` |
 | Rendre cliquable le clavier dessiné sur une carte | `tool` et `tool_area` dans `cards.yml` (voir `CONVENTIONS.md`) |
-| Changer une réponse d'énigme | téléphone : `pages/JeuCartes.jsx` ; Morse : `components/ClavierMorse.jsx` ; choix d'un marqueur : `cards.yml` ; vérifier ensuite `data/hintsData.js` |
-| Changer le mot de passe final | `constants/game.js` (`FINAL_PASSWORD`) |
-| Changer la durée, le coût d'une solution révélée, la pénalité des malus | durée (60 min) : `GAME_TIME_SECONDS` dans `constants/game.js` **et** `backend/sockets/roomStore.js` ; solution : `hooks/useHints.js` et `HintModal.jsx` ; malus : `defaults.malus` ou `penalty` dans `cards.yml` |
-| Changer le texte d'un indice ou un message | indices : `data/hintsData.js` ; messages : `i18n/fr.js` / `en.js`, mais plusieurs sont encore en dur en français (`JeuCartes.jsx`, `utils/cardLocks.js`, `hooks/`) ; malus : `cards.yml` |
+| Changer une réponse d'énigme | `cards.yml` : `code` (téléphone, Morse) ou marqueurs (choix) ; vérifier ensuite le bloc `hint` |
+| Changer le mot de passe final | `final_password` dans `cards.yml` |
+| Changer la durée, le coût d'une solution révélée, la pénalité des malus | durée (60 min) : `GAME_TIME_SECONDS` dans `constants/game.js` **et** `backend/sockets/roomStore.js` ; solution : `defaults.hint_penalty` dans `cards.yml` ; malus : `defaults.malus` ou `penalty` dans `cards.yml` |
+| Changer le texte d'un indice ou un message | indices : blocs `hint` de `cards.yml` ; messages : `i18n/fr.js` / `en.js`, mais plusieurs sont encore en dur en français (`JeuCartes.jsx`, `utils/cardLocks.js`, `hooks/`) ; malus : `cards.yml` |
 | Changer l'en-tête ou la barre de réponse | `GameHeader.jsx`, `PasswordVictoryPanel.jsx` (`.game-hud`, `.hud-*` dans le CSS) |
 | Changer la police des chaînes à déchiffrer (post-it) | `PostItZoom.jsx`, police `assets/fonts/` (FreeMono Bold, voir `README` du dossier) |
 | Changer les polices des éléments de carte | `--font-card` et `--font-card-mono` dans `tokens.css`, fichiers dans `assets/fonts/` (voir son `README`) |
-| Ajouter une carte | image + entrée YAML, **puis** `CARD_IDS` dans `game/cardRegistry.js`, **puis** (si besoin) une règle de retrait dans `FLIP_REMOVES`. Rien à ajouter dans `GameBoard.jsx` |
+| Ajouter une carte | image + entrée dans `cards.yml` (avec ses `removes`, `needs`… au besoin). Rien à ajouter dans le code |
 
 ---
 
 ## 8. Pièges connus
 
-- **Une carte à plusieurs endroits** : ajouter une carte demande de toucher
-  `cards.yml` et `CARD_IDS`. Oublier l'un des deux donne une carte fantôme ou
-  invisible.
 - **`@import` en tête de feuille** : dans `JeuCartes.css`, `@import "./tokens.css"`
   doit rester la **première** instruction. Placé après autre chose, il est ignoré
   sans erreur bloquante : les variables (`--color-accent`, `--tn-navy`…) deviennent
@@ -324,12 +318,12 @@ sur le plateau** doit passer par l'une d'elles ; un nouveau type d'action demand
 - **Dépôt public** : le dépôt est public. Ne jamais y publier la solution du
   jeu (le parcours détaillé est volontairement exclu, `walkthrough.md` est dans
   `.gitignore`), ni les réponses dans les messages de commit ou la documentation.
-  Les réponses figurent déjà dans le code (composants d'énigmes, `data/hintsData.js`,
-  `constants/game.js`) : un joueur curieux peut les y trouver.
+  Les réponses figurent dans `cards.yml` : un joueur curieux peut les y trouver.
 - **Git LFS** : les `.xcf` passent par LFS. Un clone sans `git lfs install` ne
   contient que des pointeurs.
 - **Image oubliée** : une carte du YAML sans image (hors pénalités), ou d'une taille différente de
-  celle déclarée, fait échouer `make test`. Rien ne vérifie en revanche `CARD_IDS`.
+  celle déclarée, fait échouer `make test`. Les tests vérifient aussi que les règles ne citent que
+  des cartes existantes, que les prérequis ne bouclent pas et que chaque clavier a sa réponse.
 
 ---
 
@@ -349,7 +343,7 @@ make test     # tests backend + frontend
 - Aucun test automatique ne couvre le parcours complet : lors du refactoring du plateau,
   un script local rejouait la partie dans Chrome sans interface (non versionné). À
   défaut, un essai à la main du parcours après chaque modification de `JeuCartes.jsx`,
-  `Card.jsx` ou `FLIP_REMOVES` reste nécessaire.
+  `Card.jsx` ou des règles de `cards.yml` reste nécessaire.
 - Les marqueurs de **toutes** les cartes se contrôlent d'un coup en affichant
   une planche de captures (voir l'historique du projet, dossier local `review/`,
   non versionné).

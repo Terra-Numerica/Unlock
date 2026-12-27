@@ -1,15 +1,16 @@
+import { getHint, hintPenalty } from "../../game/cardsMeta";
+
 function HintModal({
   activeHintCard,
-  hintsData,
   hintState,
   currentLang,
   onClose,
   onNext,
   onSkip,
 }) {
-  if (!activeHintCard || !hintsData[activeHintCard]) return null;
+  const hint = getHint(activeHintCard);
+  if (!hint) return null;
 
-  const hint = hintsData[activeHintCard];
   const stepCount = hintState[activeHintCard];
 
   return (
@@ -27,15 +28,15 @@ function HintModal({
           ))}
         </div>
         <div className="hint-actions">
-          {stepCount < 3 ? (
+          {stepCount < hint.steps.length ? (
             <button onClick={onNext} className="btn-next-hint">
               {currentLang === "fr" ? "Indice suivant" : "Next hint"}
             </button>
           ) : (
             <button onClick={onSkip} className="btn-skip-puzzle">
               {currentLang === "fr"
-                ? "Révéler la solution (-5 min)"
-                : "Reveal solution (-5 min)"}
+                ? `Révéler la solution (-${hintPenalty()} min)`
+                : `Reveal solution (-${hintPenalty()} min)`}
             </button>
           )}
           <button onClick={onClose}>

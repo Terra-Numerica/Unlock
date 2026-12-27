@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { FINAL_PASSWORD } from "../constants/game";
+import { FINAL_PASSWORD } from "../game/cardsMeta";
 import { apiUrl } from "../utils/paths";
 
 export function useVictoryFlow({

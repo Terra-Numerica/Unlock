@@ -1,8 +1,5 @@
 import { useCallback, useReducer } from "react";
-import {
-  CARD_IDS,
-  createInitialCards,
-} from "../game/cardRegistry";
+import { createInitialCards } from "../game/cardRegistry";
 
 function cardsReducer(state, action) {
   switch (action.type) {
@@ -49,5 +46,3 @@ export function useCardRegistry() {
     isCardFlipped,
   };
 }
-
-export { CARD_IDS };

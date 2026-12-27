@@ -9,6 +9,9 @@ export const DEFAULTS = cardsYml.defaults ?? {};
 
 const byId = new Map((cardsYml.cards ?? []).map((card) => [card.id, card]));
 
+/** The word that ends the game. */
+export const FINAL_PASSWORD = cardsYml.final_password;
+
 export function getCardMeta(id) {
   return byId.get(id) ?? null;
 }
@@ -73,11 +76,6 @@ export function isMalus(id) {
   return getCardMeta(id)?.type === "malus";
 }
 
-/** Ids of all the penalty cards. */
-export function malusCardIds() {
-  return [...byId.values()].filter((card) => card.type === "malus").map((card) => card.id);
-}
-
 /** The card made by merging this one with another (58 and 91 give 59), if any. */
 export function mergedInto(id) {
   return [...byId.values()].find((card) => card.merge?.includes(id))?.id ?? null;
@@ -111,4 +109,43 @@ export function malusMessage(id, lang = "fr") {
   const messages = getCardMeta(id)?.message ?? DEFAULTS.malus?.message ?? {};
   const template = messages[lang] ?? messages.fr ?? "";
   return template.replaceAll("{penalty}", String(malusPenalty(id)));
+}
+
+/** Ids of all the cards, in the order of cards.yml. */
+export function cardIds() {
+  return [...byId.keys()];
+}
+
+/** A card on the board when the game starts. */
+export function startsVisible(id) {
+  return Boolean(getCardMeta(id)?.start);
+}
+
+export function isScene(id) {
+  return getCardMeta(id)?.type === "scene";
+}
+
+/** Cards taken off the board when this one is flipped. */
+export function getRemoves(id) {
+  return getCardMeta(id)?.removes ?? [];
+}
+
+/** Hints of the puzzle of a card: { title, steps, reveals }, or null. */
+export function getHint(id) {
+  return getCardMeta(id)?.hint ?? null;
+}
+
+/** Penalty, in minutes, to have the solution of a puzzle revealed. */
+export function hintPenalty() {
+  return DEFAULTS.hint_penalty ?? 5;
+}
+
+/** The card with a keypad ("phone" | "morse"): its `code` is the answer, `unlocks` the card it brings. */
+export function getToolCard(tool) {
+  return [...byId.values()].find((card) => card.tool === tool) ?? null;
+}
+
+/** The card which opens something outside the board when flipped ("crypto": the professor's computer). */
+export function cardOpening(what) {
+  return [...byId.values()].find((card) => card.opens === what)?.id ?? null;
 }

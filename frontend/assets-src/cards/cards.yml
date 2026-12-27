@@ -1,4 +1,9 @@
+# Data and rules of the card game (see CONVENTIONS.md). It contains the answers of the puzzles.
+
+final_password: MAXIMALE   # the word that ends the game
+
 defaults:
+  hint_penalty: 5   # minutes lost when the solution of a puzzle is revealed
   size: [800, 800]
   malus:
     penalty: 5    # minutes
@@ -8,6 +13,8 @@ defaults:
 
 cards:
   - id: 1
+    type: scene
+    start: true        # on the board when the game starts
     markers:
       - id: 23
         type: clue
@@ -35,6 +42,7 @@ cards:
     type: malus
   - id: 9
   - id: 11
+    removes: [13, 78]
     markers:
       - id: 67
         type: clue
@@ -43,6 +51,13 @@ cards:
         type: prop
         pos: [220, 394]
   - id: 13
+    hint:
+      title: "Tiroir Braille"
+      steps:
+        - "Les points sur le tiroir sont une écriture tactile."
+        - "Cherchez dans la bibliothèque une table de correspondance (carte 78)."
+        - "Traduisez les 4 caractères un par un pour former un code à 4 chiffres."
+      reveals: 11
     needs: [78]
     markers:
       - id: 6
@@ -63,6 +78,7 @@ cards:
         free: true   # not locked by the needs of the card
   - id: 14
   - id: 16
+    type: scene
     markers:
       - id: 58
         type: clue
@@ -84,8 +100,18 @@ cards:
         type: prop
         pos: [268, 381]
   - id: 22
+    opens: crypto      # flipping it opens the professor's computer in a new tab
   - id: 23
   - id: 26
+    code: LUNE         # answer to dial
+    unlocks: 37        # card the right answer brings
+    hint:
+      title: "Accès au bureau"
+      steps:
+        - "Le nom du professeur est lié à l'astre de la nuit (carte 23)."
+        - "Chaque lettre du nom trouvé doit être tapée sur le vieux téléphone."
+        - "Pour chaque lettre, appuyez sur la touche correspondante autant de fois que sa position (ex: pour 'C', appuyez 3 fois sur le '2')."
+      reveals: 37
     tool: phone
     tool_area: [238,98, 324, 445]
     needs: [23]
@@ -103,6 +129,13 @@ cards:
         type: malus
         pos: [655, 714]
   - id: 31
+    hint:
+      title: "Le livre Océan"
+      steps:
+        - "Les symboles UV sur le mur (67) sont la clé pour ouvrir le livre."
+        - "Convertissez ces symboles en chiffres grâce à la table (62)."
+        - "Le résultat vous indique une page précise du livre 'Océan Sauvage'."
+      reveals: 4
     needs: [67]
     markers:
       - id: 2
@@ -120,6 +153,8 @@ cards:
   - id: 35
     type: malus
   - id: 37
+    type: scene
+    removes: [1, 23, 26]
     markers:
       - id: 16
         type: scene
@@ -145,6 +180,7 @@ cards:
   - id: 44
     type: malus
   - id: 45
+    type: scene
     markers:
       - id: 18
         type: clue
@@ -167,6 +203,16 @@ cards:
   - id: 49
     type: malus
   - id: 50
+    code: PINNIPEDES   # word to type
+    unlocks: 88
+    removes: [31, 62, 67]
+    hint:
+      title: "Identifiant Machine"
+      steps:
+        - "Le mot surligné dans le livre doit être traduit en Morse (carte 75)."
+        - "Une fois traduit, ne gardez que le rythme des signaux."
+        - "Comptez précisément le nombre de points présents entre chaque tiret pour obtenir une suite de chiffres."
+      reveals: 88
     tool: morse
     tool_area: [568, 470, 138, 106]
     needs: [4, 75]
@@ -184,11 +230,19 @@ cards:
         type: malus
         pos: [415, 755]
   - id: 55
+    removes: [14, 16, 17, 18, 37, 59, 76, 97, 91]
     markers:
       - id: 22
         type: clue
         pos: [520, 512]
   - id: 56
+    hint:
+      title: "Cadenas de César"
+      steps:
+        - "Un empereur romain a laissé un message crypté sur un post-it (74)."
+        - "Utilisez la règle de décalage trouvée dans l'armoire (71)."
+        - "Décalez chaque lettre du message vers l'arrière dans l'alphabet pour trouver le mot de passe."
+      reveals: 62
     needs: [74]
     markers:
       - id: 61
@@ -212,6 +266,7 @@ cards:
   - id: 61
     type: malus
   - id: 62
+    removes: [56, 71, 74]
     # no markers
   - id: 63
     type: malus
@@ -228,6 +283,7 @@ cards:
   - id: 75
     # no markers
   - id: 76
+    type: scene
     markers:
       - id: 74
         type: clue
@@ -255,6 +311,14 @@ cards:
   - id: 87
     type: malus
   - id: 88
+    removes: [4, 50, 75]
+    hint:
+      title: "Mot de passe Ordinateur"
+      steps:
+        - "Quatre animaux apparaissent sous la lampe UV. Notez leur ordre."
+        - "Chaque animal a une valeur cachée dans les livres de la bibliothèque (14)."
+        - "Assemblez les nombres des animaux dans l'ordre de leur apparition pour créer le code final."
+      reveals: 96
     needs: [14, 58, 91]
     markers:
       - id: 93
@@ -280,6 +344,14 @@ cards:
   - id: 95
     type: malus
   - id: 96
+    removes: [88]
+    hint:
+      title: "Énigme du Chiffrement"
+      steps:
+        - "Observez bien le texte crypté sur la carte. Il ne semble pas suivre un décalage simple."
+        - "L'énigme mentionne un système où la clé change à chaque lettre (poly-alphabétique)."
+        - "Cherchez parmi les propositions le nom d'un célèbre diplomate français connu pour ce type de chiffre."
+      reveals: 97
     needs: [9]
     markers:
       - id: 39
@@ -295,6 +367,14 @@ cards:
         type: malus
         pos: [471, 704]
   - id: 97
+    removes: [9, 96]
+    hint:
+      title: "Décryptage du Code"
+      steps:
+        - "Les suites de chiffres en bas de la carte correspondent à des mots convertis."
+        - "Utilisez le code A=65, B=66... (Code ASCII) pour traduire les nombres en lettres."
+        - "Un seul de ces codes correspond à un mot de passe logique lié à la sécurité ou au système."
+      reveals: 55
     needs: [17, 18]
     markers:
       - id: 38

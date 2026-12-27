@@ -58,11 +58,14 @@ l'image, qui est **carrée** :
 
 ## 1 ter. Métadonnées (`cards.yml`)
 
-Les positions des marqueurs et les dépendances de chaque carte sont dans
+Les positions des marqueurs, les dépendances et les règles de chaque carte sont dans
 `assets-src/cards/cards.yml`, à côté des sources :
 
 ```yaml
+final_password: MOT      # le mot qui termine la partie
+
 defaults:
+  hint_penalty: 5        # minutes perdues pour faire révéler une solution
   size: [800, 800]       # taille standard des images de carte, en pixels
   malus:                 # valeurs par défaut des cartes pénalité
     penalty: 5           # minutes
@@ -109,6 +112,28 @@ cards:
     # message: {fr: "…", en: "…"}   # (facultatif) sinon defaults.malus.message
 ```
 
+Les règles du jeu (les réponses ci-dessous sont fictives) :
+
+```yaml
+  - id: 1
+    type: scene          # photo de lieu : ouvre une rangée sur le bureau
+    start: true          # posée sur le bureau au début de la partie
+  - id: 11
+    removes: [13, 78]    # cartes retirées quand celle-ci est retournée
+  - id: 22
+    opens: crypto        # la retourner ouvre l'ordinateur du professeur
+  - id: 26
+    tool: phone
+    code: MOT            # réponse attendue au clavier
+    unlocks: 37          # carte obtenue avec la bonne réponse
+    hint:
+      title: "Titre de l'énigme"
+      steps:             # indices donnés un par un
+        - "Premier indice"
+        - "Deuxième indice"
+      reveals: 37        # carte obtenue si le joueur fait révéler la solution
+```
+
 - `size` est la taille du PNG tel qu'exporté : `defaults.size` (800×800) pour
   toutes les cartes, avec une surcharge possible par carte. Un test la compare à
   celle du fichier : si l'image est réexportée à une autre taille, le test échoue
@@ -117,7 +142,8 @@ cards:
 - `needs` n'a pas de position : seules les cartes requises sont listées. Tant
   qu'elles ne sont pas obtenues, **les marqueurs de la carte sont verrouillés**
   (sauf ceux marqués `free: true`). Une carte fusionnée compte pour ses deux
-  moitiés : avoir la 59 satisfait un `needs` sur 58 ou sur 91.
+  moitiés : avoir la 59 satisfait un `needs` sur 58 ou sur 91. Les `needs` des
+  cartes requises comptent aussi : si A demande B, qui demande C, il faut B et C.
 - `pos` est le centre du marqueur, en **pixels de l'image exportée**, depuis le
   coin haut gauche : c'est la valeur affichée par Gimp sous le curseur. Le jeu la
   convertit en fraction de l'image (`pos / size`), donc la résolution d'affichage

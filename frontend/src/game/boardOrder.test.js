@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { placeCard } from "./boardOrder";
 
-// 1, 16, 37, 45, 76 are scenes (see SCENE_CARD_IDS); the others are clues
+// 1, 16, 37, 45, 76 are scenes (`type: scene` in cards.yml); the others are clues
 describe("placeCard", () => {
   it("adds a new card at the end when it comes from the last section", () => {
     expect(placeCard([1, 26], 37, 26)).toEqual([1, 26, 37]);

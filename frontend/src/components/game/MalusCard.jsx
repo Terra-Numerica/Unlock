@@ -1,4 +1,4 @@
-import { cardClassName, MALUS_CARD_IDS } from "../../game/cardKinds";
+import { cardClassName } from "../../game/cardKinds";
 import { malusMessage } from "../../game/cardsMeta";
 import { useGame } from "../../game/GameContext";
 
@@ -31,7 +31,5 @@ function MalusCard({ id }) {
     </div>
   );
 }
-
-export { MALUS_CARD_IDS };
 
 export default MalusCard;

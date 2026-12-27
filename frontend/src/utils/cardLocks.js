@@ -1,45 +1,21 @@
 import { getCardDisplayId } from "./cardImages";
+import { getNeeds } from "../game/cardsMeta";
 
-export function getLockInfoForCard97(hasCard17, hasCard18, isFlipped17, isFlipped18) {
-  if (!hasCard17) {
-    return { locked: true, message: "Cette énigme nécessite la carte 17" };
-  }
-  if (!hasCard18) {
-    return { locked: true, message: "Cette énigme nécessite la carte 18" };
-  }
-  if ((hasCard17 && !isFlipped17) || (hasCard18 && !isFlipped18)) {
-    return {
-      locked: true,
-      message: "Vous devez d'abord résoudre les énigmes des cartes 17 et 18",
-    };
-  }
-  return { locked: false, message: null };
-}
+/**
+ * Lock of the markers of a card, from the `needs` of cards.yml (`hasCard(id)`: the player owns that card).
+ * The needs of a needed card count too: card 31 needs 67, which needs 62, so having 67 is not enough.
+ */
+export function getCardLock(id, hasCard) {
+  const needs = getNeeds(id);
+  const lock = getLockInfo(needs.map((need) => ({ id: need, has: hasCard(need) })));
+  if (lock.locked) return lock;
 
-export function getLockInfoForCard56(hasCard74, hasCard71) {
-  if (!hasCard74) {
-    return { locked: true, message: "Cette énigme nécessite la carte 74" };
-  }
-  if (hasCard74 && !hasCard71) {
-    return {
-      locked: true,
-      message: "Vous devez d'abord résoudre l'énigme de la carte 74",
-    };
-  }
-  return { locked: false, message: null };
-}
-
-export function getLockInfoForCard31(hasCard67, hasCard62) {
-  if (!hasCard67) {
-    return { locked: true, message: "Cette énigme nécessite la carte 67" };
-  }
-  if (hasCard67 && !hasCard62) {
-    return {
-      locked: true,
-      message: "Vous devez d'abord résoudre l'énigme de la carte 67",
-    };
-  }
-  return { locked: false, message: null };
+  const unsolved = needs.find((need) => getCardLock(need, hasCard).locked);
+  if (unsolved === undefined) return lock;
+  return {
+    locked: true,
+    message: `Vous devez d'abord résoudre l'énigme de la carte ${getCardDisplayId(unsolved)}`,
+  };
 }
 
 export function getLockInfo(requirements) {

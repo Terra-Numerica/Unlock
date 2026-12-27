@@ -50,7 +50,8 @@ const ROWS = {
 // Morse code drawn with dots and dashes, shown when the key is hovered
 const drawCode = (code) => [...code].map((c) => (c === "." ? "•" : "–")).join(" ");
 
-const ClavierMorse = ({ onClose, onSuccess, lang = "fr" }) => {
+// `code`: the word to type; `unlocks`: the card it brings (both from cards.yml)
+const ClavierMorse = ({ code, unlocks, onClose, onSuccess, lang = "fr" }) => {
   const [input, setInput] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -76,7 +77,7 @@ const ClavierMorse = ({ onClose, onSuccess, lang = "fr" }) => {
     if (isSuccess) return;
     const newInput = (input + char).slice(-12);
     setInput(newInput);
-    if (newInput.toUpperCase().includes("PINNIPEDES")) {
+    if (newInput.toUpperCase().includes(code)) {
       setIsSuccess(true);
       onSuccess?.();
     }
@@ -102,7 +103,7 @@ const ClavierMorse = ({ onClose, onSuccess, lang = "fr" }) => {
           <div className="success-message fade-in">
             <p>Bravo ! Vous avez décodé le message.</p>
             <p>
-              <strong>Fermez ce clavier et récupérez la carte 88.</strong>
+              <strong>Fermez ce clavier et récupérez la carte {unlocks}.</strong>
             </p>
           </div>
         )}

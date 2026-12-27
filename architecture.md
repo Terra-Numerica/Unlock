@@ -83,7 +83,6 @@ Le dossier `src/` est organisé ainsi :
 - `hooks/` — hooks partagés (chronomètre, pénalités, indices, victoire, audio, messages)
 - `utils/` — utilitaires (chemins, images et verrous des cartes, temps, langue, version)
 - `crypto/` — constantes des outils de cryptographie
-- `data/` — données de jeu (`hintsData`)
 - `constants/` — constantes (`game.js`)
 - `styles/` — CSS (dont `tokens.css` pour les variables partagées)
 - `i18n/` — traductions FR/EN (textes des outils de cryptographie dans `i18n/crypto/`)

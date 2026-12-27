@@ -1,6 +1,8 @@
 import { useCallback, useState } from "react";
+import { getHint, hintPenalty } from "../game/cardsMeta";
 
-export function useHints({ hintsData, applyTimePenalty, triggerAlert }) {
+/** Hints of the puzzles (cards.yml). `reveal(id)`: bring the card the revealed solution leads to. */
+export function useHints({ reveal, applyTimePenalty, triggerAlert }) {
   const [hintState, setHintState] = useState({});
   const [activeHintCard, setActiveHintCard] = useState(null);
 
@@ -14,16 +16,16 @@ export function useHints({ hintsData, applyTimePenalty, triggerAlert }) {
   const nextHint = useCallback(() => {
     setHintState((prev) => ({
       ...prev,
-      [activeHintCard]: Math.min(prev[activeHintCard] + 1, 3),
+      [activeHintCard]: Math.min(prev[activeHintCard] + 1, getHint(activeHintCard).steps.length),
     }));
   }, [activeHintCard]);
 
   const skipWithPenalty = useCallback(() => {
-    applyTimePenalty(300);
-    hintsData[activeHintCard]?.solve();
+    applyTimePenalty(hintPenalty() * 60);
+    reveal(getHint(activeHintCard).reveals);
     setActiveHintCard(null);
-    triggerAlert("Pénalité de 5 minutes appliquée !", "warning");
-  }, [activeHintCard, hintsData, applyTimePenalty, triggerAlert]);
+    triggerAlert(`Pénalité de ${hintPenalty()} minutes appliquée !`, "warning");
+  }, [activeHintCard, reveal, applyTimePenalty, triggerAlert]);
 
   return {
     hintState,

@@ -20,13 +20,16 @@ import { GameContext } from "../game/GameContext";
 import { placeCard } from "../game/boardOrder";
 import { cardKind } from "../game/cardKinds";
 import PostItZoom from "../components/game/PostItZoom";
-import { getCardLabel, getNeeds, isMalus, mergedInto, mergeParts } from "../game/cardsMeta";
 import {
-  getLockInfo,
-  getLockInfoForCard31,
-  getLockInfoForCard56,
-  getLockInfoForCard97,
-} from "../utils/cardLocks";
+  cardOpening,
+  getCardLabel,
+  getHint,
+  getToolCard,
+  isMalus,
+  mergedInto,
+  mergeParts,
+} from "../game/cardsMeta";
+import { getCardLock } from "../utils/cardLocks";
 import { useCardRegistry } from "../hooks/useCardRegistry";
 import { publicUrl } from "../utils/paths";
 import { useGameAudio } from "../hooks/useGameAudio";
@@ -37,7 +40,11 @@ import { usePenalty } from "../hooks/usePenalty";
 import { useHints } from "../hooks/useHints";
 import { useVictoryFlow } from "../hooks/useVictoryFlow";
 import { CARD_IDS, createCardFlip } from "../game/cardRegistry";
-import { createHintsData } from "../data/hintsData";
+
+// The rules of the game come from cards.yml
+const phone = getToolCard("phone");
+const morse = getToolCard("morse");
+const computerCard = cardOpening("crypto"); // the professor's computer
 
 function JeuCartes() {
   const navigate = useNavigate();
@@ -97,25 +104,17 @@ function JeuCartes() {
     (id, value) => setCardVisibleLocal(id, value, { tell: true }),
     [setCardVisibleLocal],
   );
-  // The computer of the professor is opened in a new tab by the player who flips card 22 only
-  const ownFlip22 = useRef(false);
+  // The computer of the professor is opened in a new tab by the player who flips its card only
+  const ownComputerFlip = useRef(false);
   const setCardFlipped = useCallback(
     (id, value) => {
       setCardFlippedLocal(id, value);
-      if (id === 22 && value) ownFlip22.current = true;
+      if (id === computerCard && value) ownComputerFlip.current = true;
       send({ type: "flipped", id, value });
     },
     [setCardFlippedLocal, send],
   );
-  const flipped = registry.isCardFlipped;
-
-  const hasCard71 = flipped(71);
-  const hasCard67 = flipped(67);
-  const hasCard62 = flipped(62);
-  const hasCard74 = flipped(74);
-  const hasCard17 = flipped(17);
-  const hasCard18 = flipped(18);
-  const isFlipped22 = flipped(22);
+  const isComputerFlipped = registry.isCardFlipped(computerCard);
 
   const [showMorseHelp, setShowMorseHelp] = useState(false);
   const [showPhone, setShowPhone] = useState(false);
@@ -194,8 +193,8 @@ function JeuCartes() {
   const cancelQuit = () => setShowQuitModal(false);
 
   const handleMorseSuccess = () => {
-    setCardVisible(88, true);
-    triggerAlert("Code Morse correct ! La carte 88 est apparue.", "success");
+    setCardVisible(morse.unlocks, true);
+    triggerAlert(`Code Morse correct ! La carte ${getCardLabel(morse.unlocks)} est apparue.`, "success");
   };
 
   useEffect(() => {
@@ -233,7 +232,7 @@ function JeuCartes() {
   };
   const flipCardLocal = useMemo(
     () =>
-      // eslint-disable-next-line react-hooks/refs -- originRef / ownFlip22 are only read when these callbacks run (events, effects)
+      // eslint-disable-next-line react-hooks/refs -- originRef / ownComputerFlip are only read when these callbacks run (events, effects)
       createCardFlip({
         setCardVisible: setCardVisibleLocal,
         setCardFlipped: setCardFlippedLocal,
@@ -246,7 +245,7 @@ function JeuCartes() {
   const flipCard = useCallback(
     (id) => {
       const removed = flipCardLocal(id);
-      if (id === 22) ownFlip22.current = true;
+      if (id === computerCard) ownComputerFlip.current = true;
       send({ type: "flip", id });
       return removed;
     },
@@ -267,11 +266,11 @@ function JeuCartes() {
           originRef.current = null;
         }
         // The puzzle was solved by a teammate: its window closes here too
-        if (action.value && action.id === 37) {
+        if (action.value && action.id === phone.unlocks) {
           setShowPhone(false);
           if (live) triggerAlert(t.team.unlockedOffice.replace("{name}", action.by ?? "?"), "success");
         }
-        if (action.value && action.id === 88) {
+        if (action.value && action.id === morse.unlocks) {
           setShowMorseHelp(false);
           if (live) triggerAlert(t.team.solvedMorse.replace("{name}", action.by ?? "?"), "success");
         }
@@ -317,17 +316,13 @@ function JeuCartes() {
   };
 
   useEffect(() => {
-    if (isFlipped22 && ownFlip22.current) {
+    if (isComputerFlipped && ownComputerFlip.current) {
       const timer = setTimeout(() => {
         window.open(`${window.location.origin}${publicUrl("/crypto")}?lang=${currentLang}`, "_blank");
       }, 1000);
       return () => clearTimeout(timer);
     }
-  }, [isFlipped22, currentLang]);
-
-  const lock97 = getLockInfoForCard97(hasCard17, hasCard18, flipped(17), flipped(18));
-  const lock56 = getLockInfoForCard56(hasCard74, hasCard71);
-  const lock31 = getLockInfoForCard31(hasCard67, hasCard62);
+  }, [isComputerFlipped, currentLang]);
 
   // Cards the player owns: flipped ones, plus the two halves of a merged card (58 and 91 give 59)
   const hasCard = (id) => {
@@ -387,11 +382,8 @@ function JeuCartes() {
     showCard(backTarget);
   };
 
-  // Markers are locked until the card's needs are met; three cards add a "solve it first" step
-  const specialLocks = { 31: lock31, 56: lock56, 97: lock97 };
-  const lockFor = (cardId) =>
-    specialLocks[cardId] ??
-    getLockInfo(getNeeds(cardId).map((id) => ({ id, has: hasCard(id) })));
+  // Markers are locked until the card's needs are met
+  const lockFor = (cardId) => getCardLock(cardId, hasCard);
 
   // Open the card a marker points to (`from`: the card the marker is on): a penalty card triggers its
   // penalty, any other one is revealed, or shown again if the player already has it
@@ -414,15 +406,14 @@ function JeuCartes() {
     }
   };
 
-  const hintsData = useMemo(
-    () =>
-      // eslint-disable-next-line react-hooks/refs -- originRef / ownFlip22 are only read when these callbacks run (events, effects)
-      createHintsData({
-        setCardVisible,
-        setCardFlipped,
-        handleSafeCardClick,
-      }),
-    [setCardVisible, setCardFlipped, handleSafeCardClick],
+  // Solution revealed from the hints: the card the puzzle leads to
+  const revealSolution = useCallback(
+    (id) => {
+      if (visitedCards.includes(`reveal-${id}`)) return;
+      markVisited(`reveal-${id}`);
+      setCardVisible(id, true);
+    },
+    [visitedCards, markVisited, setCardVisible],
   );
 
   const {
@@ -432,7 +423,7 @@ function JeuCartes() {
     openHintModal,
     nextHint,
     skipWithPenalty,
-  } = useHints({ hintsData, applyTimePenalty, triggerAlert });
+  } = useHints({ reveal: revealSolution, applyTimePenalty, triggerAlert });
 
   const changePhone = (value) => {
     setPhoneState(value);
@@ -447,10 +438,10 @@ function JeuCartes() {
   const busyTeammates = room.players.filter((p) => p.tool && p.pseudo !== myPseudo);
 
   const handlePhoneVerify = (code) => {
-    if (code === "LUNE") {
+    if (code === phone.code) {
       setShowPhone(false);
       changePhone(EMPTY_PHONE);
-      handleSafeCardClick("reveal-37", () => setCardVisible(37, true));
+      handleSafeCardClick(`reveal-${phone.unlocks}`, () => setCardVisible(phone.unlocks, true));
       triggerAlert("Accès autorisé : Bureau déverrouillé !", "success");
     } else {
       triggerAlert("Essayez encore !", "error");
@@ -475,8 +466,8 @@ function JeuCartes() {
     isMinimized: (id) => minimizedCards.includes(id),
     flip: (id) => handleSafeCardClick(`card${id}`, () => announceRemoved(flipCard(id))),
     minimize: (id) => setMinimizedCards((prev) => [...prev, id]),
-    hasHint: (id) => `card${id}` in hintsData,
-    openHint: (id) => openHintModal(`card${id}`),
+    hasHint: (id) => getHint(id) !== null,
+    openHint: openHintModal,
     merge: (resultId) => {
       const parts = mergeParts(resultId);
       if (!parts.every((id) => registry.isCardFlipped(id))) return;
@@ -554,7 +545,6 @@ function JeuCartes() {
 
       <HintModal
         activeHintCard={activeHintCard}
-        hintsData={hintsData}
         hintState={hintState}
         currentLang={currentLang}
         onClose={() => setActiveHintCard(null)}
@@ -574,6 +564,8 @@ function JeuCartes() {
       )}
       {showMorseHelp && (
         <ClavierMorse
+          code={morse.code}
+          unlocks={getCardLabel(morse.unlocks)}
           onClose={() => setShowMorseHelp(false)}
           onSuccess={handleMorseSuccess}
           lang={currentLang}

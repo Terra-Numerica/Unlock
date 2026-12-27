@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
-import { cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, getToolArea, DEFAULTS } from "./cardsMeta";
+import { FINAL_PASSWORD, cardIds, startsVisible, getRemoves, getHint, getNeeds, getToolCard, cardOpening, isScene, cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, getToolArea, DEFAULTS } from "./cardsMeta";
 import { getProp, rotorPostIt } from "./props";
 import cardsYml from "../../assets-src/cards/cards.yml";
 
@@ -116,6 +116,46 @@ describe("merged cards and tools", () => {
       for (const v of Object.values(area)) expect(v).toBeGreaterThanOrEqual(0);
       expect(area.x + area.w).toBeLessThanOrEqual(1);
       expect(area.y + area.h).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+describe("rules of the game", () => {
+  const known = (id) => cardIds().includes(id);
+
+  it("only names cards that exist", () => {
+    for (const id of cardIds()) {
+      for (const other of [...getNeeds(id), ...getRemoves(id)]) expect(known(other), `card ${id} -> ${other}`).toBe(true);
+      const hint = getHint(id);
+      if (!hint) continue;
+      expect(known(hint.reveals), `hint of card ${id}`).toBe(true);
+      expect(hint.title, `hint of card ${id}`).toBeTruthy();
+      expect(hint.steps.length, `hint of card ${id}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("has no card which needs itself, directly or not", () => {
+    const loops = (id, seen = []) => seen.includes(id) || getNeeds(id).some((n) => loops(n, [...seen, id]));
+    expect(cardIds().filter((id) => loops(id))).toEqual([]);
+  });
+
+  it("starts with a card, has a final word and a computer", () => {
+    expect(cardIds().filter(startsVisible).length).toBeGreaterThan(0);
+    expect(FINAL_PASSWORD).toMatch(/^[A-Z]+$/);
+    expect(known(cardOpening("crypto"))).toBe(true);
+  });
+
+  it("gives each keypad an answer it can type and the card it brings", () => {
+    for (const tool of ["phone", "morse"]) {
+      const card = getToolCard(tool);
+      expect(card.code, tool).toMatch(tool === "phone" ? /^[A-Z]+$/ : /^[A-Z0-9]{1,12}$/);
+      expect(known(card.unlocks), tool).toBe(true);
+    }
+  });
+
+  it("types a marker as scene exactly when its target is a scene", () => {
+    for (const card of cardsWithMarkers()) {
+      for (const m of card.markers.filter((m) => !m.prop)) expect(m.type === "scene", `${card.id}->${m.id}`).toBe(isScene(m.id));
     }
   });
 });
