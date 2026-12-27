@@ -95,6 +95,10 @@ export const en = {
     topPlayers: "Top 50 best detectives",
     todayDate: "Today's date",
     noRecord: "No records in mode",
+    rank: "Rank",
+    rankPseudo: "Nickname",
+    time: "Time",
+    rankingError: "The leaderboard is not available right now.",
     quitRanking: "Exit Leaderboard",
     table: {
       rank: "Rank",

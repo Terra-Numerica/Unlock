@@ -76,19 +76,16 @@ const ClavierMorse = ({ onClose, onSuccess, lang = "fr" }) => {
     if (isSuccess) return;
     const newInput = (input + char).slice(-12);
     setInput(newInput);
+    if (newInput.toUpperCase().includes("PINNIPEDES")) {
+      setIsSuccess(true);
+      onSuccess?.();
+    }
   };
 
   const handleBackspace = () => {
     if (isSuccess) return;
     setInput(input.slice(0, -1));
   };
-
-  useEffect(() => {
-    if (input.toUpperCase().includes("PINNIPEDES")) {
-      setIsSuccess(true);
-      if (onSuccess) onSuccess();
-    }
-  }, [input, onSuccess]);
 
   return (
     <div className="morse-modal-overlay" onClick={onClose}>

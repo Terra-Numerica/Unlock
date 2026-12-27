@@ -27,6 +27,7 @@ const Victoire = () => {
   const [leaderboard, setLeaderboard] = useState([]);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showCopy, setShowCopy] = useState(true); 
+  const [rankingError, setRankingError] = useState(false);
 
   const datePartie = new Date().toLocaleDateString(language === "en" ? 'en-US' : 'fr-FR', {
     day: '2-digit', month: '2-digit', year: 'numeric'
@@ -38,11 +39,14 @@ const Victoire = () => {
     try {
       const response = await fetch(apiUrl("/api/leaderboard"));
       const data = await response.json();
+      if (!response.ok || !Array.isArray(data)) throw new Error(`HTTP ${response.status}`);
+      setRankingError(false);
       setLeaderboard(data);
       setShowCopy(false);
       setShowLeaderboard(true);
     } catch (error) {
       console.error("Leaderboard error:", error);
+      setRankingError(true);
     }
   };
 
@@ -78,6 +82,7 @@ const Victoire = () => {
 
           <div className="victory-actions" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <button className="btn-see-classement" onClick={fetchLeaderboard}>{t.victory.seeRanking}</button>
+            {rankingError && <p role="alert">{t.victory.rankingError}</p>}
             <button className="btn-see-copy" onClick={() => setShowCopy(true)}>{t.victory.reviewResult}</button>
             <button className="btn-return-home" onClick={() => navigate("/")}>{t.victory.returnHome}</button>
           </div>
@@ -112,9 +117,9 @@ const Victoire = () => {
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid #28a745' }}>
-                      <th style={{ textAlign: 'left', padding: '8px' }}>Rang</th>
-                      <th style={{ textAlign: 'left', padding: '8px' }}>Pseudo</th>
-                      <th style={{ textAlign: 'left', padding: '8px' }}>Temps</th>
+                      <th style={{ textAlign: 'left', padding: '8px' }}>{t.victory.rank}</th>
+                      <th style={{ textAlign: 'left', padding: '8px' }}>{t.victory.rankPseudo}</th>
+                      <th style={{ textAlign: 'left', padding: '8px' }}>{t.victory.time}</th>
                     </tr>
                   </thead>
                   <tbody>

@@ -76,52 +76,66 @@ function registerRoomSockets(io, db) {
       socket.join(room.code);
     };
 
-    socket.on("create-room", ({ pseudo, maxPlayers } = {}, ack) => {
+    // What comes from a client is not trusted: the handlers always get an object and a function to answer, and
+    // a message which makes one of them throw is dropped instead of stopping the server.
+    const on = (event, handler) =>
+      socket.on(event, (...args) => {
+        const ack = typeof args.at(-1) === "function" ? args.pop() : () => {};
+        const payload = args[0] && typeof args[0] === "object" ? args[0] : {};
+        try {
+          handler(payload, ack);
+        } catch (err) {
+          console.error(`Message "${event}" rejected: ${err.message}`);
+          ack({ ok: false, error: "bad-request" });
+        }
+      });
+
+    on("create-room", ({ pseudo, maxPlayers }, ack) => {
       const created = store.create(pseudo, maxPlayers);
-      if (created.error) return ack?.({ ok: false, error: created.error });
+      if (created.error) return ack({ ok: false, error: created.error });
       store.attach(created.room.code, created.player.id, socket.id);
       bind(created.room, created.player);
       console.log(`Room created: [${created.room.code}] by ${created.player.pseudo}`);
-      ack?.({ ok: true, roomCode: created.room.code, playerId: created.player.id });
+      ack({ ok: true, roomCode: created.room.code, playerId: created.player.id });
       broadcastRoom(created.room);
     });
 
-    socket.on("join-room", ({ roomCode, pseudo } = {}, ack) => {
+    on("join-room", ({ roomCode, pseudo }, ack) => {
       const joined = store.join(String(roomCode ?? "").toUpperCase(), pseudo);
-      if (joined.error) return ack?.({ ok: false, error: joined.error });
+      if (joined.error) return ack({ ok: false, error: joined.error });
       store.attach(joined.room.code, joined.player.id, socket.id);
       bind(joined.room, joined.player);
       console.log(`${joined.player.pseudo} joined room [${joined.room.code}]`);
-      ack?.({ ok: true, roomCode: joined.room.code, playerId: joined.player.id });
+      ack({ ok: true, roomCode: joined.room.code, playerId: joined.player.id });
       broadcastRoom(joined.room);
     });
 
-    socket.on("rejoin-room", ({ roomCode, playerId } = {}, ack) => {
+    on("rejoin-room", ({ roomCode, playerId }, ack) => {
       const code = String(roomCode ?? "").toUpperCase();
       const attached = store.attach(code, playerId, socket.id);
-      if (attached.error) return ack?.({ ok: false, error: attached.error });
+      if (attached.error) return ack({ ok: false, error: attached.error });
       bind(attached.room, attached.player);
-      ack?.({ ok: true, pseudo: attached.player.pseudo, state: store.snapshot(attached.room) });
+      ack({ ok: true, pseudo: attached.player.pseudo, state: store.snapshot(attached.room) });
       broadcastRoom(attached.room);
     });
 
-    socket.on("toggle-ready", () => {
+    on("toggle-ready", () => {
       if (!current) return;
       const room = store.toggleReady(current.code, current.playerId);
       if (room) broadcastRoom(room);
     });
 
-    socket.on("start-game", (_payload, ack) => {
-      if (!current) return ack?.({ ok: false, error: "unknown-room" });
+    on("start-game", (_payload, ack) => {
+      if (!current) return ack({ ok: false, error: "unknown-room" });
       const started = store.start(current.code, current.playerId);
-      if (started.error) return ack?.({ ok: false, error: started.error });
+      if (started.error) return ack({ ok: false, error: started.error });
       console.log(`Starting game in room [${current.code}]`);
       startTimer(started.room);
-      ack?.({ ok: true });
+      ack({ ok: true });
       io.to(current.code).emit("game-started");
     });
 
-    socket.on("game-action", ({ action } = {}) => {
+    on("game-action", ({ action }) => {
       if (!current) return;
       const done = store.act(current.code, current.playerId, action);
       if (!done) return;
@@ -137,33 +151,33 @@ function registerRoomSockets(io, db) {
 
     // Ephemeral shared state of the puzzles (not kept in the log): who has which tool open, what is typed
     // on the phone. The teammates get it as it comes; a player who reloads gets the phone back from the state.
-    socket.on("set-tool", ({ tool } = {}) => {
+    on("set-tool", ({ tool }) => {
       if (!current) return;
       const room = store.setTool(current.code, current.playerId, tool);
       if (room) broadcastRoom(room);
     });
 
-    socket.on("phone-state", ({ state } = {}) => {
+    on("phone-state", ({ state }) => {
       if (!current) return;
       const phone = store.setPhone(current.code, current.playerId, state);
       if (phone) socket.to(current.code).emit("phone-state", phone);
     });
 
-    socket.on("finish-game", (_payload, ack) => {
-      if (!current) return ack?.({ ok: false, error: "unknown-room" });
+    on("finish-game", (_payload, ack) => {
+      if (!current) return ack({ ok: false, error: "unknown-room" });
       const finished = store.finish(current.code, current.playerId);
-      if (finished.error) return ack?.({ ok: false, error: finished.error });
+      if (finished.error) return ack({ ok: false, error: finished.error });
       if (!finished.already) {
         stopTimer(current.code);
         saveTeamScore(finished.room);
         io.to(current.code).emit("game-finished", finished.room.result);
         console.log(`Room [${current.code}] won: ${finished.room.result.temps}s left`);
       }
-      ack?.({ ok: true, result: finished.room.result });
+      ack({ ok: true, result: finished.room.result });
     });
 
     // The player leaves on purpose (the lobby, or the game: his place is kept, but he has no token any more)
-    socket.on("leave-room", () => {
+    on("leave-room", () => {
       if (!current) return;
       socket.leave(current.code);
       current = null;

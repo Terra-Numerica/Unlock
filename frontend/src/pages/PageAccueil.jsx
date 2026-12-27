@@ -110,11 +110,17 @@ const PageAccueil = () => {
   };
 
   const handleMultiplayerStart = (roomData) => {
+    // the game page has its own player: stop this one, and go on from where it was
+    const audio = audioRef.current;
+    const quitTime = audio.currentTime;
+    localStorage.setItem("lastAudioTime", quitTime);
+    audio.pause();
     navigate(`/jeu/${roomData.roomCode}`, {
       state: {
         pseudo: cleanPseudo,
         language,
         gameMode: "multi",
+        initialAudioTime: quitTime,
         ...roomData
       }
     });

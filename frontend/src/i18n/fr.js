@@ -94,6 +94,10 @@ export const fr = {
     topPlayers: "Top 50 meilleurs détéctives",
     todayDate: "Date du jour",
     noRecord: "Aucun record en mode",
+    rank: "Rang",
+    rankPseudo: "Pseudo",
+    time: "Temps",
+    rankingError: "Le classement est indisponible pour le moment.",
     quitRanking: "Quitter le classement",
     table: {
       rank: "Rang",

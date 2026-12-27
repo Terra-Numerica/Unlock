@@ -35,6 +35,18 @@ afterEach(async () => {
 });
 
 describe("cooperative room, with sockets", () => {
+  it("survives malformed messages", async () => {
+    const url = await setup();
+    const bad = client(url);
+    const events = ["create-room", "join-room", "rejoin-room", "game-action", "set-tool", "phone-state", "finish-game"];
+    for (const event of events) {
+      bad.emit(event, null);
+      bad.emit(event, "text", "not a function");
+    }
+    expect((await ask(bad, "create-room", { pseudo: { toString: 1 }, maxPlayers: 2 })).ok).toBe(false);
+    expect((await ask(bad, "create-room", { pseudo: "Ana", maxPlayers: 2 })).ok).toBe(true);
+  });
+
   it("shares the actions, the penalties and the victory of the team", async () => {
     const rows = [];
     const db = { serialize: (f) => f(), run: (sql, params) => rows.push({ sql, params }) };

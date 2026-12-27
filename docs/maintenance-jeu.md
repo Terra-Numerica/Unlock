@@ -343,7 +343,7 @@ make test     # tests backend + frontend
 
 - Tests frontend : `vitest` (`game/cardsMeta`, `game/boardOrder`, `game/boardLayout`, `utils/cardLocks`,
   `utils/time`, `crypto/cryptoConstants`, fichiers `*.test.js`).
-- Tests backend : `roomStore.test.js`, `rooms.socket.test.js` (vrais sockets), `cryptoEnigma.test.js`.
+- Tests backend : `roomStore.test.js`, `rooms.socket.test.js` (vrais sockets), `scores.test.js`, `cryptoEnigma.test.js`.
 - Pour vérifier un marqueur, ouvrir la carte et survoler : le halo cyan et le
   tooltip doivent apparaître ; les marqueurs verrouillés ou épuisés ne réagissent pas.
 - Aucun test automatique ne couvre le parcours complet : lors du refactoring du plateau,
