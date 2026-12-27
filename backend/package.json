@@ -1,6 +1,6 @@
 {
   "name": "backend-jeu-cartes",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "description": "Serveur Node.js avec SQLite pour jeu de cartes",
   "main": "server.js",
   "scripts": {

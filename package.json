@@ -1,6 +1,6 @@
 {
   "name": "unlock",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "private": true,
   "description": "Escape game numérique Terra Numerica (monorepo : backend Express + frontend React)",
   "scripts": {
