@@ -6,16 +6,8 @@ import { malusPenalty } from "../game/cardsMeta";
 const MALUS_DISPLAY_MS = 4000;
 
 // roomId: in a room, the penalty is taken off the time of the team by the server (sendPenalty), once per
-// penalty card whoever clicked it; solo, it is taken off here. markVisited(key) records that a card was used.
-export function usePenalty({
-  roomId,
-  currentLang,
-  visitedCards,
-  markVisited,
-  setTemps,
-  sendPenalty,
-  triggerAlert,
-}) {
+// penalty card whoever clicked it; solo, it is taken off here. once(key, action): a penalty card strikes only once.
+export function usePenalty({ roomId, once, setTemps, sendPenalty }) {
   const handleMalus = useCallback(
     (cardId, minutes) => {
       sendPenalty(minutes * 60, `malus-${cardId}`);
@@ -45,26 +37,12 @@ export function usePenalty({
 
   const triggerMalusCard = useCallback(
     (cardId, setShow, setIsFlipped) => {
-      if (visitedCards.includes(cardId)) {
-        triggerAlert(
-          currentLang === "fr"
-            ? "Vous avez déjà cliqué sur cette carte"
-            : "You already clicked this card",
-          "warning",
-        );
-        return;
-      }
-      markVisited(cardId);
-      setShow(true);
-      handlePenaltySequence(setIsFlipped, setShow, malusPenalty(Number(cardId)), cardId);
+      once(cardId, () => {
+        setShow(true);
+        handlePenaltySequence(setIsFlipped, setShow, malusPenalty(Number(cardId)), cardId);
+      });
     },
-    [
-      visitedCards,
-      markVisited,
-      triggerAlert,
-      currentLang,
-      handlePenaltySequence,
-    ],
+    [once, handlePenaltySequence],
   );
 
   const applyTimePenalty = useCallback(
@@ -75,5 +53,5 @@ export function usePenalty({
     [roomId, sendPenalty, setTemps],
   );
 
-  return { triggerMalusCard, handlePenaltySequence, applyTimePenalty };
+  return { triggerMalusCard, applyTimePenalty };
 }

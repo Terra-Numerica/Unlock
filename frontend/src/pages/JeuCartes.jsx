@@ -94,12 +94,9 @@ function JeuCartes() {
 
   const { triggerMalusCard, applyTimePenalty } = usePenalty({
     roomId,
-    currentLang,
-    visitedCards,
-    markVisited,
+    once,
     setTemps,
     sendPenalty,
-    triggerAlert,
   });
 
   const {
