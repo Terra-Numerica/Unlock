@@ -1,7 +1,7 @@
 export function createHintsData(actions) {
   // setCardVisible(id, bool) / setCardFlipped(id, bool): put a card on the board / flip it;
-  // flipCard(id): flip it with the removals attached to it; handleSafeCardClick: once-per-card guard
-  const { setCardVisible, setCardFlipped, flipCard, handleSafeCardClick } = actions;
+  // handleSafeCardClick: once-per-card guard
+  const { setCardVisible, setCardFlipped, handleSafeCardClick } = actions;
 
   return {
     card26: {
@@ -25,7 +25,7 @@ export function createHintsData(actions) {
         "Traduisez les 4 caractères un par un pour former un code à 4 chiffres.",
       ],
       solve: () => {
-        flipCard(11);
+        handleSafeCardClick("reveal-11", () => setCardVisible(11, true));
         setCardFlipped(13, true);
       },
     },
@@ -49,6 +49,7 @@ export function createHintsData(actions) {
         "Le résultat vous indique une page précise du livre 'Océan Sauvage'.",
       ],
       solve: () => {
+        handleSafeCardClick("reveal-4", () => setCardVisible(4, true));
         setCardFlipped(31, true);
       },
     },
@@ -72,7 +73,7 @@ export function createHintsData(actions) {
         "Assemblez les nombres des animaux dans l'ordre de leur apparition pour créer le code final.",
       ],
       solve: () => {
-        setCardVisible(55, true);
+        handleSafeCardClick("reveal-96", () => setCardVisible(96, true));
         setCardFlipped(88, true);
       },
     },
@@ -84,7 +85,6 @@ export function createHintsData(actions) {
         "Cherchez parmi les propositions le nom d'un célèbre diplomate français connu pour ce type de chiffre.",
       ],
       solve: () => {
-        handleSafeCardClick("reveal-39", () => setCardVisible(39, true));
         handleSafeCardClick("reveal-97", () => setCardVisible(97, true));
         setCardFlipped(96, true);
       },
@@ -99,7 +99,6 @@ export function createHintsData(actions) {
       solve: () => {
         handleSafeCardClick("reveal-55", () => setCardVisible(55, true));
         setCardFlipped(97, true);
-        flipCard(97);
       },
     },
   };

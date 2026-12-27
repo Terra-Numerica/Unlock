@@ -47,7 +47,7 @@ export const en = {
     "Each game lasts a maximum of 60 minutes.",
     "Cards are your main tool: examine them, click the numbers you spot to discover new ones, and look for the clues they contain.",
     "Be careful with penalty cards: each one causes a significant penalty, a loss of at least 5 minutes.",
-    "The puzzles are varied and involve many decoding systems such as: Morse code, Caesar cipher, the Enigma machine, SHA-256, and many others.",
+    "The puzzles are varied and involve many decoding systems such as: Morse code, Caesar cipher, the Enigma machine, the Vigenère cipher, and many others.",
     "Speed is an important asset, but taking the time to analyze clues can sometimes make it easier to solve a series of puzzles.",
     "To win, the player or the team must solve all the puzzles before the allotted time runs out and get their hands on the course material.",
     "Good luck, dear detectives !!!"

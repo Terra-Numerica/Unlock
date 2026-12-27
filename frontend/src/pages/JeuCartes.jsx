@@ -420,10 +420,9 @@ function JeuCartes() {
       createHintsData({
         setCardVisible,
         setCardFlipped,
-        flipCard,
         handleSafeCardClick,
       }),
-    [setCardVisible, setCardFlipped, flipCard, handleSafeCardClick],
+    [setCardVisible, setCardFlipped, handleSafeCardClick],
   );
 
   const {

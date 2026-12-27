@@ -46,7 +46,7 @@ export const fr = {
     "Chaque partie dure au maximum 60 minutes.",
     "Les cartes sont votre principal outil : observez-les, cliquez sur les numéros repérés pour en découvrir de nouvelles, et cherchez les indices qu’elles contiennent.",
     "Faites attention aux cartes malus : chacune entraîne une pénalité importante, avec une perte de temps d’au moins 5 minutes.",
-    "Les énigmes sont variées et font appel à de nombreux systèmes de décodage tels que : le code Morse, le chiffrement de César, la machine Enigma, le SHA-256, et bien d’autres.",
+    "Les énigmes sont variées et font appel à de nombreux systèmes de décodage tels que : le code Morse, le chiffrement de César, la machine Enigma, le chiffrement de Vigenère, et bien d’autres.",
     "La rapidité est un atout important, mais prendre le temps d’analyser les indices peut parfois faciliter la résolution d’une série d’énigmes.",
     "Pour gagner, le joueur ou l’équipe doit résoudre toutes les énigmes avant la fin du temps imparti et mettre la main sur le support de cours.",
     "Bonne chance à vous, chers détectives !!!"
