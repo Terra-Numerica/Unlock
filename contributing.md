@@ -225,7 +225,7 @@ git push origin feature/ma-branche
 git clone <url-du-depot>
 cd sae-s5-but3-escapegame
 
-# 2. Installer les dépendances (Node.js ≥ 22)
+# 2. Installer les dépendances (Node.js ≥ 22.13)
 npm run install:all
 
 # 3. Lancer en mode développement (backend + frontend avec rechargement à chaud)

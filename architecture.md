@@ -57,7 +57,7 @@ Les rooms sont **en mémoire** : une seule instance du serveur, et un redémarra
 
 ### 2.5 Base de données SQLite
 
-La base ne sert qu’aux **scores** ; aucun état de partie n’y est stocké.
+La base ne sert qu’aux **scores** ; aucun état de partie n’y est stocké. Elle est lue et écrite avec le module `node:sqlite` intégré à Node (Node ≥ 22.13), sans dépendance à installer.
 
 - `game_history` — une ligne par partie terminée avec succès (code de la room ou `SOLO`, pseudo ou pseudos de l’équipe, temps restant)
 - `users` — nombre de parties jouées et score cumulé par pseudo

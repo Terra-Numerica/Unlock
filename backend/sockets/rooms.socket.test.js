@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const { registerRoomSockets } = require("./rooms");
+const { createDatabase } = require("../db/init");
 
 // Real sockets on a random port: two players of a team, from the lobby to the victory.
 let server, io, clients = [];
@@ -48,8 +49,7 @@ describe("cooperative room, with sockets", () => {
   });
 
   it("shares the actions, the penalties and the victory of the team", async () => {
-    const rows = [];
-    const db = { serialize: (f) => f(), run: (sql, params) => rows.push({ sql, params }) };
+    const db = createDatabase(":memory:");
     const url = await setup(db);
     const ana = client(url);
     const leo = client(url);
@@ -110,9 +110,12 @@ describe("cooperative room, with sockets", () => {
     expect((await ask(leo2, "finish-game")).ok).toBe(true);
     const [result] = await finished;
     expect(result.players).toEqual(["Ana", "Leo"]);
-    const history = rows.filter((r) => r.sql.includes("game_history"));
-    expect(history).toHaveLength(1);
-    expect(history[0].params[1]).toBe("Ana, Leo");
+    const history = db.prepare("SELECT pseudo, room_code FROM game_history").all();
+    expect(history).toEqual([{ pseudo: "Ana, Leo", room_code: created.roomCode }]);
+    expect(db.prepare("SELECT pseudo, parties_jouees FROM users ORDER BY pseudo").all()).toEqual([
+      { pseudo: "Ana", parties_jouees: 1 },
+      { pseudo: "Leo", parties_jouees: 1 },
+    ]);
   });
 
   it("shares the phone live and shows who has a tool open", async () => {

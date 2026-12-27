@@ -1,4 +1,5 @@
 const { createRoomStore } = require("./roomStore");
+const { recordGame } = require("../db/init");
 
 const ROOM_IDLE_MS = 10 * 60 * 1000; // a room nobody is connected to for that long is forgotten
 
@@ -39,24 +40,15 @@ function registerRoomSockets(io, db) {
     );
   };
 
-  // One line for the team in the history, and the games played of every player
+  // One line for the team in the history. A database error does not keep the team from its victory.
   const saveTeamScore = (room) => {
     if (!db) return;
     const { temps, players } = room.result;
-    db.serialize(() => {
-      db.run(`INSERT INTO game_history (room_code, pseudo, score, temps_secondes) VALUES (?, ?, 0, ?)`, [
-        room.code,
-        players.join(", "),
-        temps,
-      ]);
-      for (const pseudo of players) {
-        db.run(
-          `INSERT INTO users (pseudo, score_total, parties_jouees) VALUES (?, 0, 1)
-           ON CONFLICT(pseudo) DO UPDATE SET parties_jouees = parties_jouees + 1`,
-          [pseudo],
-        );
-      }
-    });
+    try {
+      recordGame(db, { roomCode: room.code, players, temps });
+    } catch (err) {
+      console.error(`Score of room [${room.code}] not saved:`, err.message);
+    }
   };
 
   setInterval(() => {

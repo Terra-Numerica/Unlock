@@ -34,7 +34,7 @@ choisit l'application si plusieurs sont liées.
 
 ## 2. Serveur interne (lighttpd + systemd --user)
 
-Prérequis sur le serveur, en tant que `apps` : Node ≥ 22, `rsync`, lighttpd ≥ 1.4.65 (mod_proxy + WebSocket).
+Prérequis sur le serveur, en tant que `apps` : Node ≥ 22.13, `rsync`, lighttpd ≥ 1.4.65 (mod_proxy + WebSocket).
 
 ```bash
 # une fois, en root
