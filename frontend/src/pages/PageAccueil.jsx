@@ -100,7 +100,7 @@ const PageAccueil = () => {
     let vol = audio.volume;
     const fadeOut = setInterval(() => {
       if (vol > 0.05) {
-        vol -= 1;
+        vol -= 0.1;
         audio.volume = Math.max(vol, 0);
       } else {
         clearInterval(fadeOut);
