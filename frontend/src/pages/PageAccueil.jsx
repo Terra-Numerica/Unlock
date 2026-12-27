@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import "../styles/pageaccueil.css";
-import bgImage from "../assets/background.png";
+import bgImage from "../assets/background.webp";
 import logoTerra from "../assets/logo-terraNumerica.png";
 import MultiplayerRoom from "../components/MultiplayerRoom";
 import CrtTerminal from "../components/CrtTerminal";

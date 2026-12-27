@@ -2,7 +2,7 @@
 .multiplayer-room {
   position: fixed;
   inset: 0;
-  background: #0f172a url(../assets/background.png) center / cover no-repeat; /* the door of the home page */
+  background: #0f172a url(../assets/background.webp) center / cover no-repeat; /* the door of the home page */
   display: flex;
   justify-content: center;
   align-items: center;

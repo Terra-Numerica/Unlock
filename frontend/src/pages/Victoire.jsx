@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "../styles/Victoire.css"; 
-import bgImage from "../assets/background.png";
+import bgImage from "../assets/background.webp";
 import logoTerra from "../assets/logo-terraNumerica.png";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";

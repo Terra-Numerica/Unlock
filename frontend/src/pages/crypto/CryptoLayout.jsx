@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Outlet, NavLink, Link, useNavigate } from "react-router-dom";
-import bgImage from "../../assets/background.png";
+import bgImage from "../../assets/background.webp";
 import logoTerra from "../../assets/logo-terraNumerica.png";
 import keyboardFr from "../../assets/laptop-keyboard.svg";
 import keyboardEn from "../../assets/laptop-keyboard-en.svg";
