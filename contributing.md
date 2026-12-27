@@ -163,46 +163,7 @@ socket.on('event-name', (data) => {
 
 ## Structure des fichiers
 
-```
-sae-s5-but3-escapegame/
-├── backend/
-│   ├── server.js           # Serveur principal avec Socket.IO
-│   ├── data/database.sqlite  # Base de données SQLite (créée au démarrage, non versionnée)
-│   ├── package.json        # Dépendances backend
-│   └── package-lock.json
-├── frontend/
-│   ├── public/
-│   │   └── assets/         # Ressources statiques
-│   ├── src/
-│   │   ├── assets/         # Images, sons
-│   │   ├── components/     # Composants React réutilisables
-│   │   │   ├── game/       # Composants extraits de JeuCartes
-│   │   │   ├── Chronometre.jsx
-│   │   │   ├── ClavierMorse.jsx
-│   │   │   ├── MultiplayerRoom.jsx
-│   │   │   └── PhoneModal.jsx
-│   │   ├── hooks/          # Hooks partagés
-│   │   ├── utils/          # Utilitaires (cardImages, cardLocks, time)
-│   │   ├── data/           # Données de jeu (hintsData)
-│   │   ├── constants/      # Constantes partagées
-│   │   ├── game/           # Logique registre cartes
-│   │   ├── pages/          # Pages principales
-│   │   │   ├── JeuCartes.jsx
-│   │   │   ├── PageAccueil.jsx
-│   │   │   └── Victoire.jsx
-│   │   ├── styles/         # Fichiers CSS
-│   │   ├── i18n/           # Traductions FR/EN
-│   │   │   ├── fr.js
-│   │   │   └── en.js
-│   │   ├── App.jsx         # Composant racine
-│   │   ├── socket.js       # Configuration Socket.IO client
-│   │   └── main.jsx        # Point d'entrée
-│   ├── package.json        # Dépendances frontend
-│   └── vite.config.js      # Configuration Vite
-├── README.md               # Documentation principale
-├── architecture.md         # Architecture du projet
-└── contributing.md         # Guide de contribution (ce fichier)
-```
+L’organisation du projet (dossiers et rôle des principaux fichiers) est décrite dans [`architecture.md`](architecture.md).
 
 ## Gestion des conflits
 

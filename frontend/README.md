@@ -1,16 +1,23 @@
-# React + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface web du jeu, développée avec React et Vite. Son organisation est décrite dans
+[`../architecture.md`](../architecture.md), la modification des cartes dans
+[`../docs/maintenance-jeu.md`](../docs/maintenance-jeu.md).
 
-Currently, two official plugins are available:
+## Commandes (depuis `frontend/`)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Commande | Rôle |
+|---|---|
+| `npm install` | installer les dépendances |
+| `npm run dev` | serveur Vite (port 5173), accessible sur le réseau local ; le backend doit tourner sur le port 3001 |
+| `npm test` | tests Vitest |
+| `npm run lint` | vérification ESLint |
+| `npm run build` | build dans `frontend/dist` (pour le build servi par le backend : `make build` à la racine) |
 
-## React Compiler
+La variable `BASE_PATH` fixe le préfixe d'adresse de l'application au build (défaut `/`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Ressources
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- [`assets-src/cards/CONVENTIONS.md`](assets-src/cards/CONVENTIONS.md) : conventions des cartes (`cards.yml`) ;
+- [`assets-src/keyboard/README.md`](assets-src/keyboard/README.md) : clavier du portable du professeur ;
+- [`src/assets/fonts/README.md`](src/assets/fonts/README.md) : polices embarquées et licences.

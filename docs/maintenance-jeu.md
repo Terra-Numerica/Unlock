@@ -3,7 +3,7 @@
 Ce document s'adresse aux personnes qui reprennent le code. Il décrit la
 page de jeu (le « bureau » de cartes) et indique **où intervenir** selon ce
 que l'on veut modifier. Il ne remplace pas `architecture.md` (vue d'ensemble
-des services) ni `deploy/README.md` (déploiement).
+du projet) ni `deploy/README.md` (déploiement).
 
 Les chemins sont relatifs à `frontend/src/` sauf mention contraire.
 
@@ -179,8 +179,8 @@ Trois mécanismes distincts, à ne pas confondre :
    (`HistoryModal.jsx`), mais ne reviennent pas sur le bureau.
 3. **Cartes malus** : elles ne restent pas. La carte apparaît au milieu de la zone visible de la
    page (couche `.malus-layer` rendue dans `<body>` par `GameBoard.jsx`, hors des rangées), se retourne
-   après 0,15 s, puis, `MALUS_DISPLAY_MS` (4 s, `hooks/usePenalty.js`) plus tard, la pénalité est
-   appliquée et la carte est cachée de nouveau (aucun message dans l'en-tête : la carte porte déjà le
+   après 0,15 s ; au bout de `MALUS_DISPLAY_MS` (4 s, `hooks/usePenalty.js`), la pénalité est
+   appliquée (en équipe, par le serveur, une seule fois par carte) et la carte est cachée de nouveau (aucun message dans l'en-tête : la carte porte déjà le
    sien). Comme elle est cachée et non supprimée, un second clic sur son marqueur est sans effet : le
    marqueur est grisé (`isSpent`).
 
@@ -201,11 +201,10 @@ Trois mécanismes distincts, à ne pas confondre :
   en a plus.
 - `handleSafeCardClick` protège contre un double clic : une action donnée n'est
   possible qu'une fois (message « Vous avez déjà cliqué sur cette carte », devenu rare :
-  les marqueurs et les pastilles ne passent plus par là une fois la carte obtenue). En salle
-  multijoueur, l'action est diffusée aux autres joueurs (événement socket
-  `card-action`).
+  les marqueurs et les pastilles ne passent plus par là une fois la carte obtenue). En équipe,
+  cette utilisation est signalée aux coéquipiers (action `visited`, voir §6).
 
-Les composants de carte ne reçoivent rien en paramètre : ils lisent l'état du jeu et
+Les composants de carte ne reçoivent que leur `id` : ils lisent l'état du jeu et
 agissent dessus par un **contexte React** (`game/GameContext.js`, `useGame()`) :
 `lang`, `openCard`, `openProp`, `zoomCard`, `focusCard`, `sequence`, `isFront`, `bringToFront`, `hasCard`, `lockFor`,
 `isSpent`, `isVisible`, `isFlipped`, `isMinimized`, `flip`, `minimize`, `hasHint`,
@@ -222,13 +221,15 @@ sont branchées sur l'état de la page.
 | Fichier | Rôle |
 |---|---|
 | `pages/JeuCartes.jsx` | Page : assemble tout, tient l'état (réduites, supprimées, visitées), fournit le contexte, calcule les verrous |
-| `components/game/GameBoard.jsx` | Le bureau : une boucle sur `CARD_IDS` (`Card` ou `MalusCard`) et la barre des cartes réduites |
-| `components/game/GameHeader.jsx` | Barre du haut (chronomètre, indices, journal, son, quitter) |
+| `components/game/GameBoard.jsx` | Le bureau : une boucle sur la séquence des cartes (`Card` ou `MalusCard`), la couche des pénalités et la barre des cartes réduites |
+| `components/game/GameHeader.jsx` | Barre du haut (chronomètre, cartes retirées, retour, son, quitter) |
 | `components/game/PasswordVictoryPanel.jsx` | Saisie du dernier mot, puis bouton « Terminer la partie » |
 | `components/game/MinimizedBar.jsx` | Plateau des cartes réduites |
 | `components/game/HistoryModal.jsx` | Fenêtre « Cartes retirées » (bouton de l'en-tête), avec zoom |
 | `components/game/PostItZoom.jsx` | Zoom des post-it (rotors) |
-| `components/game/HintModal.jsx`, `QuitModal.jsx`, `GameOverModal.jsx`, `CustomAlert.jsx` | Fenêtres |
+| `components/game/HintModal.jsx`, `QuitModal.jsx`, `GameOverModal.jsx` | Fenêtres |
+| `components/game/CustomAlert.jsx` + `hooks/useCustomAlert.js` | Messages sous l'en-tête |
+| `components/PhoneModal.jsx`, `ClavierMorse.jsx` | Téléphone et clavier Morse |
 
 ### Logique
 
@@ -236,28 +237,52 @@ sont branchées sur l'état de la page.
 |---|---|
 | `game/cardRegistry.js` | `CARD_IDS`, état initial, **règles de retrait** (`FLIP_REMOVES`, `createCardFlip`) |
 | `game/cardsMeta.js` | Accès aux données du YAML |
+| `game/boardOrder.js`, `game/boardLayout.js` | Ordre et disposition des cartes (testés) |
+| `game/cardKinds.js` | Genre d'une carte (scène, indice, pénalité) |
 | `game/GameContext.js` | Contexte de jeu lu par les cartes |
 | `game/props.js` | Post-it des rotors (textes tirés de `pages/crypto/enigmaOptions.js`) |
 | `utils/cardLocks.js` | Calcul des verrous et de leurs messages (testé) |
 | `hooks/usePenalty.js` | Pénalités de temps et alertes (cartes malus, mauvaises réponses) |
-| `hooks/useHints.js` + `data/hintsData.js` | Indices par énigme (textes par étape) ; « passer l'énigme » coûte 5 min (en dur dans `useHints.js`) et exécute l'action associée, définie dans `hintsData.js` |
+| `hooks/useHints.js` + `data/hintsData.js` | Indices par énigme (3 étapes, gratuites) ; « Révéler la solution » coûte 5 min (en dur dans `useHints.js`, et dans le libellé de `HintModal.jsx`) et exécute l'action `solve` définie dans `hintsData.js` |
 | `hooks/useGameTimer.js` | Chronomètre |
 | `hooks/useVictoryFlow.js` | Mot de passe final et enregistrement du score |
 | `hooks/useGameAudio.js` | Sons |
 | `constants/game.js` | Durée de la partie, `FINAL_PASSWORD` |
-| `socket.js` | Client Socket.IO (mode salle) |
+| `socket.js` | Client Socket.IO (mode équipe) |
 | `i18n/fr.js`, `i18n/en.js` | Textes de l'interface (importés dans `JeuCartes.jsx`, langue choisie à l'accueil) |
 
 ### Énigmes et mécaniques
 
-Plus de composant par carte : les mécaniques sont dans `pages/JeuCartes.jsx` et les
-données associées. Les **réponses attendues** y figurent : téléphone (`handlePhoneVerify`),
-clavier morse (`handleMorseSuccess`, `components/ClavierMorse.jsx`), énigmes à indices
-(`data/hintsData.js`), verrous spéciaux des cartes 31, 56 et 97 (`utils/cardLocks.js`).
-Le glisser-déposer de deux cartes fusionnées est dans `Card.jsx` (`merge` du YAML).
+Plus de composant par carte. Les **réponses attendues** sont à trois endroits :
 
-La station de décryptage (`/crypto`, `pages/crypto/`) est une page distincte :
-analyse fréquentielle, rotors (le serveur calcule l'Enigma, `backend/routes/crypto.js`).
+- téléphone : `handlePhoneVerify` dans `pages/JeuCartes.jsx` ;
+- clavier Morse : `components/ClavierMorse.jsx` (réussite traitée par `handleMorseSuccess`) ;
+- énigmes à choix (cliquer le bon marqueur) : `cards.yml`, où les mauvais choix sont des pénalités.
+
+`data/hintsData.js` contient les textes des indices et l'action exécutée quand le joueur fait révéler
+la solution : elle doit rester cohérente avec la réponse. Les verrous spéciaux des cartes 31, 56 et 97
+sont dans `utils/cardLocks.js`. Le glisser-déposer de deux cartes fusionnées est dans `Card.jsx`
+(`merge` du YAML).
+
+Les outils de cryptographie (`/crypto`, `pages/crypto/`) sont des pages distinctes : écran verrouillé,
+cours, analyse fréquentielle, Enigma (calculée par le serveur, `backend/routes/crypto.js`).
+
+### Mode équipe
+
+Le serveur ne connaît pas les règles : chaque navigateur les applique, et le serveur relaie et mémorise
+les actions.
+
+| Fichier | Rôle |
+|---|---|
+| `multiplayer/useRoomGame.js` | Lien de la page avec la room ; `send` ne fait rien en solo |
+| `multiplayer/roomSession.js`, `phoneState.js` | Identité du joueur (retour après rechargement), saisie partagée du téléphone |
+| `backend/sockets/roomStore.js` | Validation (`cleanAction`) et journal des actions, chronomètre |
+| `backend/sockets/rooms.js` | Messages Socket.IO (liste en tête du fichier) |
+
+Les actions sont `visible`, `flipped`, `flip`, `visited`, `penalty` et `complete`. **Tout nouvel effet
+sur le plateau** doit passer par l'une d'elles ; un nouveau type d'action demande de l'envoyer
+(`send`), de l'accepter dans `cleanAction` et de l'appliquer dans `applyTeamAction`
+(`pages/JeuCartes.jsx`), qui sert aussi à rejouer le journal après un rechargement.
 
 ---
 
@@ -273,10 +298,10 @@ analyse fréquentielle, rotors (le serveur calcule l'Enigma, `backend/routes/cry
 | Changer l'ordre ou la disposition des cartes | §4 ci-dessus : `placeCard` dans `game/boardOrder.js` (ordre), `game/boardLayout.js` (chevauchement), `.cards-row` / `.cards-line` (rangées) |
 | Changer quelles cartes disparaissent quand une autre est retournée | table `FLIP_REMOVES` dans `game/cardRegistry.js` |
 | Rendre cliquable le clavier dessiné sur une carte | `tool` et `tool_area` dans `cards.yml` (voir `CONVENTIONS.md`) |
-| Changer une réponse d'énigme | `pages/JeuCartes.jsx` (téléphone, morse), `data/hintsData.js`, `utils/cardLocks.js` |
+| Changer une réponse d'énigme | téléphone : `pages/JeuCartes.jsx` ; Morse : `components/ClavierMorse.jsx` ; choix d'un marqueur : `cards.yml` ; vérifier ensuite `data/hintsData.js` |
 | Changer le mot de passe final | `constants/game.js` (`FINAL_PASSWORD`) |
-| Changer la durée, le coût des indices, la pénalité des malus | durée (`GAME_TIME_SECONDS`, 60 min) : `constants/game.js` ; coût d'un indice : `hooks/useHints.js` ; malus : `defaults.malus` ou `penalty` dans `cards.yml` |
-| Changer le texte d'un indice ou un message | `data/hintsData.js`, `i18n/fr.js` / `en.js` ; message d'un malus : `cards.yml` |
+| Changer la durée, le coût d'une solution révélée, la pénalité des malus | durée (60 min) : `GAME_TIME_SECONDS` dans `constants/game.js` **et** `backend/sockets/roomStore.js` ; solution : `hooks/useHints.js` et `HintModal.jsx` ; malus : `defaults.malus` ou `penalty` dans `cards.yml` |
+| Changer le texte d'un indice ou un message | indices : `data/hintsData.js` ; messages : `i18n/fr.js` / `en.js`, mais plusieurs sont encore en dur en français (`JeuCartes.jsx`, `utils/cardLocks.js`, `hooks/`) ; malus : `cards.yml` |
 | Changer l'en-tête ou la barre de réponse | `GameHeader.jsx`, `PasswordVictoryPanel.jsx` (`.game-hud`, `.hud-*` dans le CSS) |
 | Changer la police des chaînes à déchiffrer (post-it) | `PostItZoom.jsx`, police `assets/fonts/` (FreeMono Bold, voir `README` du dossier) |
 | Changer les polices des éléments de carte | `--font-card` et `--font-card-mono` dans `tokens.css`, fichiers dans `assets/fonts/` (voir son `README`) |
@@ -294,10 +319,8 @@ analyse fréquentielle, rotors (le serveur calcule l'Enigma, `backend/routes/cry
   sans erreur bloquante : les variables (`--color-accent`, `--tn-navy`…) deviennent
   indéfinies et boutons et dégradés perdent leur fond. Vite affiche un avertissement
   à ce sujet : ne pas l'ignorer.
-- **Pénalité en mode salle** : le client émet `trigger-malus`, mais
-  `backend/sockets/rooms.js` n'a pas de gestionnaire correspondant. Le temps n'est
-  vraisemblablement pas retiré aux autres joueurs d'une salle ; à vérifier avant
-  usage en salle.
+- **Mode équipe** : une modification du plateau faite sans `send` n'est vue que par son auteur.
+  Les rooms sont en mémoire : redémarrer le serveur les efface.
 - **Dépôt public** : le dépôt est public. Ne jamais y publier la solution du
   jeu (le parcours détaillé est volontairement exclu, `walkthrough.md` est dans
   `.gitignore`), ni les réponses dans les messages de commit ou la documentation.
@@ -305,8 +328,8 @@ analyse fréquentielle, rotors (le serveur calcule l'Enigma, `backend/routes/cry
   `constants/game.js`) : un joueur curieux peut les y trouver.
 - **Git LFS** : les `.xcf` passent par LFS. Un clone sans `git lfs install` ne
   contient que des pointeurs.
-- **Aucune détection d'oubli** : ajouter une carte au YAML sans image donne
-  seulement un `console.error` au runtime.
+- **Image oubliée** : une carte du YAML sans image (hors pénalités), ou d'une taille différente de
+  celle déclarée, fait échouer `make test`. Rien ne vérifie en revanche `CARD_IDS`.
 
 ---
 
@@ -318,7 +341,9 @@ make run      # build puis tout servi sur http://localhost:3001
 make test     # tests backend + frontend
 ```
 
-- Tests frontend : `vitest` (`game/cardsMeta.test.js`, `utils/cardLocks.test.js`, `utils/time.test.js`, `crypto/cryptoConstants.test.js`).
+- Tests frontend : `vitest` (`game/cardsMeta`, `game/boardOrder`, `game/boardLayout`, `utils/cardLocks`,
+  `utils/time`, `crypto/cryptoConstants`, fichiers `*.test.js`).
+- Tests backend : `roomStore.test.js`, `rooms.socket.test.js` (vrais sockets), `cryptoEnigma.test.js`.
 - Pour vérifier un marqueur, ouvrir la carte et survoler : le halo cyan et le
   tooltip doivent apparaître ; les marqueurs verrouillés ou épuisés ne réagissent pas.
 - Aucun test automatique ne couvre le parcours complet : lors du refactoring du plateau,

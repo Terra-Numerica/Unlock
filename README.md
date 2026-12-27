@@ -9,10 +9,18 @@ L'objectif principal est de proposer une expérience ludique, mettant l'accent s
 
 ## Installation et lancement du jeu :
 - Prérequis : Node.js ≥ 22.
-- `npm run install:all` puis, dans deux terminaux : `npm run dev:backend` (port 3001) et `npm run dev:frontend` (Vite, proxy vers le backend).
-- Version « production » locale : `make build && npm start` → [http://localhost:3001/](http://localhost:3001/) (le backend sert aussi le frontend).
+- Installation : `npm run install:all`.
+- Développement : `make dev`, puis ouvrir [http://localhost:5173/](http://localhost:5173/) (frontend Vite avec rechargement à chaud, relayé vers le backend sur le port 3001).
+- Version « production » locale : `make run` → [http://localhost:3001/](http://localhost:3001/) (le backend sert aussi le frontend).
+- Tests : `make test`.
 - Les outils de l’« ordinateur du professeur » (Enigma, analyse fréquentielle, cours) sont intégrés dans la même application : `/crypto`.
 - Déploiement (Clever Cloud, serveur interne) : voir [deploy/README.md](deploy/README.md).
+
+## Documentation :
+
+- [architecture.md](architecture.md) : organisation du projet, échanges entre frontend et backend ;
+- [contributing.md](contributing.md) : workflow Git, standards de code, numéro de version ;
+- [docs/maintenance-jeu.md](docs/maintenance-jeu.md) : modifier les cartes et le jeu.
 
 ## Technologies employées :
 
@@ -22,7 +30,7 @@ Le projet est basé sur une architecture Client/Serveur afin de séparer les int
 
 - Backend : Node.js avec le framework Express.
 
-- Base de données : SQLite assurant le stockage et la persistance des données joueurs.
+- Base de données : SQLite, pour les scores et le classement.
 
 - Temps Réel : Socket.io pour la synchronisation fluide du mode multijoueur.
 
@@ -31,23 +39,26 @@ Le projet est basé sur une architecture Client/Serveur afin de séparer les int
 ## Fonctionnalités du projet :
 ### Gameplay et ergonomie
 
-- Intégration du téléphone pour les indices, de l'analyseur de fréquences de lettres et d'un système de "Drag & Drop" pour la manipulation des cartes.
+- Un plateau de cartes à explorer : des lieux avec des numéros à cliquer, des documents et des objets à examiner, certaines cartes se combinant par « glisser-déposer ».
 
-- Gestion des interactions avec les cartes offrant donc la possibilité de zoomer, minimiser ou masquer les énigmes. Un historique des cartes supprimées permet également de conserver un suivi précis de la progression tout au long de la partie.
+- Des outils intégrés aux énigmes : téléphone, clavier Morse, ordinateur du professeur (analyse des fréquences de lettres, machine Enigma).
+
+- Les cartes peuvent être agrandies ou réduites. L’historique des cartes retirées permet de suivre la progression tout au long de la partie.
 
 ### Énigmes
 
-- Un système d'énigmes présent et diversifié, à travers la résolution de mécanismes basés sur **le chiffrement César**, **le code Morse**, **la machine Enigma**, **le Braille** et **Chiffrement de Vigenère**.
+- Des énigmes variées, qui font appel à plusieurs systèmes de codage ou de chiffrement : **le code Morse**, **le Braille**, **le chiffrement de César**, **le chiffrement de Vigenère** et **la machine Enigma**, entre autres.
 
 ### Modes de jeu et accessibilité
 
-- Deux modes, offrant la possibilité de jouer seul ou en équipe. Le mode multijoueur permet de synchroniser les actions en temps réel pour un nombre de joueurs compris entre 2 et 7.
-Pour se connecter en multijoueur, uns des joueurs doit héberger la partie en créant une room, le ou les autres joueurs doivent se connecter à son IP, sur le port 3001, puis entrer le code de la room transmis au premier joueur.
+- Deux modes : seul ou en équipe (de 2 à 7 joueurs). En équipe, un joueur crée une room et communique son code aux autres, qui la rejoignent depuis la page d’accueil du même serveur. Le plateau de cartes et le chronomètre sont communs.
 
-- Classement dynamique avec affichage du Top 50 des meilleurs scores et temps, filtrable par niveau de difficulté (fonctionnalité disponible dans les deux modes de jeu).
+- Parties de 60 minutes au maximum.
 
-- Internationalisation intégrale des interfaces, disponible en français et en anglais.
+- Classement des 50 meilleures parties, selon le temps restant (commun aux deux modes).
 
-- Système d'indices avec accès à des indices progressifs. Cependant, chaque aide révélée entraîne directement une pénalité de temps.
+- Interface disponible en français et en anglais (les indices et certains messages du jeu restent en français).
+
+- Indices progressifs, gratuits ; après le troisième, le joueur peut faire révéler la solution au prix de 5 minutes.
 
 - En cas de sélection des cartes malus, une pénalité de temps est également appliquée au chronomètre.
