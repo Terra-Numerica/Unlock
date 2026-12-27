@@ -266,3 +266,71 @@
 .victory-team p {
   margin: 0;
 }
+
+/* Phones: a smaller header, so that the title and the partnership each fit on one line */
+@media (max-width: 600px) {
+  .top-bar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .project-info h3 {
+    font-size: 1.7rem;
+    white-space: nowrap;
+  }
+
+  .partner-box {
+    flex-wrap: wrap; /* the logo goes under its label on the narrowest screens */
+    gap: 4px 8px;
+  }
+
+  .partner-box span {
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .victory-container .terra-logo {
+    height: 30px;
+  }
+
+  .logos-right {
+    padding: 6px 8px;
+  }
+
+  .top-logo {
+    height: 26px;
+  }
+}
+
+/* Small or short screens: the header takes its own place above the box, and the page scrolls if needed */
+@media (max-width: 600px), (max-height: 600px) {
+  .victory-container {
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+
+  .victory-container .overlay {
+    position: fixed; /* stays over the whole screen while scrolling */
+  }
+
+  .top-bar {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .victory-content-wrapper {
+    margin: auto 0; /* centred in the remaining height */
+    padding: 8px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .victory-box {
+    padding: 2rem 1.5rem;
+    gap: 10px;
+  }
+
+  .victory-text {
+    margin-bottom: 8px;
+  }
+}
