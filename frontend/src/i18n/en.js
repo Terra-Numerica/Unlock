@@ -167,8 +167,8 @@ export const en = {
     detective: "Detective",
   },
   victory: {
-    congrats: "WELL DONE",
-    text: "You won the game. The exam paper has been successfully recovered.",
+    congrats: "Well done",
+    text: "You reached the goal within the time allowed.",
     team: "Your team",
     seeRanking: "See Leaderboard",
     reviewResult: "Review your result",

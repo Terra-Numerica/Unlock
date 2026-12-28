@@ -99,72 +99,17 @@
 }
 
 .victory-text {
+    text-wrap: balance;
     font-size: 1.4rem;
     color: #ddd;
     line-height: 1.6;
     margin-bottom: 20px;
 }
 
-.btn-see-classement {
-    background-color: #00d4ff;
-    color: #000;
-    font-size: 1.3rem;
-    font-weight: 900;
-    padding: 15px 40px;
-    cursor: pointer;
-    border: none;
-    border-radius: 5px;
-    text-transform: uppercase;
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
-    transition: transform 0.2s, box-shadow 0.3s;
-}
-
-.btn-see-classement:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 25px rgba(0, 255, 13, 0.9);
-    background-color: white;
-}
-
-.btn-see-copy {
-    background-color: #00d4ff;
-    color: #000;
-    font-size: 1.3rem;
-    font-weight: 600;
-    padding: 15px 40px;
-    cursor: pointer;
-    border: none;
-    border-radius: 5px;
-    text-transform: uppercase;
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
-    transition: transform 0.2s, box-shadow 0.3s;
-}
-
-.btn-see-copy:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 25px rgba(240, 9, 82, 0.9);
-    background-color: white;
-}
-
-.btn-return-home {
-    background: transparent;
-    border: 1px solid #555;
-    color: #888;
-    padding: 10px 20px;
-    cursor: pointer;
-    font-size: 1rem;
-    border-radius: 5px;
-    margin-top: 10px;
-    transition: 0.3s;
-}
-
-.btn-return-home:hover {
-    color: white;
-    border-color: white;
-}
-
 .paper-a4-modal {
-    background: white;
-    color: black; 
+    background: #12121a;
+    color: #e8e8e8;
+    border: 2px solid var(--color-accent);
     width: 60%; 
     max-width: 500%; 
     height: auto; 
@@ -184,10 +129,10 @@
     width: 8px;
 }
 .paper-a4-modal::-webkit-scrollbar-track {
-    background: #f1f1f1; 
+    background: transparent;
 }
 .paper-a4-modal::-webkit-scrollbar-thumb {
-    background: #888; 
+    background: rgba(0, 212, 255, 0.45);
 }
 
 .paper-content {
@@ -201,7 +146,7 @@
     font-size: 2rem;
     font-weight: bold;
     margin-bottom: 10px;
-    color: #333;
+    color: var(--color-accent);
     text-decoration: none;
     border-bottom: none;
     padding-bottom: 0;
@@ -220,25 +165,53 @@
     font-weight: normal; 
     font-size: 1.4rem;
     margin-bottom: 15px;
-    color: #202222; 
+    color: #c5d0da;
+}
+
+/* The buttons of this page: the look of the button which starts a game (pageaccueil.css) */
+.btn-close-paper,
+.btn-see-classement,
+.btn-see-copy,
+.btn-return-home {
+    padding: 12px 25px;
+    flex-shrink: 0;
+    background: rgba(0, 212, 255, 0.18);
+    color: #e8e8e8;
+    border: 2px solid var(--color-accent);
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .btn-close-paper {
     margin-top: 20px;
-    padding: 10px 25px;
-    background: #ff4d4d; 
-    color: white;
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 1rem;
-    border-radius: 3px;
-    transition: 0.2s;
 }
 
-.btn-close-paper:hover {
-    background: #cc0000;
+/* leaving the page is the secondary action */
+.btn-return-home {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #c5d0da;
 }
+
+.btn-close-paper:hover,
+.btn-close-paper:focus-visible,
+.btn-see-classement:hover,
+.btn-see-classement:focus-visible,
+.btn-see-copy:hover,
+.btn-see-copy:focus-visible,
+.btn-return-home:hover,
+.btn-return-home:focus-visible {
+    transform: scale(1.05);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+    outline: none;
+}
+
 /* The team of a cooperative game */
 .victory-team {
   margin: 16px 0;
@@ -332,14 +305,6 @@
 }
 
 /* The leaderboard, in green */
-.paper-a4-modal.paper-a4-modal--ranking {
-  border: 5px solid #28a745;
-}
-
-.paper-title.paper-title--ranking {
-  color: #28a745;
-}
-
 .ranking-table {
   width: 100%;
   border-collapse: collapse;
@@ -355,9 +320,64 @@
 }
 
 .ranking-table thead tr {
-  border-bottom: 2px solid #28a745;
+  border-bottom: 2px solid var(--color-accent);
 }
 
 .ranking-table tbody tr {
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* The sheets (result, leaderboard) take the width they need: on a phone, the whole window less a thin margin */
+.paper-a4-modal {
+  width: min(720px, calc(100% - 16px));
+  padding: clamp(12px, 4vw, 40px);
+}
+
+.paper-title {
+  font-size: clamp(1.3rem, 5.5vw, 2rem);
+}
+
+.paper-body {
+  font-size: clamp(1rem, 4vw, 1.3rem);
+}
+
+.paper-body h3 {
+  font-size: 1.1em;
+}
+
+.ranking-table {
+  font-size: clamp(0.95rem, 3.8vw, 1.3rem);
+}
+
+/* a long nickname, or the names of a team, go on several lines */
+.ranking-table td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .ranking-table th,
+  .ranking-table td {
+    padding: 6px 4px;
+  }
+}
+
+/* low screens (a phone held sideways): tighter, for the sheet and its button to be seen at once */
+@media (max-height: 500px) {
+  .paper-a4-modal {
+    padding-block: 10px;
+  }
+  .paper-title {
+    margin-block: 4px;
+  }
+  .paper-body {
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .paper-body h3,
+  .paper-body p {
+    margin-block: 6px;
+  }
+  .btn-close-paper {
+    margin-top: 8px;
+  }
 }

@@ -16,7 +16,8 @@ const Victoire = () => {
   const stateData = location.state || {};
   const temps = stateData.temps || 0;
   const team = Array.isArray(stateData.players) && stateData.players.length > 0 ? stateData.players : null; // coop
-  const language = stateData.language || "fr";
+  // the language of the game played; ?lang=en shows the page in English when it is opened by its address
+  const language = stateData.language || new URLSearchParams(location.search).get("lang") || "fr";
 
   // 2. Initialiser les traductions
   const t = language === "en" ? en : fr;

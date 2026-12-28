@@ -1598,3 +1598,36 @@
 
 /* a zoomed penalty card is red by itself: no red box around it and its number */
 .history-zoom-container.history-card--malus { background: none; }
+
+/* Small cards (narrow windows, phones): the header only holds the needs pastilles, the magnifier and the reduce
+   button; the hint and the keypad go to the two ends of the footer, around the number of the card */
+@media (max-width: 900px) {
+  .card .btn-zoom-card,
+  .card .minimize-btn,
+  .card .btn-hint-light,
+  .card .btn-open-keypad {
+    width: 24px;
+    height: 24px;
+    top: 3px;
+    background-size: 16px 16px;
+  }
+  .card .minimize-btn { right: 4px; }
+  .card .btn-zoom-card { right: 31px; }
+  .card .card-face .btn-hint-light,
+  .card .card-face .btn-open-keypad {
+    top: calc(var(--art) + (var(--card-head) - 24px) / 2);
+  }
+  .card .card-face .btn-hint-light { left: 0; right: auto; }
+  .card .card-face .btn-open-keypad { right: 0; }
+  .card .card-needs { top: 3px; gap: 2px; }
+  .card .card-face .card-needs { top: calc(3px - var(--card-head)); }
+  .card .need {
+    min-width: 22px;
+    height: 24px;
+    padding: 0 3px;
+    font-size: 11px;
+  }
+  /* three of them on the smallest cards: they overlap a little */
+  .card .card-needs:has(> :nth-child(3)) { gap: 0; }
+  .card .card-needs:has(> :nth-child(3)) > .need + .need { margin-left: -3px; }
+}

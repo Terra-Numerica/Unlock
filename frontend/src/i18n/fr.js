@@ -156,8 +156,8 @@ export const fr = {
     detective: "Détective",
   },
   victory: {
-    congrats: "BRAVO",
-    text: "Vous avez gagné la partie. Le sujet d’examen a été récupéré avec succès.",
+    congrats: "Bravo",
+    text: "Vous avez atteint l’objectif dans le temps imparti.",
     team: "Votre équipe",
     seeRanking: "Voir le classement",
     reviewResult: "Revoir votre résultat",
