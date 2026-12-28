@@ -1371,8 +1371,8 @@
   .hud-computer { padding: 0; width: var(--hud-ctl); }
 }
 
-/* Narrow windows: the answer moves to a second row */
-@media (max-width: 900px) {
+/* Narrow windows, where one row does not hold everything: the answer moves to a second row */
+@media (max-width: 720px) {
   .game-hud {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
@@ -1380,6 +1380,8 @@
       "answer answer answer";
   }
   .hud-answer { justify-self: end; }
+  /* the header is one row (and its gap) taller: so is the room above the cards and the messages */
+  .cards-row { padding-top: calc(50px + var(--hud-ctl) + 12px); }
 }
 
 /* Phones: tighter, for the chronometer and the five buttons to hold on one line */
@@ -1402,6 +1404,11 @@
   flex-direction: column;
   gap: 10px;
   pointer-events: none;
+}
+
+/* under the two rows of the header of a narrow window */
+@media (max-width: 720px) {
+  .game-toasts { top: 136px; }
 }
 
 .game-toast-slot { display: contents; }
