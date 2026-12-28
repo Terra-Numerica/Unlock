@@ -23,13 +23,22 @@ export const cryptoEn = {
     revealed: "The password is {password}.",
     buy: "Get the password (−{minutes} min)",
   },
+  analysisLock: {
+    locked: "This tool is protected by a password.",
+    wrongPassword: "Wrong password",
+    clue: "Clue: the secret word of the file exam.txt, once deciphered with Enigma.",
+  },
   desktop: { heading: "Decryption station: the professor's computer" },
   items: {
-    cours: "cours_crypto.txt",
+    cours: "exam.txt",
     frequences: "Frequency analysis",
     enigma: "Enigma",
   },
-  cours: { content: "Content", secret: "Secret word" },
+  cours: {
+    content: "Content",
+    secret: "Secret word",
+    clue: "This word opens the door to the content.",
+  },
   enigma: {
     demo: {
       restart: "Back to the start",

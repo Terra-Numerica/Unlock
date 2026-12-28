@@ -16,15 +16,17 @@ export default function CryptoCours() {
         ×
       </Link>
       <div className="crypto-panel-body">
+        {/* in the order of the resolution: the secret word tells how to read the content */}
+        <div className="crypto-form-row">
+          <label>{t.cours.secret}</label>
+          <p className="crypto-value">bphsvbpzo</p>
+          <p className="crypto-note">{t.cours.clue}</p>
+        </div>
         <div className="crypto-form-row">
           <label>{t.cours.content}</label>
           <div className="crypto-texte">
             <p>{TEXTE_ORIGINAL}</p>
           </div>
-        </div>
-        <div className="crypto-form-row">
-          <label>{t.cours.secret}</label>
-          <p className="crypto-value">bphsvbpzo</p>
         </div>
       </div>
     </div>

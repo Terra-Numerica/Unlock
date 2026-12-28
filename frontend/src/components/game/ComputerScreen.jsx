@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Chronometre from "../Chronometre";
-import { BUY_PASSWORD, COMPUTER_OFF, SHOW_DESKTOP } from "../../crypto/computerMessages";
+import { BUY_ANALYSIS_PASSWORD, BUY_PASSWORD, COMPUTER_OFF, SHOW_DESKTOP } from "../../crypto/computerMessages";
 import { publicUrl } from "../../utils/paths";
 import { texts } from "../../i18n";
 import "../../styles/ComputerScreen.css";
@@ -23,7 +23,9 @@ function ComputerScreen({ open, onClose, onBuyPassword, temps, lang }) {
     const onMessage = (event) => {
       if (event.origin !== window.location.origin) return;
       if (event.data === COMPUTER_OFF) onClose();
-      if (event.data === BUY_PASSWORD) onBuyPassword();
+      // the name under which the team pays each password once
+      if (event.data === BUY_PASSWORD) onBuyPassword("computer-password");
+      if (event.data === BUY_ANALYSIS_PASSWORD) onBuyPassword("analysis-password");
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);

@@ -116,8 +116,9 @@ Hors de `src/`, `assets-src/` contient les sources des images, dont `assets-src/
 
 Les outils sont présentés comme l’**ordinateur portable du professeur**, affiché par le jeu par-dessus le plateau (dans un cadre : `components/game/ComputerScreen.jsx`). On revient au jeu et on y retourne librement, par le bouton « Ordinateur » ; son état est gardé le temps de l’onglet (`crypto/computerSession.js`). Un écran verrouillé, dont le mot de passe figure sur un post-it, protège les trois programmes :
 
-- **cours** : le fichier à récupérer (`cours_crypto.txt`) ;
-- **analyse fréquentielle** : calculs faits dans le navigateur ;
+- **cours** : le fichier à récupérer (`exam.txt`) ;
+- **analyse fréquentielle** : calculs faits dans le navigateur ; verrouillée par un mot de passe à trouver sur
+  l’ordinateur (`AnalysisLock.jsx`) ;
 - **Enigma** : calcul fait par le serveur (`POST /api/crypto/enigma`).
 
 Le verrouillage est un élément de mise en scène, pas une protection : il est géré par le navigateur.

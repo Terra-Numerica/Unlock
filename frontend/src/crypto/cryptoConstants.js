@@ -11,6 +11,15 @@ export function isComputerPassword(input) {
   return typed === CRYPTO_PASSWORD || typed === CRYPTO_PASSWORD.replace("lune", "moon");
 }
 
+/** Password of the frequency analysis: what Enigma makes of the secret word of the course file. */
+export const ANALYSIS_PASSWORD = "frequence";
+
+/** Capitals, spaces and accents do not matter, nor the language. */
+export function isAnalysisPassword(input) {
+  const typed = input.normalize("NFD").replace(/[^a-z]/gi, "").toLowerCase();
+  return typed === ANALYSIS_PASSWORD || typed === "frequency";
+}
+
 /** Wrong passwords after which a clue is shown, then after which the password can be had for a penalty. */
 export const PASSWORD_CLUE_AFTER = 3;
 export const PASSWORD_SALE_AFTER = 5;

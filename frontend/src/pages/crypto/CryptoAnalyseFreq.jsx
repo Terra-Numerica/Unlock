@@ -10,6 +10,7 @@ import {
 import { CryptoLangContext, useCryptoText } from "./cryptoText";
 import { useComputerState } from "../../crypto/computerSession";
 import FrenchFlag from "../../components/FrenchFlag";
+import AnalysisLock from "./AnalysisLock";
 
 const START = { text: TEXTE_ORIGINAL, placed: [], moved: null };
 
@@ -26,6 +27,11 @@ const marked = (text, placed) =>
   );
 
 export default function CryptoAnalyseFreq() {
+  const [open, setOpen] = useComputerState("analysis-open", false);
+  return open ? <AnalysisTool /> : <AnalysisLock onUnlock={() => setOpen(true)} />;
+}
+
+function AnalysisTool() {
   const { freq: t, close, instructions, percent } = useCryptoText();
   const lang = useContext(CryptoLangContext);
   // the current text, the letters the player has placed, and the one the last exchange undid

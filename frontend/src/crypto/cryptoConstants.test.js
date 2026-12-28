@@ -1,3 +1,4 @@
+import { isAnalysisPassword } from "./cryptoConstants";
 import { describe, it, expect } from "vitest";
 import {
   applySwap,
@@ -41,5 +42,12 @@ describe("cryptoConstants", () => {
     const ref = sortedRefFrequencies();
     const values = Object.values(ref);
     expect(values[0]).toBeGreaterThanOrEqual(values[1]);
+  });
+});
+
+describe("isAnalysisPassword", () => {
+  it("ignores capitals, spaces and accents, and accepts the English word", () => {
+    for (const typed of ["frequence", " Fréquence ", "FREQUENCY"]) expect(isAnalysisPassword(typed), typed).toBe(true);
+    expect(isAnalysisPassword("frequences")).toBe(false);
   });
 });

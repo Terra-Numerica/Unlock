@@ -140,10 +140,10 @@ function JeuCartes() {
     finish: room.finish,
   });
 
-  // Password of the computer taken for a penalty: the team pays it once
-  const buyPassword = () => {
-    if (visitedCards.includes("computer-password")) return;
-    markVisited("computer-password");
+  // A password of the computer taken for a penalty: the team pays it once
+  const buyPassword = (name) => {
+    if (visitedCards.includes(name)) return;
+    markVisited(name);
     applyTimePenalty(hintPenalty() * 60);
     triggerAlert(t.game.penaltyApplied.replace("{minutes}", hintPenalty()), "warning");
   };

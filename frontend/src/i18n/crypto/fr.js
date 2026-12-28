@@ -22,13 +22,22 @@ export const cryptoFr = {
     revealed: "Le mot de passe est {password}.",
     buy: "Obtenir le mot de passe (−{minutes} min)",
   },
+  analysisLock: {
+    locked: "Cet outil est protégé par un mot de passe.",
+    wrongPassword: "Mot de passe incorrect",
+    clue: "Indice : le mot secret du fichier exam.txt, une fois déchiffré avec Enigma.",
+  },
   desktop: { heading: "Station de décryptage : ordinateur du professeur" },
   items: {
-    cours: "cours_crypto.txt",
+    cours: "exam.txt",
     frequences: "Analyse fréquentielle",
     enigma: "Enigma",
   },
-  cours: { content: "Contenu", secret: "Mot secret" },
+  cours: {
+    content: "Contenu",
+    secret: "Mot secret",
+    clue: "Ce mot ouvre la porte vers le contenu.",
+  },
   enigma: {
     demo: {
       restart: "Revenir au début",

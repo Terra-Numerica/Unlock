@@ -248,6 +248,7 @@
 }
 
 /* The password against time: red, so that nobody takes it without knowing */
+.crypto-gate-form .crypto-btn.crypto-btn--penalty,
 .crypto-lock-form .crypto-btn.crypto-btn--penalty {
   margin-top: 12px;
   color: #fff;
@@ -256,6 +257,8 @@
 }
 
 .crypto-lock-form .crypto-btn.crypto-btn--penalty:hover,
+.crypto-gate-form .crypto-btn.crypto-btn--penalty:hover,
+.crypto-gate-form .crypto-btn.crypto-btn--penalty:focus-visible,
 .crypto-lock-form .crypto-btn.crypto-btn--penalty:focus-visible {
   background: #c41c24;
   box-shadow: 0 0 14px rgba(255, 90, 90, 0.7);
@@ -981,4 +984,33 @@
 
 .crypto-enigma-demo-btn {
   margin-bottom: 14px; /* apart from the form below */
+}
+
+.crypto-note {
+  margin: 0;
+  color: #ffd166;
+  font-style: italic;
+}
+
+/* password of the frequency analysis (AnalysisLock.jsx) */
+.crypto-gate-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
+/* all of it in the screen, the clue and the button for the penalty included: a smaller title, tighter lines */
+.crypto-panel--gate h1 {
+  font-size: 1.25rem;
+}
+
+.crypto-panel--gate p,
+.crypto-panel--gate .crypto-form-row,
+.crypto-panel--gate .crypto-alert {
+  margin: 0;
+}
+
+.crypto-gate-form .crypto-btn.crypto-btn--penalty {
+  margin-top: 0;
 }
