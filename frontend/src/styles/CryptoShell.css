@@ -696,6 +696,18 @@
   cursor: not-allowed;
 }
 
+/* Grey button for the secondary action, hovered or not */
+.crypto-btn.crypto-btn--secondary,
+.crypto-btn.crypto-btn--secondary:hover,
+.crypto-btn.crypto-btn--secondary:focus-visible {
+  background: #3a4550;
+}
+
+.crypto-panel h2.crypto-freq-title {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
 .crypto-alert {
   margin: 0.75rem 0;
   padding: 0.65rem 1rem;

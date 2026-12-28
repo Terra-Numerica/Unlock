@@ -91,7 +91,7 @@ export const fr = {
     score: "Score",
     timeRemaining: "Temps restant",
     closeFolder: "Fermer le dossier",
-    topPlayers: "Top 50 meilleurs détéctives",
+    topPlayers: "Top 50 meilleurs détectives",
     todayDate: "Date du jour",
     noRecord: "Aucun record en mode",
     rank: "Rang",

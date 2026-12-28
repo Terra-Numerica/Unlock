@@ -747,8 +747,6 @@
   margin-bottom: 0.6em;
 }
 
-
-
 /* 44 - en bas à droite */
 .game-over-overlay {
   position: fixed;
@@ -1082,11 +1080,6 @@
   margin-bottom: 20px;
   font-size: 28px;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.history-card-item:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.5);
 }
 
 .no-history {

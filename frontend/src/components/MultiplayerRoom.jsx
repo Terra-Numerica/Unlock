@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import socket from "../socket";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";

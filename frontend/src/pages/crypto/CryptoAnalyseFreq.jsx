@@ -70,7 +70,7 @@ export default function CryptoAnalyseFreq() {
 
         <div className="crypto-freq-layout">
           <div className="crypto-freq-form">
-            <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>{t.frequencies}</h2>
+            <h2 className="crypto-freq-title">{t.frequencies}</h2>
             <div className="crypto-freq-cols">
               <div>
                 <h3 className="crypto-freq-subtitle">{t.textColumn}</h3>
@@ -109,7 +109,7 @@ export default function CryptoAnalyseFreq() {
 
           <div className="crypto-freq-main">
             <div className="crypto-texte">
-              <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>{t.original}</h2>
+              <h2 className="crypto-freq-title">{t.original}</h2>
               <p className="crypto-muted">{TEXTE_ORIGINAL}</p>
             </div>
 
@@ -140,8 +140,7 @@ export default function CryptoAnalyseFreq() {
               </button>
               <button
                 type="button"
-                className="crypto-btn"
-                style={{ background: "#3a4550" }}
+                className="crypto-btn crypto-btn--secondary"
                 onClick={reset}
               >
                 <CryptoIcon className="crypto-btn-icon">
@@ -153,7 +152,7 @@ export default function CryptoAnalyseFreq() {
             </form>
 
             <div className="crypto-texte">
-              <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>{t.current}</h2>
+              <h2 className="crypto-freq-title">{t.current}</h2>
               <p>{texte}</p>
             </div>
           </div>

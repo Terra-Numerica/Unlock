@@ -9,15 +9,7 @@
   padding: 20px;
   z-index: 100;
 }
-.multiplayer-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center; 
-    align-items: center;    
-    min-height: 100vh;      
-    padding: 20px;          
-    background-color: #0f172a; 
-}
+
 .room-overlay {
   position: absolute;
   inset: 0;
@@ -133,24 +125,6 @@
   text-align: left;
 }
 
-.button-group {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
-.player-btn {
-  padding: 12px 30px;
-  background: rgba(0, 0, 0, 0.5);
-  border: 2px solid #555;
-  color: #888;
-  font-size: 1.2rem;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.3s;
-  font-weight: bold;
-}
-
 .player-number-input {
   background: rgba(255, 255, 255, 0.1);
   border: 2px solid gold;
@@ -175,18 +149,6 @@
   font-size: 1.2rem;
   color: #8a96a8; /* dimmed */
   margin-top: 5px;
-}
-
-.player-btn:hover {
-  border-color: #888;
-  color: #aaa;
-}
-
-.player-btn.active {
-  background: #00d4ff;
-  color: #000;
-  border-color: #00d4ff;
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
 }
 
 .code-input {
@@ -418,7 +380,6 @@
   -webkit-appearance: none;
   margin: 0;
 }
-
 
 /* Message of the lobby (room not found, room full...): same dialog as the other ones of the game */
 .room-dialog-overlay {

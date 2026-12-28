@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../styles/ClavierMorse.css";
 import morseSound from "../assets/audio/audio-clavier-morse.mp3";
 import { useSoundEffect } from "../hooks/useSoundEffect";

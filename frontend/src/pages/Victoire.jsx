@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "../styles/Victoire.css"; 
 import bgImage from "../assets/background.webp";
@@ -15,7 +15,6 @@ const Victoire = () => {
   // 1. Extraire les données de navigation en premier
   const stateData = location.state || {};
   const pseudo = stateData.pseudo || "Détective";
-  //const score = stateData.score || 0;
   const temps = stateData.temps || 0;
   const team = Array.isArray(stateData.players) && stateData.players.length > 0 ? stateData.players : null; // coop
   const language = stateData.language || "fr";
@@ -80,7 +79,7 @@ const Victoire = () => {
             </div>
           )}
 
-          <div className="victory-actions" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div className="victory-actions">
             <button className="btn-see-classement" onClick={fetchLeaderboard}>{t.victory.seeRanking}</button>
             {rankingError && <p role="alert">{t.victory.rankingError}</p>}
             <button className="btn-see-copy" onClick={() => setShowCopy(true)}>{t.victory.reviewResult}</button>
@@ -110,24 +109,24 @@ const Victoire = () => {
       {/* MODALE CLASSEMENT GÉNÉRAL */}
       {showLeaderboard && (
         <div className="modal-overlay">
-          <div className="paper-a4-modal" style={{ border: '5px solid #28a745' }}>
+          <div className="paper-a4-modal paper-a4-modal--ranking">
             <div className="paper-content">
-              <h2 className="paper-title" style={{ color: '#28a745' }}>{t.victory.topPlayers}</h2>
+              <h2 className="paper-title paper-title--ranking">{t.victory.topPlayers}</h2>
               <div className="paper-body">
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table className="ranking-table">
                   <thead>
-                    <tr style={{ borderBottom: '2px solid #28a745' }}>
-                      <th style={{ textAlign: 'left', padding: '8px' }}>{t.victory.rank}</th>
-                      <th style={{ textAlign: 'left', padding: '8px' }}>{t.victory.rankPseudo}</th>
-                      <th style={{ textAlign: 'left', padding: '8px' }}>{t.victory.time}</th>
+                    <tr>
+                      <th>{t.victory.rank}</th>
+                      <th>{t.victory.rankPseudo}</th>
+                      <th>{t.victory.time}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {leaderboard.map((player, index) => (
-                      <tr key={index} style={{ borderBottom: '1px solid #eee' }}>
-                        <td style={{ padding: '8px' }}>#{index + 1}</td>
-                        <td style={{ padding: '8px' }}>{player.pseudo}</td>
-                        <td style={{ padding: '8px' }}>{formatChrono(player.temps_secondes)}</td>
+                      <tr key={index}>
+                        <td>#{index + 1}</td>
+                        <td>{player.pseudo}</td>
+                        <td>{formatChrono(player.temps_secondes)}</td>
                       </tr>
                     ))}
                   </tbody>

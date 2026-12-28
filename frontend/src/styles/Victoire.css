@@ -208,16 +208,6 @@
     display: inline-block;
 }
 
-.paper-line {
-    border: 0;
-    height: 1px;
-    background: #333;
-    margin: 10px 0 20px 0;
-    width: 80%;
-    margin-left: auto;
-    margin-right: auto;
-}
-
 .paper-body {
     font-family: 'Arial ', sans-serif;
     font-size: 1.3rem;
@@ -333,4 +323,41 @@
   .victory-text {
     margin-bottom: 8px;
   }
+}
+
+.victory-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* The leaderboard, in green */
+.paper-a4-modal.paper-a4-modal--ranking {
+  border: 5px solid #28a745;
+}
+
+.paper-title.paper-title--ranking {
+  color: #28a745;
+}
+
+.ranking-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ranking-table th,
+.ranking-table td {
+  padding: 8px;
+}
+
+.ranking-table th {
+  text-align: left;
+}
+
+.ranking-table thead tr {
+  border-bottom: 2px solid #28a745;
+}
+
+.ranking-table tbody tr {
+  border-bottom: 1px solid #eee;
 }
