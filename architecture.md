@@ -116,7 +116,7 @@ Hors de `src/`, `assets-src/` contient les sources des images, dont `assets-src/
 
 Les outils sont présentés comme l’**ordinateur portable du professeur**, ouvert par le jeu dans un nouvel onglet. Un écran verrouillé, dont le mot de passe figure sur un post-it, protège les trois programmes :
 
-- **cours** : le support de cours à récupérer (`cours_crypto.txt`) ;
+- **cours** : le fichier à récupérer (`cours_crypto.txt`) ;
 - **analyse fréquentielle** : calculs faits dans le navigateur ;
 - **Enigma** : calcul fait par le serveur (`POST /api/crypto/enigma`).
 

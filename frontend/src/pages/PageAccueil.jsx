@@ -14,6 +14,7 @@ import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import { publicUrl } from "../utils/paths";
 import { APP_VERSION } from "../utils/version";
+import { richParts } from "../utils/richText";
 
 const PageAccueil = () => {
   const navigate = useNavigate();
@@ -177,6 +178,7 @@ const PageAccueil = () => {
         <div className="typewriter-box" aria-hidden="true">
           <CrtTerminal key={language} lines={t.terminalLines} />
         </div>
+        <p className="home-disclaimer">{t.disclaimer}</p>
         <form
           className="content-box"
           noValidate
@@ -273,9 +275,12 @@ const PageAccueil = () => {
           <div className="modal-content">
             <h2>{t.rulesTitle}</h2>
             <div className="rules-scroll">
+              {/* the styling is written in the texts themselves: see utils/richText.js */}
               {t.rulesContent.map((rule, index) => (
                 <p key={index} className="rules-text">
-                  {rule}
+                  {richParts(rule.replace("{disclaimer}", t.disclaimer)).map(({ text, tag: Tag }, i) =>
+                    Tag ? <Tag key={i}>{text}</Tag> : text,
+                  )}
                 </p>
               ))}
             </div>

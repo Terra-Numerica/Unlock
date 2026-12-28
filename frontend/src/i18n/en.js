@@ -21,12 +21,15 @@ export const en = {
     version: "Version"
   },
   subtitle: "ESCAPE GAME WEB VERSION",
-  missionTitle: "Cryptography Mission:\nRetrieve a Lesson",
+  missionTitle: "Cryptography Mission:\nRetrieve the Exam Paper",
+  // shown under the terminal of the home page and in the rules: the story starts with a break-in
+  disclaimer:
+    "This is a game: in real life, you don’t break into an office or steal an exam paper. But here, things may not be what they seem…",
   terminalLines: [
     "The professor is gone, but he will be back in 1 hour.",
     "Infiltrate his office.",
     "Decrypt the codes.",
-    "Retrieve the material of the class you missed.",
+    "Retrieve the exam paper.",
     "Time is running out...",
   ],
   placeholder: "Your nickname...",
@@ -37,19 +40,23 @@ export const en = {
   soundOn: "Turn the sound on",
   soundOff: "Turn the sound off",
   rulesTitle: "Mission Rules",
+  // One paragraph per line. Styling, both in amber: **bold** and //italic//; {disclaimer} is the text above.
   rulesContent: [
-    "Welcome to an escape game about cryptography, the art of protecting and decoding messages. You missed a lesson that is essential for the upcoming exam: the professor’s course material is locked in the office. Your mission: retrieve it by solving a series of puzzles that let you discover and use encryption techniques. Each puzzle you solve gives you new clues that bring you closer to the final goal.",
+    "Welcome to an escape game about cryptography, the art of protecting and decoding messages.",
+    "**Your mission**: recover the famous exam paper by solving a series of puzzles that let you discover and use encryption techniques. Each puzzle you solve gives you new clues that bring you closer to the final goal.",
+    "//{disclaimer}//",
     "Important: this game was designed in France and the puzzles are not translated: the texts on many cards are in French. Word answers are always in French. A small French flag marks the places where this matters.",
-    "The game is played alone (solo mode) or as a team (multiplayer mode).",
-    "In multiplayer mode, a room is a team: all the players in the room cooperate, with the same board of cards and the same timer, to reach the goal together. There is no opponent: your only enemy is time.",
-    "Typical flow: one player creates the room (2 to 7 players) and gives the code to the others; everyone joins the room with their nickname and declares themselves ready; the creator then starts the game for the whole team.",
-    "During the game, what one player does (cards flipped, removed or discovered) is visible to the whole team, and a penalty card penalizes everyone. Split the cards and puzzles between you, and share your discoveries out loud. A disconnected player can come back by reloading the page: they get the team’s board back. When you win, the team takes a single line of the leaderboard.",
-    "Each game lasts a maximum of 60 minutes.",
+    "Each game lasts a maximum of **60 minutes**.",
     "Cards are your main tool: examine them, click the numbers you spot to discover new ones, and look for the clues they contain.",
-    "Be careful with penalty cards: each one causes a significant penalty, a loss of at least 5 minutes.",
+    "Be careful with **penalty cards**: each one causes a significant penalty, a loss of at least 5 minutes.",
     "The puzzles are varied and involve many decoding systems such as: Morse code, Caesar cipher, the Enigma machine, the Vigenère cipher, and many others.",
     "Speed is an important asset, but taking the time to analyze clues can sometimes make it easier to solve a series of puzzles.",
-    "To win, the player or the team must solve all the puzzles before the allotted time runs out and get their hands on the course material.",
+    "The game is played alone (**solo** mode) or as a team (**multiplayer** mode).",
+    "To win, the player or the team must solve all the puzzles before the allotted time runs out and get their hands on the exam paper.",
+    "**Multiplayer mode**",
+    "In this mode, a **room** is a team: all the players in the room cooperate, with the same board of cards and the same timer, to reach the goal together. There is no opponent: your only enemy is time.",
+    "//Typical flow//: one player creates the room (2 to 7 players) and gives the code to the others; everyone joins the room with their nickname and declares themselves ready; the creator then starts the game for the whole team.",
+    "During the game, what one player does (cards flipped, removed or discovered) is visible to the whole team, and a penalty card penalizes everyone. Split the cards and puzzles between you, and share your discoveries out loud. A disconnected player can come back by reloading the page: they get the team’s board back. When you win, the team takes a single line of the leaderboard.",
     "Good luck, dear detectives !!!"
   ],
   close: "Close",
@@ -154,7 +161,7 @@ export const en = {
   },
   victory: {
     congrats: "WELL DONE",
-    text: "You won the game. The course material has been successfully retrieved.",
+    text: "You won the game. The exam paper has been successfully recovered.",
     team: "Your team",
     seeRanking: "See Leaderboard",
     reviewResult: "Review your result",
