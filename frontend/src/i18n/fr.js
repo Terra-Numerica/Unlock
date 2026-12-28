@@ -1,6 +1,4 @@
 export const fr = {
-  projectTitle: "PROJET DE BUT3",
-  partner: "En partenariat avec",
   info: {
     ariaLabel: "Informations sur le projet",
     origin:

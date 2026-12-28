@@ -6,7 +6,7 @@ import logoTerra from "../assets/logo-terraNumerica.png";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
 import { formatTime } from "../utils/time";
-import { apiUrl, publicUrl } from "../utils/paths";
+import { apiUrl } from "../utils/paths";
 
 const Victoire = () => {
   const navigate = useNavigate();
@@ -54,18 +54,10 @@ const Victoire = () => {
     <div className="victory-container" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="overlay"></div>
       
-      <div className="top-bar">
-        <div className="project-info">
-          <h3>{t.projectTitle}</h3>
-          <div className="partner-box">
-            <span>{t.partner}</span>
-            <img src={logoTerra} alt="Terra Numerica" className="terra-logo" />
-          </div>
-        </div>
-        <div className="logos-right">
-          <img src={publicUrl("/IUT_black.png")} alt="Logo IUT" className="top-logo" />
-        </div>
-      </div>
+      {/* as on the home page */}
+      <header className="top-bar">
+        <img src={logoTerra} alt="Terra Numerica" className="terra-logo" />
+      </header>
 
       <div className="victory-content-wrapper">
         <div className="victory-box">

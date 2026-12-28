@@ -1,6 +1,4 @@
 export const en = {
-  projectTitle: "BUT3 PROJECT",
-  partner: "In partnership with",
   info: {
     ariaLabel: "Project information",
     origin:

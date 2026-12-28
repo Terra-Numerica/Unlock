@@ -15,55 +15,15 @@
 .top-bar {
     position: absolute;
     top: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 15px 30px;
+    left: 0;
+    padding: 16px 28px;
     box-sizing: border-box;
     z-index: 10;
 }
 
-.project-info h2 {
-    text-transform: none;
-}
-
-.project-info h3 {
-    margin: 0 0 5px 0;
-    font-size: 2.5rem;
-    color: #00d4ff;
-    text-transform: none;
-    letter-spacing: 1px;
-    font-weight: 800;
-}
-
-.partner-box {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.partner-box span {
-    font-size: 1.1rem;
-    color: #d2cecee4;
-    font-style: italic;
-}
-
 .victory-container .terra-logo {
-    height: 44px;
-    width: auto;
-}
-
-.logos-right {
-    display: flex;
-    gap: 15px;
-    background: rgba(255, 255, 255, 0.9);
-    padding: 10px 15px;
-    border-radius: 10px;
-}
-
-.top-logo {
-    height: 35px;
+    display: block;
+    height: 68px;
     width: auto;
 }
 
@@ -230,38 +190,14 @@
   margin: 0;
 }
 
-/* Phones: a smaller header, so that the title and the partnership each fit on one line */
+/* Phones: a smaller logo, as on the home page */
 @media (max-width: 600px) {
   .top-bar {
-    padding: 12px 14px;
-    gap: 10px;
-  }
-
-  .project-info h3 {
-    font-size: 1.7rem;
-    white-space: nowrap;
-  }
-
-  .partner-box {
-    flex-wrap: wrap; /* the logo goes under its label on the narrowest screens */
-    gap: 4px 8px;
-  }
-
-  .partner-box span {
-    font-size: 0.95rem;
-    white-space: nowrap;
+    padding: 10px 8px;
   }
 
   .victory-container .terra-logo {
-    height: 30px;
-  }
-
-  .logos-right {
-    padding: 6px 8px;
-  }
-
-  .top-logo {
-    height: 26px;
+    height: 36px;
   }
 }
 
@@ -278,6 +214,7 @@
 
   .top-bar {
     position: relative;
+    align-self: flex-start;
     flex-shrink: 0;
   }
 
