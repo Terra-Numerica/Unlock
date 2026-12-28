@@ -291,8 +291,7 @@ cards:
           fr: "Vous devez trouver le bon identifiant pour déverrouiller l’ordinateur :"
           en: "You must find the right username to unlock the computer:"
     french_answer: [28, 28]
-    code: PINNIPEDES   # word to type
-    unlocks: 88
+    code: PINNIPEDES   # word to type: the keypad then says how to get the username (no card)
     removes: [31, 62, 67]
     hint:
       title:
@@ -503,8 +502,8 @@ cards:
       steps:
         - fr: "Quatre animaux apparaissent sous la lampe UV. Notez leur ordre."
           en: "Four animals appear under the UV lamp. Note their order."
-        - fr: "Chaque animal a une valeur cachée dans les livres de la bibliothèque (14)."
-          en: "Each animal has a value hidden in the books of the library (14)."
+        - fr: "Chaque animal a un nombre : certains sont dans les titres des livres (carte 14), et d’autres sont ailleurs."
+          en: "Each animal has a number: some are in the titles of the books (card 14), and others are elsewhere."
         - fr: "Assemblez les nombres des animaux dans l'ordre de leur apparition pour créer le code final."
           en: "Put the animals' numbers together in their order of appearance to make the final code."
       reveals: 96

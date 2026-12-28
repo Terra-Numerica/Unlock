@@ -11,8 +11,9 @@ const ROWS = {
   en: ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
 };
 
-// `code`: the word to type; `unlocks`: the card it brings (both from cards.yml)
-const ClavierMorse = ({ code, unlocks, onClose, onSuccess, isMuted, lang = "fr" }) => {
+// `code`: the word to type (cards.yml); `card`: the card of the puzzle. The word brings no card: the keypad says
+// what to do with its Morse code to find the username.
+const ClavierMorse = ({ code, card, onClose, isMuted, lang = "fr" }) => {
   const [input, setInput] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const t = texts(lang);
@@ -27,7 +28,6 @@ const ClavierMorse = ({ code, unlocks, onClose, onSuccess, isMuted, lang = "fr" 
     setInput(newInput);
     if (newInput.toUpperCase().includes(code)) {
       setIsSuccess(true);
-      onSuccess?.();
     }
   };
 
@@ -44,23 +44,21 @@ const ClavierMorse = ({ code, unlocks, onClose, onSuccess, isMuted, lang = "fr" 
         <h2>{g.morseTitle} {lang === "en" && <FrenchFlag />}</h2>
 
         <div className={`morse-display ${isSuccess ? "success" : ""}`}>
-          {/* what is typed is shown in Morse code, not in letters */}
-          {isSuccess
-            ? g.morseValid
-            : [...input].map((char, i) => (
-                <span key={i} className="morse-letter">
-                  {drawCode(MORSE_CODE[char])}
-                </span>
-              ))}
-          {!isSuccess && !input && g.morseInput}
+          {/* what is typed is shown in Morse code, not in letters; once right, the word alone, to count its dots */}
+          {[...(isSuccess ? code : input)].map((char, i) => (
+            <span key={i} className="morse-letter">
+              {drawCode(MORSE_CODE[char])}
+            </span>
+          ))}
+          {!input && g.morseInput}
         </div>
 
         {isSuccess && (
           <div className="success-message fade-in">
-            <p>{g.morseDecoded}</p>
             <p>
-              <strong>{g.morseTake.replace("{card}", unlocks)}</strong>
+              <strong>{g.morseValid}</strong> {g.morseNext}
             </p>
+            <p>{g.morseMethod.replace("{card}", card)}</p>
           </div>
         )}
 

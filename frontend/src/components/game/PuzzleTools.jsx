@@ -21,9 +21,8 @@ function PuzzleTools({ tools, isMuted, lang }) {
       {tools.isOpen.morse && (
         <ClavierMorse
           code={morse.code}
-          unlocks={getCardLabel(morse.unlocks)}
+          card={getCardLabel(morse.id)}
           onClose={() => tools.close("morse")}
-          onSuccess={tools.solveMorse}
           isMuted={isMuted}
           lang={lang}
         />

@@ -209,7 +209,8 @@ describe("rules of the game", () => {
     for (const tool of ["phone", "morse"]) {
       const card = getToolCard(tool);
       expect(card.code, tool).toMatch(tool === "phone" ? /^[A-Z]+$/ : /^[A-Z0-9]{1,12}$/);
-      expect(known(card.unlocks), tool).toBe(true);
+      // the phone opens a door; the Morse keypad only says what to do next
+      if (tool === "phone") expect(known(card.unlocks), tool).toBe(true);
     }
   });
 

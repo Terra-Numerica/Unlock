@@ -202,7 +202,7 @@ export function hintPenalty() {
   return DEFAULTS.hint_penalty ?? 5;
 }
 
-/** The card with a keypad ("phone" | "morse"): its `code` is the answer, `unlocks` the card it brings. */
+/** The card with a keypad ("phone" | "morse"): its `code` is the answer, `unlocks` the card it brings, if any. */
 export function getToolCard(tool) {
   return [...byId.values()].find((card) => card.tool === tool) ?? null;
 }

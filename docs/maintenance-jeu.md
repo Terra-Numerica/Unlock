@@ -259,7 +259,8 @@ sont branchées sur l'état de la page.
 
 Plus de composant par carte. Les **réponses attendues** sont dans `cards.yml` :
 
-- claviers (téléphone, Morse) : `code` et `unlocks` sur la carte qui porte le `tool` ;
+- claviers (téléphone, Morse) : `code` sur la carte qui porte le `tool`, et `unlocks` pour le téléphone (le
+  clavier Morse n'apporte pas de carte : il indique comment trouver l'identifiant) ;
 - énigmes à choix (cliquer le bon marqueur) : les marqueurs, où les mauvais choix sont des pénalités ;
 - mot de passe final : `final_password`.
 

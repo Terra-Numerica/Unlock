@@ -152,7 +152,7 @@ Les règles du jeu (les réponses ci-dessous sont fictives) :
   - id: 26
     tool: phone
     code: MOT            # réponse attendue au clavier
-    unlocks: 37          # carte obtenue avec la bonne réponse
+    unlocks: 37          # téléphone : carte obtenue avec la bonne réponse (le clavier Morse n'en donne pas)
     hint:
       title: {fr: "Titre de l'énigme", en: "Puzzle title"}
       steps:             # indices donnés un par un, dans les deux langues

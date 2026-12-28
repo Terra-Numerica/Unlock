@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { getCardLabel, getToolCard } from "../game/cardsMeta";
+import { getToolCard } from "../game/cardsMeta";
 import { EMPTY_PHONE } from "../multiplayer/phoneState";
 import { texts } from "../i18n";
 
 const phone = getToolCard("phone");
-const morse = getToolCard("morse");
 
 // The keypads of the puzzles (old phone, Morse keyboard): which one is open, what is typed on the phone (shared
-// live by the team), and what a right answer brings on the board (cards.yml).
+// live by the team), and what a right answer on the phone brings on the board (cards.yml).
 export function usePuzzleTools({ lang, setCardVisible, once, triggerAlert, sendPhone, setTool }) {
   const [openedTool, setOpenedTool] = useState({ phone: false, morse: false });
   const [phoneState, setPhoneState] = useState(EMPTY_PHONE);
@@ -38,11 +37,6 @@ export function usePuzzleTools({ lang, setCardVisible, once, triggerAlert, sendP
     triggerAlert(g.officeUnlocked, "success");
   };
 
-  const solveMorse = () => {
-    setCardVisible(morse.unlocks, true);
-    triggerAlert(g.morseRight.replace("{card}", getCardLabel(morse.unlocks)), "success");
-  };
-
   return {
     isOpen: openedTool,
     open,
@@ -51,6 +45,5 @@ export function usePuzzleTools({ lang, setCardVisible, once, triggerAlert, sendP
     setPhoneState,
     changePhone,
     verifyPhone,
-    solveMorse,
   };
 }
