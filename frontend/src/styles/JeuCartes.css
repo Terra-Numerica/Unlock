@@ -1538,3 +1538,7 @@
 .cinematic-btn--back.modal-close {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6l-9 6 9 6z' fill='white'/%3E%3Cpath d='M6 6v12'/%3E%3C/svg%3E");
 }
+
+/* ASCII: two digits under each letter, so wider columns and smaller digits */
+.cinematic--ascii .cinematic-cell { width: 1.35em; }
+.cinematic--ascii .cinematic-coded { font-size: 0.75em; }

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { demoShifts, encipher } from "../../game/cipher";
+import { demoShifts, encodeDemo } from "../../game/cipher";
 import { useGame } from "../../game/GameContext";
 import { texts } from "../../i18n";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const HALVES = [ALPHABET.slice(0, 13), ALPHABET.slice(13)]; // like the table of card 71
 // Time for each letter of the first word, to understand, then for the others. Vigenère is slower: its table moves.
-const PACE_MS = { caesar: [1400, 350], vigenere: [1800, 800] };
+const PACE_MS = { caesar: [1400, 350], vigenere: [1800, 800], ascii: [1400, 500] };
 
 const NBSP = "\u00a0"; // keeps the height of an empty line: a plain space takes no room
 
@@ -50,7 +50,8 @@ function CipherCinematic({ demo, onClose }) {
   const encoded = (index) => letters.indexOf(index) < step;
   // The table is the one of the letter being encoded (of the first one before the start)
   const shift = shifts[position % shifts.length];
-  const coded = encipher(message, shifts);
+  const coded = encodeDemo(demo); // what each character becomes
+  const ascii = type === "ascii";
 
   // Each word with the position of its first letter in the message
   const list = message.split(" ");
@@ -72,6 +73,8 @@ function CipherCinematic({ demo, onClose }) {
     </div>
   );
 
+  const sum = (code) => (ascii ? `${plain} → ${code}` : `${plain} + ${shift} → ${code.toUpperCase()}`);
+
   // Play and replay show the next letter at once: waiting first, the click would seem to do nothing
   const toggle = () => {
     if (done) setStep(1);
@@ -85,7 +88,7 @@ function CipherCinematic({ demo, onClose }) {
 
   return (
     <div className="cinematic-overlay">
-      <div className="cinematic" role="dialog" aria-modal="true" aria-labelledby="cinematic-title">
+      <div className={`cinematic cinematic--${type}`} role="dialog" aria-modal="true" aria-labelledby="cinematic-title">
         <button type="button" className="modal-close" onClick={onClose} title={t.close} aria-label={t.close}></button>
         <button
           type="button"
@@ -135,7 +138,7 @@ function CipherCinematic({ demo, onClose }) {
             })}
           </>
         )}
-        <p className="sr-only">{`${message} → ${coded}`}</p>
+        <p className="sr-only">{`${message} → ${coded.join(ascii ? " " : "")}`}</p>
 
         {key && (
           <p className="cinematic-tablename" aria-hidden="true">
@@ -143,11 +146,18 @@ function CipherCinematic({ demo, onClose }) {
           </p>
         )}
 
+        {ascii && (
+          <p className="cinematic-tablename" aria-hidden="true">
+            {g.asciiTable}
+          </p>
+        )}
+
         <div className="cinematic-table" aria-hidden="true">
           {HALVES.map((half) => (
             <div key={half} className="cinematic-row">
               {[...half].map((letter) => {
-                const code = ALPHABET[(ALPHABET.indexOf(letter) + shift) % 26];
+                const rank = ALPHABET.indexOf(letter);
+                const code = ascii ? letter.charCodeAt(0) : ALPHABET[(rank + shift) % 26];
                 return (
                   <span key={letter} className={`cinematic-column${letter === plain ? " cinematic-column--on" : ""}`}>
                     <span className="cinematic-plain">{letter}</span>
@@ -161,7 +171,7 @@ function CipherCinematic({ demo, onClose }) {
         </div>
 
         <p className="cinematic-sum" aria-hidden="true">
-          {current === null ? NBSP : g.cipherResult.replace("{sum}", `${plain} + ${shift} → ${coded[current].toUpperCase()}`)}
+          {current === null ? NBSP : g.cipherResult.replace("{sum}", sum(coded[current]))}
         </p>
 
         <p className="cinematic-section cinematic-section--output">{g.cipherCoded}</p>

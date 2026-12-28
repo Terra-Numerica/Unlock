@@ -21,3 +21,13 @@ export function encipher(message, shifts) {
   let n = 0;
   return [...message].map((char) => (/[a-z]/i.test(char) ? shiftLetter(char, shifts[n++ % shifts.length]) : char)).join("");
 }
+
+/**
+ * What each character of the message of a demo becomes: its ASCII number ("ascii"), or the letter shifted
+ * ("caesar", "vigenere"). Spaces and punctuation are kept.
+ */
+export function encodeDemo(demo) {
+  const { type, message } = demo;
+  if (type !== "ascii") return [...encipher(message, demoShifts(demo))];
+  return [...message].map((char) => (/[a-z]/i.test(char) ? String(char.charCodeAt(0)) : char));
+}

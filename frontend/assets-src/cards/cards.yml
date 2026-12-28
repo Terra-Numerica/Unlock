@@ -142,6 +142,11 @@ cards:
           fr: "De quel animal s'agit-il ?"
           en: "Which animal is this?"
   - id: 18
+    demo:              # the hint button of this card: an animation on an example
+      type: ascii
+      message:         # in capitals, like the table of the card
+        fr: "BONNE CHANCE"
+        en: "GOOD LUCK"
   - id: 21
     markers:
       - prop: rotor-1
@@ -602,8 +607,8 @@ cards:
       steps:
         - fr: "Les suites de chiffres en bas de la carte correspondent à des mots convertis."
           en: "The digit sequences at the bottom of the card are words turned into numbers."
-        - fr: "Utilisez le code A=65, B=66... (Code ASCII) pour traduire les nombres en lettres."
-          en: "Use the code A=65, B=66... (ASCII) to turn the numbers into letters."
+        - fr: "Pour un ordinateur, les caractères sont représentés par des nombres."
+          en: "For a computer, characters are represented by numbers."
         - fr: "Un seul de ces codes correspond à un mot de passe logique lié à la sécurité ou au système."
           en: "Only one of these codes is a password that makes sense for security or the system."
       reveals: 55

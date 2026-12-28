@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { demoShifts, encipher, shiftLetter } from "./cipher";
+import { demoShifts, encipher, encodeDemo, shiftLetter } from "./cipher";
 import { getDemo } from "./cardsMeta";
 
 describe("shiftLetter", () => {
@@ -17,5 +17,11 @@ describe("example animations (cards 71 and 9)", () => {
   ])("card %i (%s) encodes its message", (id, lang, coded) => {
     const demo = getDemo(id, lang);
     expect(encipher(demo.message, demoShifts(demo))).toBe(coded);
+  });
+});
+
+describe("example animation of card 18", () => {
+  it("gives the ASCII numbers of the capitals, as on the card", () => {
+    expect(encodeDemo(getDemo(18, "en")).join(",")).toBe("71,79,79,68, ,76,85,67,75");
   });
 });

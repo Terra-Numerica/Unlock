@@ -121,7 +121,7 @@ cards:
                        # monospace : chasse fixe, pour aligner des colonnes avec des espaces
   - id: 71
     demo:                # (facultatif) bouton indice : animation sur un exemple, sans pénalité
-      type: caesar       # ou vigenere
+      type: caesar       # ou vigenere, ou ascii (message en majuscules, ni `shift` ni `key`)
       shift: 3           # caesar : le décalage ; vigenere : `key: {fr: "…", en: "…"}` à la place
       message: {fr: "…", en: "…"}   # message en clair, codé par l'animation, sans rapport avec l'énigme
     notice:              # (facultatif) message affiché une fois, quelques secondes
