@@ -655,3 +655,21 @@
 /* the alert of the game pages, here: the side margin it relies on only exists in the game */
 .home-container .game-toasts { width: min(620px, calc(100vw - 32px)); }
 .home-container .toast-text { font-size: 1.1rem; }
+
+/* Phones: a smaller bar, so that all its buttons stay on one line; on the narrowest ones they wrap */
+@media (max-width: 600px) {
+    .home-top-bar { padding: 10px 8px; gap: 8px; }
+    .home-top-bar .terra-logo { height: 36px; }
+    .home-top-bar-right { flex-shrink: 1; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .home-top-bar-right .lang-toggle button,
+    .home-top-bar-right .btn-rules,
+    .home-top-bar-right .btn-sound { padding: 7px 7px; font-size: 0.8rem; }
+    .home-top-bar-right .btn-sound .sound-icon { width: 18px; height: 18px; }
+    .home-top-bar-right .info-icon { width: 30px; height: 30px; font-size: 0.95rem; }
+    .home-top-bar-separator { display: none; }
+}
+
+/* Very narrow phones: the buttons take two lines, make room for them */
+@media (max-width: 340px) {
+    .home-container { padding-top: 104px; }
+}
