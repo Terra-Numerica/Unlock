@@ -683,8 +683,7 @@
 }
 
 .crypto-form-row select,
-.crypto-form-row input[type="text"],
-.crypto-form-row input[type="password"] {
+.crypto-form-row input[type="text"] {
   padding: 0.55rem 0.65rem;
   border-radius: 6px;
   border: 1px solid rgba(0, 212, 255, 0.55);
@@ -952,7 +951,6 @@
 /* Values (rotors, reflector, texts to decode, results, frequencies) are shown in a monospace font */
 .crypto-form-row select,
 .crypto-form-row input[type="text"],
-.crypto-form-row input[type="password"],
 .crypto-result-block code,
 .crypto-freq-form input[type="text"],
 .crypto-freq-table td,
