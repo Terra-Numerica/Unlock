@@ -14,6 +14,7 @@ function GameHeader({
   onToggleHistory,
   backLabel,
   onBack,
+  onComputer, // null until the computer has been found
   children,
 }) {
   const { lang } = useGame();
@@ -67,6 +68,23 @@ function GameHeader({
           </svg>
           <span className="hud-history-label">{g.back}</span>
         </button>
+
+        {onComputer && (
+          <button className="hud-btn hud-computer" onClick={onComputer} title={g.computer} aria-label={g.computer}>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 5h14v11H5zM2 20h20" />
+            </svg>
+            <span className="hud-history-label">{g.computer}</span>
+          </button>
+        )}
       </div>
 
       <div className="hud-answer">{children}</div>

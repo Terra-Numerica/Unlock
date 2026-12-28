@@ -3,7 +3,17 @@ export const TEXTE_ORIGINAL =
   "\tInymh ! Rz d'zbyfb lya eyrfkz oyfa mhsa ymzj efdykzozdb nzsaaf y pzrhpzn bhsa kza ozaaytza csags'y k'zbylz efdykz. Ezkfrfbybfhda. Mhsa mhsa pzoydpzj lzsb zbnz gsf mhsa y pfb gsz mhsa pzmfzj bnhsmzn kz rhnnftz pz k'zqyozd pz pzoyfd. Zb ifzd r'zbyfb ohf. Zd zeezb, k'zqyozd zbyfb df lksa df ohfda gsz rz gsz mhsa mzdzj pz eyfnz. Afdrznza ezkfrfbybfhda ysq chszsna, mhsa ymzj phdr ybbzfdb ky dhbz oyqfoykz !";
 
 /** Mot de passe de l’ordinateur du professeur (écran verrouillé de /crypto). */
-export const CRYPTO_PASSWORD = "frequence";
+export const CRYPTO_PASSWORD = "lune1969";
+
+/** The password is a riddle: capitals, spaces and hyphens do not matter, nor the language of the moon. */
+export function isComputerPassword(input) {
+  const typed = input.toLowerCase().replace(/[\s-]/g, "");
+  return typed === CRYPTO_PASSWORD || typed === CRYPTO_PASSWORD.replace("lune", "moon");
+}
+
+/** Wrong passwords after which a clue is shown, then after which the password can be had for a penalty. */
+export const PASSWORD_CLUE_AFTER = 3;
+export const PASSWORD_SALE_AFTER = 5;
 
 /** Clé sessionStorage : l’ordinateur a été déverrouillé dans cet onglet. */
 export const CRYPTO_UNLOCK_KEY = "unlock_crypto_ok";

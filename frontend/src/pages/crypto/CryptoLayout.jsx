@@ -5,7 +5,8 @@ import logoTerra from "../../assets/logo-terraNumerica.png";
 import keyboardFr from "../../assets/laptop-keyboard.svg";
 import keyboardEn from "../../assets/laptop-keyboard-en.svg";
 import { readCryptoLanguage } from "../../utils/cryptoLang";
-import { CRYPTO_PASSWORD, CRYPTO_UNLOCK_KEY } from "../../crypto/cryptoConstants";
+import { CRYPTO_UNLOCK_KEY } from "../../crypto/cryptoConstants";
+import { COMPUTER_OFF, SHOW_DESKTOP, isEmbedded } from "../../crypto/computerMessages";
 import CryptoLock from "./CryptoLock";
 import CryptoIcon from "./CryptoIcon";
 import { CRYPTO_ITEMS } from "./cryptoItems";
@@ -28,10 +29,9 @@ function Clock() {
 
 const SHUTDOWN_MS = 700; // duration of the screen fading out
 
-// Turns the computer off: the screen fades out, then the tab is closed. A tab can only be closed by a script when
-// it was opened by one (it is the case when the game opens it); otherwise the browser refuses, and we go back to
-// the home page of the game in this same tab.
-function usePowerOff() {
+// Turns the computer off: the screen fades out, then the game is told to put it away. Opened on its own (by its
+// address), the tab is closed; the browser refuses it to a tab no script opened: back to the home page then.
+function usePowerOff(setLocked) {
   const navigate = useNavigate();
   const [off, setOff] = useState(false);
   const timers = useRef([]);
@@ -42,6 +42,13 @@ function usePowerOff() {
     sessionStorage.removeItem(CRYPTO_UNLOCK_KEY); // the next start asks for the password again
     timers.current.push(
       setTimeout(() => {
+        if (isEmbedded()) {
+          window.parent.postMessage(COMPUTER_OFF, window.location.origin);
+          setOff(false); // ready for the next time
+          navigate("/crypto");
+          setLocked();
+          return;
+        }
         window.close();
         timers.current.push(setTimeout(() => navigate("/"), 300)); // still here: the tab was not closed
       }, SHUTDOWN_MS),
@@ -53,8 +60,17 @@ function usePowerOff() {
 // The professor's computer: the pages of the tools are displayed inside the screen of a laptop.
 // The computer is locked at start: a post-it stuck on the frame gives the password of the session.
 export default function CryptoLayout() {
-  const [off, powerOff] = usePowerOff();
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(CRYPTO_UNLOCK_KEY) === "1");
+  const [off, powerOff] = usePowerOff(() => setUnlocked(false));
+  const navigate = useNavigate();
+  // coming back from the game: the computer shows its desktop
+  useEffect(() => {
+    const onMessage = (event) => {
+      if (event.origin === window.location.origin && event.data === SHOW_DESKTOP) navigate("/crypto");
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [navigate]);
   // language of the tab (?lang= in the address), kept for the pages through a context
   const [lang] = useState(readCryptoLanguage);
   const t = CRYPTO_TEXTS[lang];
@@ -67,9 +83,14 @@ export default function CryptoLayout() {
     <CryptoLangContext.Provider value={lang}>
     <div className={`crypto-shell${off ? " is-off" : ""}`} style={{ "--crypto-bg": `url(${bgImage})`, "--crypto-keys": `url(${keyboardImg})` }}>
       <header className="crypto-top-bar">
-        <Link to="/" className="crypto-logo-link" aria-label="Terra Numerica">
+        {isEmbedded() ? (
+          // in the game, a link to the home page would end the game inside the frame
           <img src={logoTerra} alt="Terra Numerica" className="crypto-logo" />
-        </Link>
+        ) : (
+          <Link to="/" className="crypto-logo-link" aria-label="Terra Numerica">
+            <img src={logoTerra} alt="Terra Numerica" className="crypto-logo" />
+          </Link>
+        )}
         <button type="button" className="crypto-exit" onClick={powerOff}>
           {t.shell.powerOff}
         </button>
@@ -103,7 +124,7 @@ export default function CryptoLayout() {
           {!unlocked && (
             <div className="crypto-postit" role="note">
               {t.shell.postit}
-              <strong>{CRYPTO_PASSWORD}</strong>
+              <span>{t.shell.riddle}</span>
             </div>
           )}
         </div>

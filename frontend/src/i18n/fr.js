@@ -125,6 +125,8 @@ export const fr = {
     nextHint: "Compléter l’indice",
     revealSolution: "Révéler la solution (-{minutes} min)",
     penaltyApplied: "Pénalité de {minutes} minutes appliquée !",
+    computer: "Ordinateur",
+    backToGame: "Revenir au jeu",
     removedByGame: "Cartes retirées du plateau",
     noRemovedCard: "Aucune carte retirée pour le moment",
     removedShort: "Cartes retirées",

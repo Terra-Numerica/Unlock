@@ -3,16 +3,17 @@ import { Link } from "react-router-dom";
 import { ROTOR_OPTIONS, DEFAULT_REFLECTOR } from "./enigmaOptions";
 import { apiUrl } from "../../utils/paths";
 import { useCryptoText } from "./cryptoText";
+import { useComputerState } from "../../crypto/computerSession";
 
 export default function CryptoEnigma() {
   const t = useCryptoText().enigma;
   const { close, instructions } = useCryptoText();
-  const [rotor1, setRotor1] = useState("");
-  const [rotor2, setRotor2] = useState("");
-  const [rotor3, setRotor3] = useState("");
-  const [texte, setTexte] = useState("");
+  const [rotor1, setRotor1] = useComputerState("enigma-r1", "");
+  const [rotor2, setRotor2] = useComputerState("enigma-r2", "");
+  const [rotor3, setRotor3] = useComputerState("enigma-r3", "");
+  const [texte, setTexte] = useComputerState("enigma-text", "");
   const [loading, setLoading] = useState(false);
-  const [decoded, setDecoded] = useState(null);
+  const [decoded, setDecoded] = useComputerState("enigma-result", null);
   const [invalidRotors, setInvalidRotors] = useState(false);
   const [error, setError] = useState("");
   const [showHelp, setShowHelp] = useState(false);

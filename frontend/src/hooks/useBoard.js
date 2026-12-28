@@ -4,14 +4,13 @@ import { CARD_IDS, createCardFlip } from "../game/cardRegistry";
 import { placeCard } from "../game/boardOrder";
 import { cardKind } from "../game/cardKinds";
 import { cardOpening, getCardLabel, mergedInto, mergeParts } from "../game/cardsMeta";
-import { publicUrl } from "../utils/paths";
 
 const computerCard = cardOpening("crypto"); // the professor's computer
 
 // The cards of the game: which are on the board, flipped, reduced or removed, and in which order.
 // What the player does here is told to the team (`send`, a no-op solo); the `remote…` functions apply what a
 // teammate did, without telling it again.
-export function useBoard({ send, lang, t, triggerAlert }) {
+export function useBoard({ send, t, triggerAlert, onComputer }) {
   const registry = useCardRegistry();
   const { isCardVisible, isCardFlipped } = registry;
   const registrySetVisible = registry.setCardVisible;
@@ -62,16 +61,14 @@ export function useBoard({ send, lang, t, triggerAlert }) {
     [from, place],
   );
 
-  // The computer of the professor is opened in a new tab by the player who flips its card only
+  // The computer of the professor opens by itself for the player who flips its card only
   const ownComputerFlip = useRef(false);
   const isComputerFlipped = isCardFlipped(computerCard);
   useEffect(() => {
     if (!isComputerFlipped || !ownComputerFlip.current) return undefined;
-    const timer = setTimeout(() => {
-      window.open(`${window.location.origin}${publicUrl("/crypto")}?lang=${lang}`, "_blank");
-    }, 1000);
+    const timer = setTimeout(onComputer, 1000);
     return () => clearTimeout(timer);
-  }, [isComputerFlipped, lang]);
+  }, [isComputerFlipped, onComputer]);
 
   // Turn a card over, without the removals attached to a flip (penalty cards)
   const setCardFlipped = useCallback(

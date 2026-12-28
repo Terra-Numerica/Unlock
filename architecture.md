@@ -114,7 +114,7 @@ Hors de `src/`, `assets-src/` contient les sources des images, dont `assets-src/
 
 ## 4. Outils de cryptographie (`/crypto`)
 
-Les outils sont présentés comme l’**ordinateur portable du professeur**, ouvert par le jeu dans un nouvel onglet. Un écran verrouillé, dont le mot de passe figure sur un post-it, protège les trois programmes :
+Les outils sont présentés comme l’**ordinateur portable du professeur**, affiché par le jeu par-dessus le plateau (dans un cadre : `components/game/ComputerScreen.jsx`). On revient au jeu et on y retourne librement, par le bouton « Ordinateur » ; son état est gardé le temps de l’onglet (`crypto/computerSession.js`). Un écran verrouillé, dont le mot de passe figure sur un post-it, protège les trois programmes :
 
 - **cours** : le fichier à récupérer (`cours_crypto.txt`) ;
 - **analyse fréquentielle** : calculs faits dans le navigateur ;

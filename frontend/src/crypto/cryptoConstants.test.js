@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   applySwap,
   changeLettre,
+  isComputerPassword,
   calculerFrequences,
   sortedRefFrequencies,
 } from "./cryptoConstants";
@@ -29,6 +30,11 @@ describe("cryptoConstants", () => {
     expect(second).toEqual({ text: "yez", placed: ["e"], moved: { letter: "e", to: "y" } });
     expect(applySwap(first, "y", "y").placed).toEqual(["e", "y"]);
     expect(applySwap(first, "y", "1")).toEqual({ ...first, moved: null });
+  });
+
+  it("isComputerPassword forgives capitals, spaces and hyphens", () => {
+    for (const typed of ["lune1969", " Lune 1969 ", "LUNE-1969", "moon1969"]) expect(isComputerPassword(typed)).toBe(true);
+    for (const typed of ["lune", "1969", "lune1968", ""]) expect(isComputerPassword(typed)).toBe(false);
   });
 
   it("sortedRefFrequencies returns descending order", () => {

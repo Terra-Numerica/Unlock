@@ -18,7 +18,8 @@ import GameBoard from "../components/game/GameBoard";
 import PostItZoom from "../components/game/PostItZoom";
 import PuzzleTools from "../components/game/PuzzleTools";
 import { GameContext } from "../game/GameContext";
-import { getCardLabel, getDemo, getHint, isMalus } from "../game/cardsMeta";
+import { cardOpening, getCardLabel, getDemo, getHint, hintPenalty, isMalus } from "../game/cardsMeta";
+import ComputerScreen from "../components/game/ComputerScreen";
 import { getCardLock } from "../utils/cardLocks";
 import { useBoard } from "../hooks/useBoard";
 import { useVisitedCards } from "../hooks/useVisitedCards";
@@ -36,6 +37,8 @@ import { isTestMode } from "../dev/testMode";
 
 // Loaded on the development server only: neither the panel nor its style is part of a production build
 const TestPanel = import.meta.env.DEV ? lazy(() => import("../dev/TestPanel")) : null;
+
+const computerCard = cardOpening("crypto");
 
 // The game page: assembles the board, the chronometer, the puzzles and the team. The rules come from cards.yml.
 function JeuCartes() {
@@ -68,7 +71,10 @@ function JeuCartes() {
   const { isMuted, setIsMuted, fadeOut } = useBackgroundMusic();
   const { customAlert, triggerAlert } = useCustomAlert();
 
-  const board = useBoard({ send, lang: currentLang, t, triggerAlert });
+  const [computerOpen, setComputerOpen] = useState(false);
+  const openComputer = useCallback(() => setComputerOpen(true), []);
+  const closeComputer = useCallback(() => setComputerOpen(false), []);
+  const board = useBoard({ send, t, triggerAlert, onComputer: openComputer });
   const [demoId, setDemoId] = useState(null); // card whose example animation is played
   const demo = demoId === null ? null : getDemo(demoId, currentLang);
   useCardNotices({ isFlipped: board.isFlipped, lang: currentLang, triggerAlert });
@@ -131,6 +137,14 @@ function JeuCartes() {
     send,
     finish: room.finish,
   });
+
+  // Password of the computer taken for a penalty: the team pays it once
+  const buyPassword = () => {
+    if (visitedCards.includes("computer-password")) return;
+    markVisited("computer-password");
+    applyTimePenalty(hintPenalty() * 60);
+    triggerAlert(t.game.penaltyApplied.replace("{minutes}", hintPenalty()), "warning");
+  };
 
   // Solution revealed from the hints: the card the puzzle leads to
   const { setCardVisible } = board;
@@ -249,6 +263,7 @@ function JeuCartes() {
         onToggleMute={() => setIsMuted(!isMuted)}
         onQuit={() => setShowQuitModal(true)}
         onToggleHistory={() => setShowHistory(!showHistory)}
+        onComputer={board.isFlipped(computerCard) ? openComputer : null}
         backLabel={navigation.backTarget === null ? null : getCardLabel(navigation.backTarget)}
         onBack={navigation.goBack}
       >
@@ -294,6 +309,14 @@ function JeuCartes() {
       {zoomedProp && <PostItZoom name={zoomedProp} onClose={() => setZoomedProp(null)} />}
 
       <GameOverModal show={showGameOverModal} t={t} />
+
+      <ComputerScreen
+        open={computerOpen && !showGameOverModal}
+        onClose={closeComputer}
+        onBuyPassword={buyPassword}
+        temps={temps}
+        lang={currentLang}
+      />
 
       <HintModal
         activeHintCard={activeHintCard}

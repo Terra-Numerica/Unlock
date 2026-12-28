@@ -1,4 +1,4 @@
-// Language of the /crypto pages. The game opens them in a new tab with ?lang=fr|en in the URL; it is kept
+// Language of the /crypto pages. The game displays them with ?lang=fr|en in the URL; it is kept
 // in the session storage of the tab so that it survives the navigation and a reload.
 const KEY = "crypto-lang";
 const SUPPORTED = ["fr", "en"];

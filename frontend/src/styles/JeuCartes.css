@@ -1178,7 +1178,8 @@
 }
 
 /* Timer: the shared badge, compacted to the HUD control height */
-.game-hud .chrono-badge {
+.game-hud .chrono-badge,
+.computer-screen-bar .chrono-badge {
   margin: 0;
   font-family: 'Courier New', monospace;
   color: #ffcc00;
@@ -1236,9 +1237,11 @@
 }
 
 .hud-history,
-.hud-back { padding: 0 12px; }
+.hud-back,
+.hud-computer { padding: 0 12px; }
 .hud-history svg,
-.hud-back svg { width: 20px; height: 20px; flex: none; }
+.hud-back svg,
+.hud-computer svg { width: 20px; height: 20px; flex: none; }
 .hud-btn .sound-icon { width: 22px; height: 22px; flex: none; }
 
 /* Nothing to go back to */
@@ -1352,7 +1355,8 @@
 /* Medium windows: journal button keeps only its icon */
 @media (max-width: 1100px) {
   .hud-history-label { display: none; }
-  .hud-history { padding: 0; width: var(--hud-ctl); }
+  .hud-history,
+  .hud-computer { padding: 0; width: var(--hud-ctl); }
 }
 
 /* Narrow windows: the answer moves to a second row */
@@ -1364,6 +1368,14 @@
       "answer answer answer";
   }
   .hud-answer { justify-self: end; }
+}
+
+/* Phones: tighter, for the chronometer and the five buttons to hold on one line */
+@media (max-width: 480px) {
+  .game-hud { padding-left: 8px; padding-right: 8px; }
+  .hud-left, .hud-tools { gap: 6px; }
+  .hud-tools { padding-left: 6px; }
+  .game-hud .chrono-badge { padding: 0 8px; font-size: 1rem; white-space: nowrap; }
 }
 
 /* Messages of the game and what the teammates have open (phone, Morse keypad), under the header */

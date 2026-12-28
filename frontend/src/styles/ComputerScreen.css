@@ -1,0 +1,33 @@
+/* The professor's computer displayed over the board (components/game/ComputerScreen.jsx) */
+.computer-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1500; /* over the board and its header, under the messages and windows of the game */
+  display: flex;
+  flex-direction: column;
+  --hud-ctl: 40px; /* as in the header of the board */
+  background: #000;
+}
+
+.computer-screen.is-hidden {
+  visibility: hidden;
+}
+
+.computer-screen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #101018;
+}
+
+.computer-screen-bar .hud-btn {
+  padding: 0 14px;
+}
+
+.computer-screen iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+}

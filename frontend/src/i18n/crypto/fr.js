@@ -7,6 +7,7 @@ export const cryptoFr = {
   shell: {
     powerOff: "Éteindre l’ordinateur",
     postit: "Mot de passe :",
+    riddle: "Je croîs sans grandir et décrois sans rapetisser. Collez-moi l’année de ma première visite.",
     taskbar: "Barre des tâches",
     desktop: "Bureau",
   },
@@ -16,6 +17,9 @@ export const cryptoFr = {
     password: "Mot de passe",
     unlock: "Déverrouiller",
     wrongPassword: "Mot de passe incorrect",
+    clue: "Indice : relisez le nom de l’utilisateur… et pensez à Apollo 11.",
+    revealed: "Le mot de passe est {password}.",
+    buy: "Obtenir le mot de passe (−{minutes} min)",
   },
   desktop: { heading: "Station de décryptage : ordinateur du professeur" },
   items: {

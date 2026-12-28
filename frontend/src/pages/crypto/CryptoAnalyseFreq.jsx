@@ -8,6 +8,7 @@ import {
   sortedRefFrequencies,
 } from "../../crypto/cryptoConstants";
 import { CryptoLangContext, useCryptoText } from "./cryptoText";
+import { useComputerState } from "../../crypto/computerSession";
 import FrenchFlag from "../../components/FrenchFlag";
 
 const START = { text: TEXTE_ORIGINAL, placed: [], moved: null };
@@ -28,7 +29,7 @@ export default function CryptoAnalyseFreq() {
   const { freq: t, close, instructions, percent } = useCryptoText();
   const lang = useContext(CryptoLangContext);
   // the current text, the letters the player has placed, and the one the last exchange undid
-  const [{ text: texte, placed, moved }, setState] = useState(START);
+  const [{ text: texte, placed, moved }, setState] = useComputerState("frequences", START);
   const [letter, setLetter] = useState("");
   const [replacement, setReplacement] = useState("");
   const [showHelp, setShowHelp] = useState(false);

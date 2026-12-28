@@ -8,6 +8,7 @@ export const cryptoEn = {
   shell: {
     powerOff: "Turn the computer off",
     postit: "Password:",
+    riddle: "I wax without growing and wane without shrinking. Stick the year of my first visitor on me.",
     taskbar: "Task bar",
     desktop: "Desktop",
   },
@@ -17,6 +18,9 @@ export const cryptoEn = {
     password: "Password",
     unlock: "Unlock",
     wrongPassword: "Wrong password",
+    clue: "Clue: read the user name again… and think of Apollo 11.",
+    revealed: "The password is {password}.",
+    buy: "Get the password (−{minutes} min)",
   },
   desktop: { heading: "Decryption station: the professor's computer" },
   items: {

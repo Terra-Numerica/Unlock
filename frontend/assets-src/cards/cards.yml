@@ -160,7 +160,7 @@ cards:
           fr: "ANALYSE FRÉQUENTIELLE"
           en: "FREQUENCY ANALYSIS"
     french_answer: [40, 40]
-    opens: crypto      # flipping it opens the professor's computer in a new tab
+    opens: crypto      # flipping it opens the professor's computer over the board
   - id: 23
     legends:
       - pos: [368, 663]

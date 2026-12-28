@@ -136,6 +136,8 @@ export const en = {
     nextHint: "Complete the hint",
     revealSolution: "Reveal solution (-{minutes} min)",
     penaltyApplied: "{minutes}-minute penalty applied!",
+    computer: "Computer",
+    backToGame: "Back to the game",
     removedByGame: "Cards removed from the board",
     noRemovedCard: "No card removed yet",
     removedShort: "Removed cards",

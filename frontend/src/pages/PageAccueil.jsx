@@ -15,6 +15,7 @@ import { en } from "../i18n/en";
 import { publicUrl } from "../utils/paths";
 import { APP_VERSION } from "../utils/version";
 import { richParts } from "../utils/richText";
+import { clearComputerSession } from "../crypto/computerSession";
 
 const PageAccueil = () => {
   const navigate = useNavigate();
@@ -63,11 +64,13 @@ const PageAccueil = () => {
     return;
   }
 
+    clearComputerSession();
     fadeOut().then(() => navigate("/jeu", { state: { pseudo: cleanPseudo, language, gameMode } }));
   };
 
   const handleMultiplayerStart = (roomData) => {
     stop();
+    clearComputerSession();
     navigate(`/jeu/${roomData.roomCode}`, {
       state: {
         pseudo: cleanPseudo,
