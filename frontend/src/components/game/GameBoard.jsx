@@ -7,6 +7,7 @@ import { isMalus } from "../../game/cardsMeta";
 import { cardKind } from "../../game/cardKinds";
 import { layoutLines } from "../../game/boardLayout";
 import { useGame } from "../../game/GameContext";
+import { useDragAutoScroll } from "../../hooks/useDragAutoScroll";
 
 /** Width of an element, followed as it is resized. */
 function useWidth(ref, initial) {
@@ -32,6 +33,7 @@ function GameBoard({ minimizedCards, setMinimizedCards }) {
   const game = useGame();
   const scroll = useRef(null);
   const width = useWidth(scroll, 1400);
+  useDragAutoScroll(scroll);
 
   const rows = [];
   const penalties = [];
