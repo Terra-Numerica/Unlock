@@ -62,9 +62,28 @@ export function changeLettre(chaine, a, b) {
   return chaineMod;
 }
 
+/**
+ * An exchange asked by the player: letter `a` of the current text should be `b`. Returns the new text, the letters
+ * now `placed` (the ones the player has decided on) and `moved`: the placed letter this exchange undid, with what
+ * it became, or null. Giving the same letter twice marks it as right. Anything but two letters changes nothing.
+ */
+export function applySwap({ text, placed }, a, b) {
+  const source = a.trim().toLowerCase();
+  const target = b.trim().toLowerCase();
+  if (!/^[a-z]$/.test(source) || !/^[a-z]$/.test(target)) return { text, placed, moved: null };
+  // `target` takes the place of `source`, and `source` goes where `target` was
+  const moved = source !== target && placed.includes(target) ? { letter: target, to: source } : null;
+  return {
+    text: changeLettre(text, source, target),
+    placed: [...placed.filter((letter) => letter !== source && letter !== target), target],
+    moved,
+  };
+}
+
+/** Share of each letter among the letters of the text (%), like the reference: spaces and punctuation aside. */
 export function calculerFrequences(chaine) {
   const frequences = {};
-  const n = chaine.length;
+  const n = (chaine.match(/[a-z]/gi) || []).length;
   for (const caractere of chaine.toLowerCase()) {
     if (!/[a-z]/.test(caractere)) continue;
     frequences[caractere] = (frequences[caractere] || 0) + 1;

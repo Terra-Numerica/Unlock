@@ -779,7 +779,7 @@
   text-transform: lowercase;
 }
 
-/* right column: reference text, exchange form on one line, current text */
+/* right column: the current text, then the exchange form on one line */
 .crypto-freq-main {
   display: flex;
   flex-direction: column;
@@ -856,6 +856,27 @@
   line-height: 1.55;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* Frequency analysis: the letters the player has placed, in the current text and in its frequencies */
+.crypto-placed {
+  color: #10151c;
+  background: #ffd166;
+  border-radius: 2px;
+}
+
+.crypto-freq-table tr.crypto-placed-row td {
+  color: #ffd166;
+  font-weight: 700;
+}
+
+.crypto-texte .crypto-placed-legend {
+  margin-top: 0.6rem;
+  font-family: inherit;
+}
+
+.crypto-texte .crypto-placed-legend.is-hidden {
+  visibility: hidden; /* keeps its place */
 }
 
 .crypto-muted {

@@ -3,17 +3,32 @@ import CryptoIcon from "./CryptoIcon";
 import { Link } from "react-router-dom";
 import {
   TEXTE_ORIGINAL,
-  changeLettre,
+  applySwap,
   calculerFrequences,
   sortedRefFrequencies,
 } from "../../crypto/cryptoConstants";
 import { CryptoLangContext, useCryptoText } from "./cryptoText";
 import FrenchFlag from "../../components/FrenchFlag";
 
+const START = { text: TEXTE_ORIGINAL, placed: [], moved: null };
+
+// The text with the placed letters standing out
+const marked = (text, placed) =>
+  [...text].map((char, i) =>
+    placed.includes(char.toLowerCase()) ? (
+      <mark key={i} className="crypto-placed">
+        {char}
+      </mark>
+    ) : (
+      char
+    ),
+  );
+
 export default function CryptoAnalyseFreq() {
   const { freq: t, close, instructions, percent } = useCryptoText();
   const lang = useContext(CryptoLangContext);
-  const [texte, setTexte] = useState(TEXTE_ORIGINAL);
+  // the current text, the letters the player has placed, and the one the last exchange undid
+  const [{ text: texte, placed, moved }, setState] = useState(START);
   const [letter, setLetter] = useState("");
   const [replacement, setReplacement] = useState("");
   const [showHelp, setShowHelp] = useState(false);
@@ -22,18 +37,16 @@ export default function CryptoAnalyseFreq() {
   const freqCalc = useMemo(() => calculerFrequences(texte), [texte]);
   const freqRef = useMemo(() => sortedRefFrequencies(), []);
 
-  const applySwap = (e) => {
+  const swap = (e) => {
     e.preventDefault();
-    const a = letter.trim().slice(0, 1);
-    const b = replacement.trim().slice(0, 1);
-    if (!a || !b) return;
-    setTexte((prev) => changeLettre(prev, a, b));
+    if (!/^[a-z]$/i.test(letter) || !/^[a-z]$/i.test(replacement)) return;
+    setState((prev) => applySwap(prev, letter, replacement));
     setLetter("");
     setReplacement("");
   };
 
   const reset = () => {
-    setTexte(TEXTE_ORIGINAL);
+    setState(START);
     setLetter("");
     setReplacement("");
   };
@@ -68,7 +81,6 @@ export default function CryptoAnalyseFreq() {
                 <li key={step}>{step}</li>
               ))}
             </ol>
-            <p>{t.helpOutro}</p>
           </div>
         ) : null}
 
@@ -81,7 +93,7 @@ export default function CryptoAnalyseFreq() {
                 <table className="crypto-freq-table">
                   <tbody>
                     {Object.entries(freqCalc).map(([lettre, pct]) => (
-                      <tr key={lettre}>
+                      <tr key={lettre} className={placed.includes(lettre) ? "crypto-placed-row" : undefined}>
                         <td>{lettre}</td>
                         <td>
                           {pct}
@@ -113,11 +125,13 @@ export default function CryptoAnalyseFreq() {
 
           <div className="crypto-freq-main">
             <div className="crypto-texte">
-              <h2 className="crypto-freq-title">{t.original}</h2>
-              <p className="crypto-muted">{TEXTE_ORIGINAL}</p>
+              <h2 className="crypto-freq-title">{t.current}</h2>
+              <p>{marked(texte, placed)}</p>
+              {/* always there, shown once a letter is placed: what is below does not move */}
+              <p className={`crypto-muted crypto-placed-legend${placed.length ? "" : " is-hidden"}`}>{t.placedLegend}</p>
             </div>
 
-            <form className="crypto-freq-form crypto-freq-swap" onSubmit={applySwap}>
+            <form className="crypto-freq-form crypto-freq-swap" onSubmit={swap}>
               <h2>{t.swap}</h2>
               <input
                 type="text"
@@ -127,7 +141,7 @@ export default function CryptoAnalyseFreq() {
                 placeholder="a"
                 aria-label={t.sourceLetter}
               />
-              <span className="crypto-muted">⇄</span>
+              <span className="crypto-muted">{t.by}</span>
               <input
                 type="text"
                 maxLength={1}
@@ -155,9 +169,12 @@ export default function CryptoAnalyseFreq() {
               </button>
             </form>
 
-            <div className="crypto-texte">
-              <h2 className="crypto-freq-title">{t.current}</h2>
-              <p>{texte}</p>
+            <div role="status">
+              {moved && (
+                <div className="crypto-alert">
+                  {t.moved.replace("{letter}", moved.letter).replace("{to}", moved.to)}
+                </div>
+              )}
             </div>
           </div>
         </div>
