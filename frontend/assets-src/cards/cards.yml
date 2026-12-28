@@ -477,8 +477,8 @@ cards:
       - pos: [376, 156]
         size: 27
         text:
-          fr: "TABLE BRAILLE"
-          en: "BRAILLE TABLE"
+          fr: "CODE BRAILLE"
+          en: "BRAILLE CODE"
     # no markers
   - id: 84
     type: malus
