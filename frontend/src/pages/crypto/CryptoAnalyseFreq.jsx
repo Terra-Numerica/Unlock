@@ -1,4 +1,4 @@
-import { useContext, useId, useMemo, useState } from "react";
+import { useContext, useId, useMemo, useRef, useState } from "react";
 import CryptoIcon from "./CryptoIcon";
 import { Link } from "react-router-dom";
 import {
@@ -14,7 +14,7 @@ import AnalysisLock from "./AnalysisLock";
 
 const START = { text: TEXTE_ORIGINAL, placed: [], moved: null };
 
-// The text with the placed letters standing out
+// The text with the placed letters in colour
 const marked = (text, placed) =>
   [...text].map((char, i) =>
     placed.includes(char.toLowerCase()) ? (
@@ -40,6 +40,7 @@ function AnalysisTool() {
   const [replacement, setReplacement] = useState("");
   const [showHelp, setShowHelp] = useState(false);
   const helpId = useId();
+  const letterInput = useRef(null);
 
   const freqCalc = useMemo(() => calculerFrequences(texte), [texte]);
   const freqRef = useMemo(() => sortedRefFrequencies(), []);
@@ -50,6 +51,7 @@ function AnalysisTool() {
     setState((prev) => applySwap(prev, letter, replacement));
     setLetter("");
     setReplacement("");
+    letterInput.current.focus(); // ready for the next exchange, all from the keyboard
   };
 
   const reset = () => {
@@ -141,6 +143,7 @@ function AnalysisTool() {
             <form className="crypto-freq-form crypto-freq-swap" onSubmit={swap}>
               <h2>{t.swap}</h2>
               <input
+                ref={letterInput}
                 type="text"
                 maxLength={1}
                 value={letter}

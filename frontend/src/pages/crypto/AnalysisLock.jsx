@@ -47,7 +47,8 @@ export default function AnalysisLock({ onUnlock }) {
             <label htmlFor="analysis-password">{t.lock.password}</label>
             <input
               id="analysis-password"
-              type="text"
+              type="text" /* masked by the style, not type="password": see CryptoLock.jsx */
+              className="crypto-secret"
               spellCheck={false}
               value={pwd}
               onChange={(e) => {

@@ -97,7 +97,7 @@ export const cryptoFr = {
       "Dans une langue, certaines lettres reviennent bien plus souvent que d’autres. Si un texte a été chiffré en remplaçant chaque lettre par une autre, la lettre la plus fréquente du message chiffré correspond probablement à l’une des lettres les plus fréquentes de la langue.",
     helpSteps: [
       "Comparez, dans « Fréquences », la colonne « Texte » avec la « Référence français » : les pourcentages sont calculés sur les seules lettres, dans les deux colonnes.",
-      "Dans « Remplacer … par », saisissez une lettre du texte courant, puis celle que vous pensez qu’elle représente, et cliquez sur « Appliquer » : les deux sont permutées partout, et la seconde est surlignée comme placée. Saisir deux fois la même lettre la marque comme correcte.",
+      "Dans « Remplacer … par », saisissez une lettre du texte courant, puis celle que vous pensez qu’elle représente, et cliquez sur « Appliquer » : les deux sont permutées partout, et la seconde est mise en couleur comme placée. Saisir deux fois la même lettre la marque comme correcte.",
       "Recommencez jusqu’à obtenir un texte qui a du sens. « Réinitialiser » revient au texte de départ.",
     ],
     frequencies: "Fréquences",
@@ -110,7 +110,7 @@ export const cryptoFr = {
     apply: "Appliquer",
     reset: "Réinitialiser",
     current: "Texte courant",
-    placedLegend: "Les lettres que vous avez placées sont surlignées dans le texte.",
+    placedLegend: "Les lettres que vous avez placées sont en couleur dans le texte.",
     moved: "Attention : la lettre « {letter} », que vous aviez placée, est devenue « {to} ».",
   },
 };

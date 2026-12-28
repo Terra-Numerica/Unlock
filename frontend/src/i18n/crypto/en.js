@@ -98,7 +98,7 @@ export const cryptoEn = {
       "In a language, some letters come up much more often than others. If a text was ciphered by replacing each letter with another one, the most frequent letter of the ciphered message probably matches one of the most frequent letters of the language.",
     helpSteps: [
       "In “Frequencies”, compare the “Text” column with the “French reference”: the percentages are computed on the letters only, in both columns.",
-      "In “Replace … with”, type a letter of the current text, then the one you think it stands for, and click “Apply”: the two are swapped everywhere, and the second one is highlighted as placed. Typing the same letter twice marks it as right.",
+      "In “Replace … with”, type a letter of the current text, then the one you think it stands for, and click “Apply”: the two are swapped everywhere, and the second one is coloured as placed. Typing the same letter twice marks it as right.",
       "Repeat until the text makes sense. “Reset” goes back to the starting text.",
     ],
     frequencies: "Frequencies",
@@ -111,7 +111,7 @@ export const cryptoEn = {
     apply: "Apply",
     reset: "Reset",
     current: "Current text",
-    placedLegend: "The letters you have placed are highlighted in the text.",
+    placedLegend: "The letters you have placed are coloured in the text.",
     moved: "Watch out: the letter “{letter}”, which you had placed, has become “{to}”.",
   },
 };

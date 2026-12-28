@@ -466,6 +466,7 @@
 .crypto-desktop-icon:focus-visible {
   border-color: rgba(0, 212, 255, 0.65);
   background: rgba(0, 212, 255, 0.2);
+  color: #fff; /* the icons are links: not the purple of the links of the page (index.css) */
   outline: none;
 }
 
@@ -911,14 +912,16 @@
 }
 
 /* Frequency analysis: the letters the player has placed, in the current text and in its frequencies */
+/* coloured letters, not a marker pen: with many of them the text stays easy to read.
+   Amber, from the palette: it stands out from the white of the others. */
 .crypto-placed {
-  color: #10151c;
-  background: #ffd166;
-  border-radius: 2px;
+  color: var(--color-warning);
+  background: none;
+  font-weight: 700;
 }
 
 .crypto-freq-table tr.crypto-placed-row td {
-  color: #ffd166;
+  color: var(--color-warning);
   font-weight: 700;
 }
 
@@ -931,7 +934,8 @@
   visibility: hidden; /* keeps its place */
 }
 
-.crypto-lock-form .crypto-secret {
+.crypto-lock-form .crypto-secret,
+.crypto-gate-form .crypto-secret {
   -webkit-text-security: disc; /* dots, as in a password field */
 }
 
