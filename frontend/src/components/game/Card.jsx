@@ -1,6 +1,7 @@
 import CardZoomButton from "./CardZoomButton";
 import CardMarkers from "./CardMarkers";
 import CardNeeds from "./CardNeeds";
+import CardLegends from "./CardLegends";
 import { getCardFront } from "../../utils/cardImages";
 import { cardClassName } from "../../game/cardKinds";
 import { getCardLabel, getTool, getToolArea, mergeRole, startsFaceUp } from "../../game/cardsMeta";
@@ -53,6 +54,7 @@ function Card({ id }) {
         </div>
         <div className="card-face front">
           <img src={getCardFront(id)} alt={g.card.replace("{card}", id)} />
+          <CardLegends cardId={id} />
           <CardNeeds cardId={id} />
           {flipped && <CardMarkers cardId={id} />}
           {flipped && tool && toolArea && (

@@ -1,5 +1,6 @@
 import { getCardFront } from "../../utils/cardImages";
-import { isMalus, malusMessage, malusPenalty } from "../../game/cardsMeta";
+import { getLegends, isMalus, malusMessage, malusPenalty } from "../../game/cardsMeta";
+import CardLegends from "./CardLegends";
 import { useGame } from "../../game/GameContext";
 
 /**
@@ -24,7 +25,16 @@ function CardPicture({ id, alt, className = "", compact = false, onClick }) {
     );
   }
 
-  return <img src={getCardFront(id)} alt={alt} className={className} onClick={onClick} />;
+  if (getLegends(id, lang).length === 0) {
+    return <img src={getCardFront(id)} alt={alt} className={className} onClick={onClick} />;
+  }
+
+  return (
+    <span className="card-art" onClick={onClick}>
+      <img src={getCardFront(id)} alt={alt} className={className} />
+      <CardLegends cardId={id} />
+    </span>
+  );
 }
 
 export default CardPicture;

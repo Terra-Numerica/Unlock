@@ -1407,3 +1407,40 @@
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Captions written over the picture of a card (components/game/CardLegends.jsx) */
+.card-legends {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size; /* the size of the characters is a share of the width of the picture (cqw) */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.card-legend {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-card);
+  line-height: 1.3;
+  text-align: center;
+  white-space: pre-wrap; /* the spaces and line breaks of cards.yml are kept */
+}
+
+/* `monospace` in cards.yml: fixed-width characters, to align columns with spaces */
+.card-legend--mono { font-family: var(--font-card-mono); }
+
+/* a picture and its captions, in the lists and the enlarged view */
+.card-art {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.card-art .card-legend { line-height: 1.3; }
+
+.mini-card .card-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

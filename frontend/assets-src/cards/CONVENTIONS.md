@@ -12,8 +12,9 @@ dérivés : on ne les retouche jamais directement.
 | Dans l'image (calques Gimp) | En HTML (jamais dans l'image) |
 |---|---|
 | Fond (photo ou illustration) | Marqueurs cliquables (pastilles numérotées) |
-| Texte de l'énigme : chiffres, clés, messages chiffrés, énoncés | Zones cliquables, infobulles |
+| Texte de l'énigme : chiffres, clés, messages chiffrés | Zones cliquables, infobulles |
 | Éléments faisant partie de la scène (ex. un numéro peint sur un objet) | Numéro de la carte |
+| | Légendes traduites (`legends` dans `cards.yml`) : ne pas les dessiner |
 | | Cartes requises (« il vous faut la carte N »), dans le header |
 | | Boutons d'action (réduire, indice, clavier), dans le header |
 | | Halo, bordure et fond bleu de la carte |
@@ -105,6 +106,19 @@ cards:
   - id: 23
     french_answer: [40, 40]   # (facultatif) centre du drapeau français, en pixels : affiché en anglais
                               # seulement, sur les cartes dont l'énigme demande une réponse en français
+    legends:             # légendes écrites par-dessus l'image, dans la langue du joueur
+      - pos: [368, 663]  # centre du texte, en pixels
+        size: 24         # (facultatif) hauteur des caractères, en pixels de l'image ; 28 par défaut
+        width: 720       # (facultatif) largeur avant retour à la ligne ; 90 % de l'image par défaut
+        color: "#ffffff" # (facultatif) blanc par défaut
+        bold: true       # (facultatif) en gras
+        align: left      # (facultatif) left, right ou center (défaut), à l'intérieur de `width`
+        text:
+          fr: "Légende"  # "\n" force un retour à la ligne
+          en: "Caption"
+      - {pos: [604, 147], text: "C H I F F  R E", monospace: true}
+                       # texte identique dans les deux langues : une simple chaîne ;
+                       # monospace : chasse fixe, pour aligner des colonnes avec des espaces
   - id: 59
     label: "58-91"       # numéro affiché au joueur
     merge: [58, 91]      # carte obtenue en fusionnant ces deux cartes : on glisse 91 sur 58

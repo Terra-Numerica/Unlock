@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
-import { FINAL_PASSWORD, cardIds, startsVisible, getRemoves, getHint, getNeeds, getToolCard, cardOpening, isScene, cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, getToolArea, getFrenchFlag, DEFAULTS } from "./cardsMeta";
+import { FINAL_PASSWORD, cardIds, startsVisible, getRemoves, getHint, getNeeds, getToolCard, cardOpening, isScene, cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, getToolArea, getFrenchFlag, getLegends, DEFAULTS } from "./cardsMeta";
 import { getProp, rotorPostIt } from "./props";
 import cardsYml from "../../assets-src/cards/cards.yml";
 
@@ -74,6 +74,27 @@ describe("French flags", () => {
 
   it("are optional", () => {
     expect(getFrenchFlag(1)).toBeNull();
+  });
+});
+
+describe("legends", () => {
+  it("are written in both languages, inside their image", () => {
+    for (const card of cardsYml.cards.filter((c) => c.legends)) {
+      const [w, h] = cardImageSize(card);
+      for (const legend of card.legends) {
+        const texts = typeof legend.text === "string" ? [legend.text] : [legend.text.fr, legend.text.en];
+        for (const text of texts) expect(text, `card ${card.id}`).toBeTruthy();
+        expect(legend.pos[0] >= 0 && legend.pos[0] <= w && legend.pos[1] >= 0 && legend.pos[1] <= h, `card ${card.id}`).toBe(true);
+      }
+    }
+  });
+
+  it("are given in the language of the player, with defaults", () => {
+    const [legend] = getLegends(23, "en");
+    expect(legend.text).toContain("moon");
+    expect(legend).toMatchObject({ color: "#ffffff", bold: false, align: "center" });
+    expect(getLegends(1)).toEqual([]);
+    expect(getLegends(9, "en")[0]).toMatchObject({ text: "C H I F F  R E", monospace: true }); // same in both languages
   });
 });
 

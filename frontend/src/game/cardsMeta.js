@@ -51,6 +51,29 @@ export function getFrenchFlag(id) {
   return { x: card.french_answer[0] / width, y: card.french_answer[1] / height };
 }
 
+/**
+ * Captions written over the picture of a card (`legends` in cards.yml), in a language ("fr" | "en"):
+ * [{ text, x, y, size, width, color, monospace, bold, align }]. `x`, `y`: centre of the text; `size`: height of the characters;
+ * `width`: width before the text wraps. All as fractions of the image (of its width for `size`).
+ */
+export function getLegends(id, lang = "fr") {
+  const card = getCardMeta(id);
+  if (!card?.legends) return [];
+  const [width, height] = cardImageSize(card);
+  return card.legends.map((legend) => ({
+    // a plain string is the same text in every language (a key, numbers)
+    text: typeof legend.text === "string" ? legend.text : (legend.text[lang] ?? legend.text.fr),
+    x: legend.pos[0] / width,
+    y: legend.pos[1] / height,
+    size: (legend.size ?? 28) / width,
+    width: (legend.width ?? 0.9 * width) / width,
+    color: legend.color ?? "#ffffff",
+    monospace: Boolean(legend.monospace),
+    bold: Boolean(legend.bold),
+    align: legend.align ?? "center",
+  }));
+}
+
 /** Number shown to the player for a card (a merged card, like 59, has its own label: "58-91"). */
 export function getCardLabel(id) {
   return getCardMeta(id)?.label ?? String(id);
