@@ -329,8 +329,8 @@ cards:
         width: 440
         bold: true
         text:
-          fr: "Bravo ! Vous y êtes\npresque, veuillez-vous\nadresser au maître du\njeu pour qu’il vous\nindique la prochaine\nétape."
-          en: "Well done! You are\nalmost there: please\nask the game master\nto show you\nthe next step."
+          fr: "Bravo ! Vous y êtes\npresque : ouvrez la\ncarte 22 pour la\ndernière étape."
+          en: "Well done! You are\nalmost there: open\ncard 22 for the\nlast step."
     removes: [14, 16, 17, 18, 37, 59, 76, 97, 91]
     markers:
       - id: 22

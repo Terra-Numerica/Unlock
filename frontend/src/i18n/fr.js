@@ -63,8 +63,8 @@ export const fr = {
   },
   // cards taken off the board by the game ({cards}: their numbers)
   board: {
-    cardRemoved: "Carte retirée du plateau : {cards}",
-    cardsRemoved: "Cartes retirées du plateau : {cards}",
+    cardRemoved: "La carte {cards} ne servira plus : elle est retirée du plateau.",
+    cardsRemoved: "Les cartes {cards} ne serviront plus : elles sont retirées du plateau.",
   },
   team: {
     // puzzle window open on the screen of a teammate
@@ -118,8 +118,7 @@ export const fr = {
     nextHint: "Compléter l’indice",
     revealSolution: "Révéler la solution (-{minutes} min)",
     penaltyApplied: "Pénalité de {minutes} minutes appliquée !",
-    removedByGame: "Cartes retirées par le jeu",
-    removedSubtitle: "Ces cartes ont été retirées du plateau au fil de la partie.",
+    removedByGame: "Cartes retirées du plateau",
     noRemovedCard: "Aucune carte retirée pour le moment",
     removedShort: "Cartes retirées",
     back: "Retour",

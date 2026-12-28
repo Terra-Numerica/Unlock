@@ -74,8 +74,8 @@ export const en = {
   },
   // cards taken off the board by the game ({cards}: their numbers)
   board: {
-    cardRemoved: "Card removed from the board: {cards}",
-    cardsRemoved: "Cards removed from the board: {cards}",
+    cardRemoved: "Card {cards} is no longer needed: it is removed from the board.",
+    cardsRemoved: "Cards {cards} are no longer needed: they are removed from the board.",
   },
   team: {
     // puzzle window open on the screen of a teammate
@@ -129,8 +129,7 @@ export const en = {
     nextHint: "Complete the hint",
     revealSolution: "Reveal solution (-{minutes} min)",
     penaltyApplied: "{minutes}-minute penalty applied!",
-    removedByGame: "Cards removed by the game",
-    removedSubtitle: "These cards were taken off the board during the game.",
+    removedByGame: "Cards removed from the board",
     noRemovedCard: "No card removed yet",
     removedShort: "Removed cards",
     back: "Back",

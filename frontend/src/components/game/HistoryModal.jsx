@@ -1,5 +1,6 @@
 import { getCardDisplayId } from "../../utils/cardImages";
 import CardPicture from "./CardPicture";
+import { cardKind } from "../../game/cardKinds";
 import { texts } from "../../i18n";
 import { useGame } from "../../game/GameContext";
 
@@ -16,9 +17,6 @@ function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
         onClick={(e) => e.stopPropagation()}
       >
         <h2>{g.removedByGame}</h2>
-        <p className="history-subtitle">
-          {g.removedSubtitle}
-        </p>
         <button
           type="button"
           className="modal-close"
@@ -34,18 +32,13 @@ function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
                 <li key={index}>
                   <button
                     type="button"
-                    className="history-number-item"
+                    className={`history-number-item history-card--${cardKind(cardId)}`}
                     onClick={() => onZoomCard(cardId)}
                     title={g.enlargeCard}
+                    aria-label={g.card.replace("{card}", getCardDisplayId(cardId))}
                   >
-                    <CardPicture
-                      id={cardId}
-                      alt=""
-                      className="history-card-thumbnail"
-                    />
-                    <span className="history-card-label">
-                      {g.card.replace("{card}", getCardDisplayId(cardId))}
-                    </span>
+                    <CardPicture id={cardId} alt="" className="history-card-thumbnail" compact />
+                    <span className="history-card-label">{getCardDisplayId(cardId)}</span>
                   </button>
                 </li>
               ))}
@@ -65,7 +58,7 @@ export function HistoryZoomModal({ cardId, onClose }) {
   return (
     <div className="history-zoom-overlay" onClick={onClose}>
       <div
-        className="history-zoom-container"
+        className={`history-zoom-container history-card--${cardKind(cardId)}`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -79,6 +72,7 @@ export function HistoryZoomModal({ cardId, onClose }) {
           alt={t.game.card.replace("{card}", getCardDisplayId(cardId))}
           className="history-zoomed-image"
         />
+        <span className="history-zoom-label">{getCardDisplayId(cardId)}</span>
       </div>
     </div>
   );
