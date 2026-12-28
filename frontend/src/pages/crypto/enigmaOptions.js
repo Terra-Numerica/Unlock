@@ -15,3 +15,6 @@ export const CARD_ROTORS = {
   2: ROTOR_OPTIONS[0],
   3: ROTOR_OPTIONS[2],
 };
+
+// Rotors of the animation of the machine: none of the ones of the cards, not to give the puzzle away
+export const DEMO_ROTORS = [ROTOR_OPTIONS[1], ROTOR_OPTIONS[3], ROTOR_OPTIONS[4]];

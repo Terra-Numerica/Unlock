@@ -23,7 +23,8 @@ export function cardImageSize(card) {
 
 /**
  * Markers of a card with their position as a fraction of the image (0..1), from its top-left
- * corner: [{ id, prop, type, hidden, free, x, y }] (`prop`: name of a zoomable image instead of a card `id`). `free` markers ignore the card's needs.
+ * corner: [{ id, prop, type, hidden, free, x, y, w, h }] (`prop`: name of a zoomable image instead of a card `id`; `w`, `h`: only for a marker
+ * with a `size`, a clickable rectangle around `x`, `y`). `free` markers ignore the card's needs.
  */
 export function getMarkers(id) {
   const card = getCardMeta(id);
@@ -37,6 +38,8 @@ export function getMarkers(id) {
     free: Boolean(marker.free),
     x: marker.pos[0] / width,
     y: marker.pos[1] / height,
+    w: marker.size ? marker.size[0] / width : null,
+    h: marker.size ? marker.size[1] / height : null,
   }));
 }
 
@@ -194,7 +197,7 @@ export function getDemo(id, lang = "fr") {
   const demo = byId.get(id)?.demo;
   if (!demo) return null;
   const { type, shift, key, message } = demo;
-  return { type, shift, key: key?.[lang] ?? key?.fr, message: message[lang] ?? message.fr };
+  return { type, shift, key: key?.[lang] ?? key?.fr, message: message?.[lang] ?? message?.fr }; // no message: "enigma"
 }
 
 /** Penalty, in minutes, to have the solution of a puzzle revealed. */

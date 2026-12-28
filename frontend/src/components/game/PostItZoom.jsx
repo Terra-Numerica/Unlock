@@ -13,6 +13,7 @@ function PostItZoom({ name, onClose }) {
     <div className="overlay-postit" onClick={onClose}>
       <div className="postit-zoom" role="dialog" aria-label={postIt.title} onClick={(e) => e.stopPropagation()}>
         <button type="button" className="modal-close" onClick={onClose} aria-label={t.close}></button>
+        <p className="postit-heading">{postIt.heading}</p>
         <p className="postit-title">{postIt.title}</p>
         {postIt.lines.map((line) => (
           <p key={line} className="postit-line">

@@ -59,6 +59,8 @@ cards:
           fr: "Un portrait de Vigenère…"
           en: "A portrait of Vigenère…"
   - id: 11
+    demo:              # the hint button of this card: the animation of the Enigma machine
+      type: enigma
     legends:
       - pos: [657, 332]
         size: 16
@@ -72,7 +74,8 @@ cards:
         pos: [729, 486]
       - prop: rotor-2
         type: prop
-        pos: [220, 394]
+        pos: [218, 395]
+        size: [176, 160]   # the whole post-it
   - id: 13
     legends:
       - pos: [256, 283]
@@ -148,10 +151,13 @@ cards:
         fr: "BONNE CHANCE"
         en: "GOOD LUCK"
   - id: 21
+    demo:              # the hint button of this card: the animation of the Enigma machine
+      type: enigma
     markers:
       - prop: rotor-1
         type: prop
-        pos: [268, 381]
+        pos: [262, 378]
+        size: [400, 420]   # the whole post-it
   - id: 22
     legends:
       - pos: [389, 62]
@@ -265,6 +271,8 @@ cards:
   - id: 44
     type: malus
   - id: 45
+    demo:              # the hint button of this card: the animation of the Enigma machine
+      type: enigma
     type: scene
     markers:
       - id: 18
@@ -284,7 +292,8 @@ cards:
         pos: [630, 112]
       - prop: rotor-3
         type: prop
-        pos: [533, 302]
+        pos: [531, 302]
+        size: [176, 160]   # the whole post-it
   - id: 49
     type: malus
   - id: 50

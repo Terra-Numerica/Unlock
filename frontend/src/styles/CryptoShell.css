@@ -978,3 +978,7 @@
   color: #9fb8c4;
   cursor: default;
 }
+
+.crypto-enigma-demo-btn {
+  margin-bottom: 14px; /* apart from the form below */
+}

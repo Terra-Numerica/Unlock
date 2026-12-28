@@ -23,6 +23,7 @@ function CardMarkers({ cardId }) {
     const classes = ["marker"];
     const invisible = marker.hidden || marker.prop; // a prop is part of the picture: no number
     if (invisible) classes.push("marker--hidden");
+    if (marker.w) classes.push("marker--area");
     if (locked) classes.push("marker--locked");
     if (spent) classes.push("marker--spent");
 
@@ -31,7 +32,11 @@ function CardMarkers({ cardId }) {
         key={marker.prop ?? marker.id}
         type="button"
         className={classes.join(" ")}
-        style={{ left: `${marker.x * 100}%`, top: `${marker.y * 100}%` }}
+        style={{
+          left: `${marker.x * 100}%`,
+          top: `${marker.y * 100}%`,
+          ...(marker.w && { width: `${marker.w * 100}%`, height: `${marker.h * 100}%` }),
+        }}
         aria-label={invisible ? g.clickableArea : g.openCard.replace("{card}", marker.id)}
         aria-disabled={locked || spent || undefined}
         title={spent ? g.spent : undefined}

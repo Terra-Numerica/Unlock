@@ -1,0 +1,208 @@
+/* The animation of the Enigma machine (pages/crypto/EnigmaDemo.jsx), over the whole computer */
+.enigma-demo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1500; /* as the other animations over the board */
+  display: flex;
+  overflow-y: auto;
+  padding: 12px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.85);
+  color: #e8e6e3;
+  font-family: Arial, sans-serif;
+}
+
+.enigma-demo {
+  margin: auto;
+  position: relative; /* for the buttons, top right */
+  width: min(760px, 100%);
+  padding: 46px 16px 16px;
+  box-sizing: border-box;
+  text-align: center;
+  background: #12121c;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-top: 3px solid #00d4ff;
+  border-radius: 14px;
+}
+
+.enigma-demo h2 {
+  margin: 4px 0;
+  color: #00d4ff;
+  font-size: 1.35rem;
+}
+
+.enigma-demo p {
+  margin: 6px 0;
+  text-wrap: balance;
+}
+
+/* left of the other buttons of the animations */
+.enigma-demo .enigma-demo-restart.modal-close {
+  right: 154px;
+}
+
+.enigma-demo-intro {
+  color: #c5d0da;
+  font-size: 0.95rem;
+}
+
+/* the drawing of the machine (EnigmaMachine.jsx) */
+.enigma-machine {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  margin: 8px auto;
+  font: 700 17px Arial, sans-serif;
+  text-anchor: middle;
+}
+
+.enigma-machine text {
+  fill: #e8e6e3;
+}
+
+.enigma-part rect,
+.enigma-part > path {
+  fill: #2b2e38;
+  stroke: #6b7280;
+  stroke-width: 2;
+}
+
+.enigma-part.is-on rect,
+.enigma-part.is-on > path {
+  stroke: #ffd166;
+  stroke-width: 4;
+}
+
+/* rotor 1 moving one notch: unlike the parts the current goes through */
+.enigma-part.is-turning rect {
+  stroke: #00d4ff;
+  stroke-width: 4;
+  stroke-dasharray: 10 6;
+}
+
+.enigma-machine text.enigma-turn-arrow {
+  fill: #00d4ff;
+  font-size: 34px;
+}
+
+.enigma-part > path.enigma-uturn {
+  fill: none;
+  stroke: #6b7280;
+  stroke-width: 3;
+}
+
+.enigma-part.is-on > path.enigma-uturn {
+  stroke: #ffd166;
+}
+
+.enigma-ridge {
+  stroke: #8d919b;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.enigma-part rect.enigma-window {
+  fill: #f2ead3;
+  stroke-width: 2;
+}
+
+.enigma-machine .enigma-window + text {
+  fill: #15161c;
+}
+
+.enigma-key,
+.enigma-lamp {
+  fill: #15161c;
+  stroke: #9aa0ab;
+  stroke-width: 3;
+}
+
+.enigma-lamp.is-lit {
+  fill: #ffd166;
+  stroke: #fff3c4;
+  filter: drop-shadow(0 0 8px #ffd166);
+}
+
+.enigma-machine text.enigma-lit-letter {
+  fill: #15161c;
+}
+
+.enigma-machine text.enigma-small {
+  fill: #9fb0bd;
+  font-size: 13px;
+}
+
+.enigma-wire line,
+.enigma-wire path {
+  fill: none;
+  stroke: #596270;
+  stroke-width: 3;
+}
+
+.enigma-wire circle {
+  fill: #12121c;
+  stroke: #596270;
+  stroke-width: 2;
+}
+
+.enigma-wire.is-lit line,
+.enigma-wire.is-lit path,
+.enigma-wire.is-lit circle {
+  stroke: #ffd166;
+}
+
+.enigma-machine .enigma-wire.is-lit text {
+  fill: #ffd166;
+}
+
+.enigma-demo-sentence {
+  min-height: 2.8em;
+  font-size: 1.05rem;
+}
+
+.enigma-demo-part,
+.enigma-demo-wired {
+  color: #00d4ff;
+}
+
+/* the alphabet over the wiring, in two halves of 13 letters */
+.enigma-demo-row {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  max-width: 520px;
+  margin: 0 auto 8px;
+  font-family: ui-monospace, "DejaVu Sans Mono", monospace;
+}
+
+.enigma-demo-row span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.enigma-demo-row i {
+  color: #6b7885;
+  font-style: normal;
+}
+
+.enigma-demo-row span.is-on,
+.enigma-demo-row span.is-on b,
+.enigma-demo-row span.is-on i {
+  color: #10151c;
+  background: #ffd166;
+}
+
+.enigma-demo-output code {
+  padding: 0 4px;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+}
+
+.enigma-demo-moral {
+  color: #ffd166;
+}
+
+.enigma-demo-moral.is-hidden {
+  visibility: hidden; /* keeps its place */
+}

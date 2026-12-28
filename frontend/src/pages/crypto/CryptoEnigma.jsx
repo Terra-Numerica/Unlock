@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { ROTOR_OPTIONS, DEFAULT_REFLECTOR } from "./enigmaOptions";
+import EnigmaDemo from "./EnigmaDemo";
 import { apiUrl } from "../../utils/paths";
 import { useCryptoText } from "./cryptoText";
 import { useComputerState } from "../../crypto/computerSession";
@@ -17,6 +18,7 @@ export default function CryptoEnigma() {
   const [invalidRotors, setInvalidRotors] = useState(false);
   const [error, setError] = useState("");
   const [showHelp, setShowHelp] = useState(false);
+  const [showDemo, setShowDemo] = useState(false);
   const helpId = useId();
 
   const selectOptions = (
@@ -93,6 +95,11 @@ export default function CryptoEnigma() {
             <p>{t.helpOutro}</p>
           </div>
         ) : null}
+
+        <button type="button" className="crypto-btn crypto-enigma-demo-btn" onClick={() => setShowDemo(true)}>
+          ▶ {t.demo.open}
+        </button>
+        {showDemo && <EnigmaDemo onClose={() => setShowDemo(false)} />}
 
         <form onSubmit={handleSubmit}>
           <div className="crypto-enigma-grid">

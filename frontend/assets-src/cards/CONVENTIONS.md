@@ -99,7 +99,8 @@ cards:
     markers:
       - prop: rotor-2    # objet à agrandir, pas une carte
         type: prop
-        pos: [220, 394]
+        pos: [218, 395]
+        size: [176, 160] # (facultatif) zone cliquable rectangulaire centrée sur `pos`, en pixels
   - id: 26
     tool: phone          # bouton « clavier » de la carte : phone (téléphone) ou morse
     tool_area: [x, y, w, h]  # (facultatif) le clavier dessiné devient cliquable : coin haut gauche + taille, en pixels
@@ -124,6 +125,7 @@ cards:
       type: caesar       # ou vigenere, ou ascii (message en majuscules, ni `shift` ni `key`)
       shift: 3           # caesar : le décalage ; vigenere : `key: {fr: "…", en: "…"}` à la place
       message: {fr: "…", en: "…"}   # message en clair, codé par l'animation, sans rapport avec l'énigme
+                         # type: enigma, seul : l'animation de la machine de l'ordinateur du professeur
     notice:              # (facultatif) message affiché une fois, quelques secondes
       with: [74]         # (facultatif) attendre que ces cartes soient aussi retournées
       text:

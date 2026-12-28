@@ -502,6 +502,14 @@
   background: radial-gradient(closest-side, rgba(0, 212, 255, 0.4), rgba(0, 212, 255, 0) 100%);
 }
 
+/* A whole object of the artwork is clickable (`size` in cards.yml), a post-it: it does not grow under the pointer */
+.marker.marker--area,
+.marker.marker--area:hover,
+.marker.marker--area:focus-visible {
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+}
+
 .cards-row {
   /* 4 columns + 3 gaps (side gutters come from .app padding), capped at the default card size;
      game/boardLayout.js (cardSize) computes the same value */
@@ -741,6 +749,10 @@
 .postit-zoom p {
   margin: 0.3em 0;
   letter-spacing: 0.04em;
+}
+
+.postit-zoom .postit-heading {
+  margin-bottom: 0;
 }
 
 .postit-title {

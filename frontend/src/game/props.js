@@ -8,6 +8,7 @@ export function rotorPostIt(n) {
   const wiring = CARD_ROTORS[n];
   let from = 0;
   return {
+    heading: "Enigma", // the machine the rotor belongs to
     title: `Rotor ${n} :`,
     lines: ROTOR_LINES[n].map((length) => {
       const line = wiring.slice(from, from + length);

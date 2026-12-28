@@ -62,6 +62,17 @@ describe("getMarkers", () => {
   });
 });
 
+describe("clickable areas", () => {
+  it("cover the post-it of each rotor, inside the image", () => {
+    for (const card of [11, 21, 45]) {
+      const area = getMarkers(card).find((m) => m.prop);
+      expect(area.w * area.h, `card ${card}`).toBeGreaterThan(0.03);
+      expect(area.x - area.w / 2).toBeGreaterThanOrEqual(0);
+      expect(area.x + area.w / 2).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
 describe("French flags", () => {
   it("stay inside their image", () => {
     const flagged = cardIds().filter((id) => getFrenchFlag(id));
@@ -141,7 +152,7 @@ describe("props", () => {
   });
 
   it("builds the post-its from the real rotor wirings", () => {
-    expect(rotorPostIt(2)).toEqual({ title: "Rotor 2 :", lines: ["AJDKSIRUXBL", "HWTMCQGZNP", "YFVOE"] });
+    expect(rotorPostIt(2)).toEqual({ heading: "Enigma", title: "Rotor 2 :", lines: ["AJDKSIRUXBL", "HWTMCQGZNP", "YFVOE"] });
     expect(rotorPostIt(1).lines.join("")).toBe("EKMFLGDQVZNTOWYHXUSPAIBRCJ");
     expect(rotorPostIt(3).lines.join("")).toBe("BDFHJLCPRTXVZNYEIWGAKMUSQO");
   });

@@ -26,6 +26,8 @@ import { useVisitedCards } from "../hooks/useVisitedCards";
 import { useCardNavigation } from "../hooks/useCardNavigation";
 import { useCardNotices } from "../hooks/useCardNotices";
 import CipherCinematic from "../components/game/CipherCinematic";
+import EnigmaDemo from "./crypto/EnigmaDemo";
+import { CryptoLangContext } from "./crypto/cryptoText";
 import { usePuzzleTools } from "../hooks/usePuzzleTools";
 import { useBackgroundMusic } from "../hooks/useBackgroundMusic";
 import { useCustomAlert } from "../hooks/useCustomAlert";
@@ -327,8 +329,13 @@ function JeuCartes() {
         onSkip={skipWithPenalty}
       />
 
-      {demo && (
-        <CipherCinematic key={demoId} demo={demo} onClose={() => setDemoId(null)} />
+      {/* the machine of the professor's computer has its own animation, with the texts of the computer */}
+      {demo?.type === "enigma" ? (
+        <CryptoLangContext.Provider value={currentLang}>
+          <EnigmaDemo key={demoId} onClose={() => setDemoId(null)} />
+        </CryptoLangContext.Provider>
+      ) : (
+        demo && <CipherCinematic key={demoId} demo={demo} onClose={() => setDemoId(null)} />
       )}
 
       <PuzzleTools tools={tools} isMuted={isMuted} lang={currentLang} />
