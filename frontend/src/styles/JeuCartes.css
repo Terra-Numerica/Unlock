@@ -1577,6 +1577,7 @@
 .cinematic-btn--back.modal-close { right: 118px; }
 .cinematic-btn--back.modal-close[data-end] { right: 82px; } /* no forward button at the end */
 .cinematic-btn--back.modal-close:disabled { opacity: 0.35; cursor: default; }
+.cinematic-restart.modal-close { right: 154px; } /* left of the other buttons */
 .cinematic-btn--replay.modal-close {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12a7 7 0 1 0 2.2-5.1'/%3E%3Cpath d='M7 3v4h4'/%3E%3C/svg%3E");
 }

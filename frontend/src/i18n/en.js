@@ -107,6 +107,7 @@ export const en = {
     resume: "Resume",
     step: "Next step",
     stepBack: "Previous step",
+    restart: "Back to the start",
     cipherResult: "Result: {sum}",
     cipherCoded: "Encoded message",
     cipherClear: "Message to encode",
@@ -182,7 +183,7 @@ export const en = {
     noRecord: "No records in mode",
     rank: "Rank",
     rankPseudo: "Nickname",
-    time: "Time",
+    time: "Time left",
     rankingError: "The leaderboard is not available right now.",
     quitRanking: "Exit Leaderboard",
     table: {

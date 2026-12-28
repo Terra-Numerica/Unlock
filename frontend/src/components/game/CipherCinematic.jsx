@@ -108,6 +108,16 @@ function CipherCinematic({ demo, onClose }) {
             aria-label={g.stepBack}
           ></button>
         )}
+        {/* at the end, the play button replays already */}
+        {paused && !done && step > 0 && (
+          <button
+            type="button"
+            className="modal-close cinematic-btn cinematic-btn--replay cinematic-restart"
+            onClick={() => setStep(0)}
+            title={g.restart}
+            aria-label={g.restart}
+          ></button>
+        )}
         {paused && !done && (
           <button
             type="button"

@@ -69,14 +69,14 @@
 .paper-a4-modal {
     background: #12121a;
     color: #e8e8e8;
-    border: 2px solid var(--color-accent);
+    border: 3px solid var(--color-accent);
     width: 60%; 
     max-width: 500%; 
     height: auto; 
     max-height: 90vh; 
     padding: 40px;
     box-sizing: border-box;
-    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 45px 6px rgba(0, 212, 255, 0.55); /* the blue halo of the animations */
     border-radius: 10px;
     position: relative;
     overflow-y: auto; 

@@ -96,6 +96,7 @@ export const fr = {
     resume: "Reprendre",
     step: "Étape suivante",
     stepBack: "Étape précédente",
+    restart: "Revenir au début",
     cipherResult: "Résultat : {sum}",
     cipherCoded: "Message codé",
     cipherClear: "Message à coder",
@@ -171,7 +172,7 @@ export const fr = {
     noRecord: "Aucun record en mode",
     rank: "Rang",
     rankPseudo: "Pseudo",
-    time: "Temps",
+    time: "Temps restant",
     rankingError: "Le classement est indisponible pour le moment.",
     quitRanking: "Quitter le classement",
     table: {
