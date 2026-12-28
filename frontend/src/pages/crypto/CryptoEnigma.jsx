@@ -80,6 +80,18 @@ export default function CryptoEnigma() {
       >
         i
       </button>
+      {/* low screens: the demo goes with the buttons of the window, to leave the room to the machine */}
+      <button
+        type="button"
+        className="crypto-demo-icon-btn"
+        aria-label={t.demo.open}
+        title={t.demo.open}
+        onClick={() => setShowDemo(true)}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
       <h1>{t.title}</h1>
 
       <div className="crypto-panel-body">

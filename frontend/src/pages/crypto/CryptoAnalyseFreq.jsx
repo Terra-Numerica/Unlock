@@ -157,23 +157,26 @@ function AnalysisTool() {
                 placeholder="e"
                 aria-label={t.targetLetter}
               />
-              <button type="submit" className="crypto-btn">
-                <CryptoIcon className="crypto-btn-icon">
-                  <path d="M4 12.5l5 5L20 6.5" />
-                </CryptoIcon>
-                {t.apply}
-              </button>
-              <button
-                type="button"
-                className="crypto-btn crypto-btn--secondary"
-                onClick={reset}
-              >
-                <CryptoIcon className="crypto-btn-icon">
-                  <path d="M4 12a8 8 0 1 0 2.7-6" />
-                  <path d="M4 4v5h5" />
-                </CryptoIcon>
-                {t.reset}
-              </button>
+              {/* together: they never go on two different lines */}
+              <div className="crypto-freq-buttons">
+                <button type="submit" className="crypto-btn">
+                  <CryptoIcon className="crypto-btn-icon">
+                    <path d="M4 12.5l5 5L20 6.5" />
+                  </CryptoIcon>
+                  {t.apply}
+                </button>
+                <button
+                  type="button"
+                  className="crypto-btn crypto-btn--secondary"
+                  onClick={reset}
+                >
+                  <CryptoIcon className="crypto-btn-icon">
+                    <path d="M4 12a8 8 0 1 0 2.7-6" />
+                    <path d="M4 4v5h5" />
+                  </CryptoIcon>
+                  {t.reset}
+                </button>
+              </div>
             </form>
 
             <div role="status">

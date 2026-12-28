@@ -614,6 +614,11 @@
   margin-bottom: 0.9rem;
 }
 
+/* the demo of Enigma as a button of the window: low screens only (see at the end of the file) */
+.crypto-demo-icon-btn {
+  display: none;
+}
+
 .crypto-help {
   margin: 0 0 1rem;
   padding: 0.8rem 1rem;
@@ -789,7 +794,7 @@
   margin-top: 1rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 640px) {
   .crypto-freq-layout {
     grid-template-columns: 1fr;
   }
@@ -849,8 +854,20 @@
   border-width: 1px;             /* finer border than the other buttons */
 }
 
-.crypto-freq-swap .crypto-btn:first-of-type {
+.crypto-freq-buttons {
+  display: flex;
+  gap: 0.6rem;
   margin-left: auto;             /* the two buttons are pushed to the right */
+}
+
+/* phones held upright: without their picto the two buttons hold on one line */
+@media (max-width: 640px) {
+  .crypto-freq-swap .crypto-btn-icon {
+    display: none;
+  }
+  .crypto-freq-swap .crypto-btn {
+    padding-inline: 0.7rem;
+  }
 }
 
 /* the frequencies of the text and the reference side by side */
@@ -1013,4 +1030,170 @@
 
 .crypto-gate-form .crypto-btn.crypto-btn--penalty {
   margin-top: 0;
+}
+
+/* ---- Low screens (a phone held sideways) -------------------------------------------------------------
+   The laptop around it would leave almost nothing of the screen: only the screen is shown, over the whole
+   window. The power button, which was on the keyboard, goes to the right end of the task bar. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .crypto-top-bar,
+  .laptop-camera,
+  .laptop-base {
+    display: none;
+  }
+  .laptop {
+    --screen-h: 100%;
+    width: 100%;
+    height: 100%;
+    perspective: none;
+  }
+  .laptop-lid {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .laptop-screen,
+  .laptop-off {
+    border-radius: 0;
+  }
+  .laptop-off {
+    inset: 0;
+  }
+  .laptop-deck {
+    z-index: 9;
+    top: auto;
+    left: auto;
+    right: 6px;
+    bottom: 4px;
+    width: auto;
+    height: auto;
+    transform: none;
+    background: none;
+  }
+  .laptop-keys {
+    width: auto;
+    margin: 0;
+    aspect-ratio: auto;
+    background: none;
+  }
+  .laptop-power {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: #101018;
+  }
+  .laptop-power::after {
+    inset: 0;
+  }
+  .laptop-power svg {
+    width: 20px;
+    height: 20px;
+  }
+  .crypto-taskbar {
+    padding-right: 58px; /* room for the power button */
+  }
+  .crypto-main {
+    padding: 0.4rem 0.6rem;
+  }
+  .crypto-main:has(> .crypto-desktop),
+  .crypto-main:has(> .crypto-lock) {
+    padding: 0;
+  }
+  .crypto-panel {
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+  }
+  .crypto-panel > h1 {
+    margin: 0 0 0.4rem;
+    padding-right: 80px; /* the close box, and the instructions button */
+    font-size: 1.15rem;
+  }
+  .crypto-close,
+  .crypto-info-btn {
+    top: 4px;
+  }
+  /* locked screen: the clock leaves its room to the password */
+  .crypto-lock {
+    overflow-y: auto;
+  }
+  .crypto-lock-clock,
+  .crypto-lock-date {
+    display: none;
+  }
+  .crypto-lock-form {
+    margin: auto 0;
+  }
+  .crypto-postit {
+    right: 8px;
+    bottom: 48px;
+    width: 160px;
+    padding: 8px 8px 10px;
+    font-size: 0.8rem;
+  }
+  .crypto-postit span {
+    font-size: 0.85rem;
+  }
+  .crypto-demo-icon-btn {
+    position: absolute;
+    top: 4px;
+    right: 96px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #00d4ff;
+    border-radius: 8px;
+    background: rgba(0, 212, 255, 0.18);
+    color: #e8e8e8;
+    cursor: pointer;
+  }
+  .crypto-demo-icon-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+  .crypto-enigma-demo-btn {
+    display: none;
+  }
+  .crypto-panel > .crypto-demo-icon-btn ~ h1 {
+    padding-right: 120px;
+  }
+  /* frequency analysis: compact, so that the text and the exchange stay in sight beside the frequencies */
+  .crypto-freq-layout {
+    margin-top: 0;
+    gap: 0.6rem;
+  }
+  .crypto-freq-layout .crypto-freq-form,
+  .crypto-texte {
+    padding: 0.5rem 0.6rem;
+  }
+  .crypto-freq-main {
+    gap: 0.5rem;
+  }
+  .crypto-texte .crypto-freq-title {
+    display: none; /* the text speaks for itself */
+  }
+  .crypto-texte p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  .crypto-texte .crypto-placed-legend {
+    margin-top: 0.3rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* side by side only: the frequencies scroll, the text and the exchange do not move */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 641px) {
+  .crypto-freq-main {
+    position: sticky;
+    top: 0;
+  }
 }

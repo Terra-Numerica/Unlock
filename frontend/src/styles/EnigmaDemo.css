@@ -206,3 +206,47 @@
 .enigma-demo-moral.is-hidden {
   visibility: hidden; /* keeps its place */
 }
+
+/* Low screens (a phone held sideways): the machine on the left, its wiring and the message on the right, so that
+   everything is seen at once */
+@media (max-height: 500px) and (orientation: landscape) {
+  .enigma-demo-overlay {
+    padding: 4px;
+  }
+  .enigma-demo {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas:
+      "title    title"
+      "intro    intro"
+      "machine  part"
+      "machine  table"
+      "sentence output"
+      "sentence moral";
+    align-content: start;
+    column-gap: 12px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+  .enigma-demo h2 {
+    grid-area: title;
+    min-height: 28px; /* the row of the buttons */
+    margin: 0;
+    padding-right: 180px;
+    text-align: left;
+    font-size: 1.05rem;
+  }
+  .enigma-demo p {
+    margin: 2px 0;
+  }
+  .enigma-demo .enigma-demo-intro { grid-area: intro; font-size: 0.8rem; }
+  .enigma-machine { grid-area: machine; margin: 2px 0; align-self: center; }
+  .enigma-demo .enigma-demo-part { grid-area: part; align-self: end; }
+  .enigma-demo-table { grid-area: table; }
+  .enigma-demo-row { margin-bottom: 4px; line-height: 1.15; }
+  .enigma-demo .enigma-demo-sentence { grid-area: sentence; font-size: 0.95rem; }
+  .enigma-demo .enigma-demo-output { grid-area: output; }
+  .enigma-demo-output code { font-size: 1rem; }
+  .enigma-demo .enigma-demo-moral { grid-area: moral; }
+}

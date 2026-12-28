@@ -13,18 +13,6 @@ export const CRYPTO_ITEMS = [
     ),
   },
   {
-    to: "/crypto/frequences",
-    id: "frequences",
-    icon: (
-      <>
-        <line x1="5" y1="20" x2="5" y2="12" />
-        <line x1="12" y1="20" x2="12" y2="4" />
-        <line x1="19" y1="20" x2="19" y2="9" />
-        <line x1="3" y1="20" x2="21" y2="20" />
-      </>
-    ),
-  },
-  {
     to: "/crypto/enigma",
     id: "enigma",
     icon: (
@@ -33,6 +21,18 @@ export const CRYPTO_ITEMS = [
         <line x1="11" y1="12" x2="20" y2="3" />
         <line x1="17" y1="6" x2="20" y2="9" />
         <line x1="14" y1="9" x2="16" y2="11" />
+      </>
+    ),
+  },
+  {
+    to: "/crypto/frequences",
+    id: "frequences",
+    icon: (
+      <>
+        <line x1="5" y1="20" x2="5" y2="12" />
+        <line x1="12" y1="20" x2="12" y2="4" />
+        <line x1="19" y1="20" x2="19" y2="9" />
+        <line x1="3" y1="20" x2="21" y2="20" />
       </>
     ),
   },
