@@ -559,8 +559,8 @@ cards:
           en: "Look closely at the encrypted text on the card. It does not seem to follow a simple shift."
         - fr: "L'énigme mentionne un système où la clé change à chaque lettre (poly-alphabétique)."
           en: "The riddle is about a system where the key changes with each letter (polyalphabetic)."
-        - fr: "Cherchez parmi les propositions le nom d'un célèbre diplomate français connu pour ce type de chiffre."
-          en: "Among the suggestions, look for the name of a famous French diplomat known for this kind of cipher."
+        - fr: "Déchiffrez le texte avec la clé de la carte 9 : le résultat figure parmi les propositions."
+          en: "Decipher the text with the key on card 9: the result is among the suggestions."
       reveals: 97
     needs: [9]
     markers:
