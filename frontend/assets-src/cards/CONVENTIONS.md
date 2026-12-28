@@ -102,6 +102,9 @@ cards:
   - id: 26
     tool: phone          # bouton « clavier » de la carte : phone (téléphone) ou morse
     tool_area: [x, y, w, h]  # (facultatif) le clavier dessiné devient cliquable : coin haut gauche + taille, en pixels
+  - id: 23
+    french_answer: [40, 40]   # (facultatif) centre du drapeau français, en pixels : affiché en anglais
+                              # seulement, sur les cartes dont l'énigme demande une réponse en français
   - id: 59
     label: "58-91"       # numéro affiché au joueur
     merge: [58, 91]      # carte obtenue en fusionnant ces deux cartes : on glisse 91 sur 58
@@ -127,10 +130,10 @@ Les règles du jeu (les réponses ci-dessous sont fictives) :
     code: MOT            # réponse attendue au clavier
     unlocks: 37          # carte obtenue avec la bonne réponse
     hint:
-      title: "Titre de l'énigme"
-      steps:             # indices donnés un par un
-        - "Premier indice"
-        - "Deuxième indice"
+      title: {fr: "Titre de l'énigme", en: "Puzzle title"}
+      steps:             # indices donnés un par un, dans les deux langues
+        - {fr: "Premier indice", en: "First hint"}
+        - {fr: "Deuxième indice", en: "Second hint"}
       reveals: 37        # carte obtenue si le joueur fait révéler la solution
 ```
 

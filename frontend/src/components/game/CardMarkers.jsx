@@ -1,5 +1,7 @@
-import { getMarkers, isMalus } from "../../game/cardsMeta";
+import { getFrenchFlag, getMarkers, isMalus } from "../../game/cardsMeta";
+import FrenchFlag from "../FrenchFlag";
 import { useGame } from "../../game/GameContext";
+import { texts } from "../../i18n";
 
 /**
  * Clickable markers of a card, from its metadata (assets-src/cards/cards.yml).
@@ -10,10 +12,12 @@ import { useGame } from "../../game/GameContext";
  * card that already struck is spent: it stays in place, dimmed and inert.
  */
 function CardMarkers({ cardId }) {
-  const { openCard, openProp, lockFor, isSpent } = useGame();
+  const { lang, openCard, openProp, lockFor, isSpent } = useGame();
+  const g = texts(lang).game;
   const lock = lockFor(cardId);
+  const flag = lang === "en" ? getFrenchFlag(cardId) : null;
 
-  return getMarkers(cardId).map((marker) => {
+  const markers = getMarkers(cardId).map((marker) => {
     const locked = lock.locked && !marker.free;
     const spent = !marker.prop && isMalus(marker.id) && isSpent(marker.id);
     const classes = ["marker"];
@@ -28,9 +32,9 @@ function CardMarkers({ cardId }) {
         type="button"
         className={classes.join(" ")}
         style={{ left: `${marker.x * 100}%`, top: `${marker.y * 100}%` }}
-        aria-label={invisible ? "Zone cliquable" : `Ouvrir la carte ${marker.id}`}
+        aria-label={invisible ? g.clickableArea : g.openCard.replace("{card}", marker.id)}
         aria-disabled={locked || spent || undefined}
-        title={spent ? "Déjà utilisé" : undefined}
+        title={spent ? g.spent : undefined}
         onClick={(e) => {
           e.stopPropagation();
           if (locked || spent) return;
@@ -43,6 +47,18 @@ function CardMarkers({ cardId }) {
       </button>
     );
   });
+
+  return (
+    <>
+      {markers}
+      {flag && (
+        <FrenchFlag
+          className="french-flag--card"
+          style={{ left: `${flag.x * 100}%`, top: `${flag.y * 100}%` }}
+        />
+      )}
+    </>
+  );
 }
 
 export default CardMarkers;

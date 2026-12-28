@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useContext, useId, useMemo, useState } from "react";
 import CryptoIcon from "./CryptoIcon";
 import { Link } from "react-router-dom";
 import {
@@ -7,10 +7,12 @@ import {
   calculerFrequences,
   sortedRefFrequencies,
 } from "../../crypto/cryptoConstants";
-import { useCryptoText } from "./cryptoText";
+import { CryptoLangContext, useCryptoText } from "./cryptoText";
+import FrenchFlag from "../../components/FrenchFlag";
 
 export default function CryptoAnalyseFreq() {
   const { freq: t, close, instructions, percent } = useCryptoText();
+  const lang = useContext(CryptoLangContext);
   const [texte, setTexte] = useState(TEXTE_ORIGINAL);
   const [letter, setLetter] = useState("");
   const [replacement, setReplacement] = useState("");
@@ -52,7 +54,9 @@ export default function CryptoAnalyseFreq() {
       >
         i
       </button>
-      <h1>{t.title}</h1>
+      <h1>
+        {t.title} {lang === "en" && <FrenchFlag />}
+      </h1>
 
       <div className="crypto-panel-body">
 

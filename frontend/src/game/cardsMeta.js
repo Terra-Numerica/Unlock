@@ -40,6 +40,17 @@ export function getMarkers(id) {
   }));
 }
 
+/**
+ * Where to draw the French flag which tells an English player that the puzzle of a card needs French
+ * (`french_answer` in cards.yml, in pixels), as fractions of the image: { x, y }, or null.
+ */
+export function getFrenchFlag(id) {
+  const card = getCardMeta(id);
+  if (!card?.french_answer) return null;
+  const [width, height] = cardImageSize(card);
+  return { x: card.french_answer[0] / width, y: card.french_answer[1] / height };
+}
+
 /** Number shown to the player for a card (a merged card, like 59, has its own label: "58-91"). */
 export function getCardLabel(id) {
   return getCardMeta(id)?.label ?? String(id);
@@ -130,9 +141,12 @@ export function getRemoves(id) {
   return getCardMeta(id)?.removes ?? [];
 }
 
-/** Hints of the puzzle of a card: { title, steps, reveals }, or null. */
-export function getHint(id) {
-  return getCardMeta(id)?.hint ?? null;
+/** Hints of the puzzle of a card in a language ("fr" | "en"): { title, steps, reveals }, or null. */
+export function getHint(id, lang = "fr") {
+  const hint = getCardMeta(id)?.hint;
+  if (!hint) return null;
+  const text = (value) => value[lang] ?? value.fr;
+  return { title: text(hint.title), steps: hint.steps.map(text), reveals: hint.reveals };
 }
 
 /** Penalty, in minutes, to have the solution of a puzzle revealed. */

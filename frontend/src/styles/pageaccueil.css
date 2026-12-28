@@ -619,3 +619,8 @@
     line-height: 1.8;
     margin: 0 0 14px;
 }
+
+.modal-content .french-confirm { text-align: center; }
+/* the alert of the game pages, here: the side margin it relies on only exists in the game */
+.home-container .game-toasts { width: min(620px, calc(100vw - 32px)); }
+.home-container .toast-text { font-size: 1.1rem; }

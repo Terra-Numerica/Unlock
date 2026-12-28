@@ -57,7 +57,7 @@ Le projet est basé sur une architecture Client/Serveur afin de séparer les int
 
 - Classement des 50 meilleures parties, selon le temps restant (commun aux deux modes).
 
-- Interface disponible en français et en anglais (les indices et certains messages du jeu restent en français).
+- Interface disponible en français et en anglais (les cartes et les réponses des énigmes restent en français ; la version anglaise le signale).
 
 - Indices progressifs, gratuits ; après le troisième, le joueur peut faire révéler la solution au prix de 5 minutes.
 

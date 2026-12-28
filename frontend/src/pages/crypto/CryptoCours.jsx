@@ -1,12 +1,17 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { TEXTE_ORIGINAL } from "../../crypto/cryptoConstants";
-import { useCryptoText } from "./cryptoText";
+import { CryptoLangContext, useCryptoText } from "./cryptoText";
+import FrenchFlag from "../../components/FrenchFlag";
 
 export default function CryptoCours() {
   const t = useCryptoText();
+  const lang = useContext(CryptoLangContext);
   return (
     <div className="crypto-panel crypto-panel--narrow">
-      <h1>{t.items.cours}</h1>
+      <h1>
+        {t.items.cours} {lang === "en" && <FrenchFlag />}
+      </h1>
       <Link to="/crypto" className="crypto-close" aria-label={t.close} title={t.close}>
         ×
       </Link>

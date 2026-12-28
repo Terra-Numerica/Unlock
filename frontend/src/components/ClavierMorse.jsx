@@ -1,7 +1,9 @@
 import { useState } from "react";
 import "../styles/ClavierMorse.css";
+import FrenchFlag from "./FrenchFlag";
 import morseSound from "../assets/audio/audio-clavier-morse.mp3";
 import { useSoundEffect } from "../hooks/useSoundEffect";
+import { texts } from "../i18n";
 
 const MORSE_CODE = {
   A: ".-",
@@ -55,6 +57,8 @@ const drawCode = (code) => [...code].map((c) => (c === "." ? "•" : "–")).joi
 const ClavierMorse = ({ code, unlocks, onClose, onSuccess, isMuted, lang = "fr" }) => {
   const [input, setInput] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
+  const t = texts(lang);
+  const g = t.game;
 
   useSoundEffect(morseSound, { muted: isMuted, loop: true, volume: 0.5 });
 
@@ -76,19 +80,19 @@ const ClavierMorse = ({ code, unlocks, onClose, onSuccess, isMuted, lang = "fr" 
   return (
     <div className="morse-modal-overlay" onClick={onClose}>
       <div className="morse-modal-content" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="modal-close" onClick={onClose} aria-label="Fermer"></button>
+        <button type="button" className="modal-close" onClick={onClose} aria-label={t.close}></button>
 
-        <h2>Clavier de Traduction Morse</h2>
+        <h2>{g.morseTitle} {lang === "en" && <FrenchFlag />}</h2>
 
         <div className={`morse-display ${isSuccess ? "success" : ""}`}>
-          {isSuccess ? "CODE VALIDE !" : input || "Saisissez le code..."}
+          {isSuccess ? g.morseValid : input || g.morseInput}
         </div>
 
         {isSuccess && (
           <div className="success-message fade-in">
-            <p>Bravo ! Vous avez décodé le message.</p>
+            <p>{g.morseDecoded}</p>
             <p>
-              <strong>Fermez ce clavier et récupérez la carte {unlocks}.</strong>
+              <strong>{g.morseTake.replace("{card}", unlocks)}</strong>
             </p>
           </div>
         )}
@@ -108,7 +112,7 @@ const ClavierMorse = ({ code, unlocks, onClose, onSuccess, isMuted, lang = "fr" 
                 </button>
               ))}
               {r === 3 && (
-                <button className="morse-key morse-key--wide" onClick={handleBackspace} aria-label="Effacer">
+                <button className="morse-key morse-key--wide" onClick={handleBackspace} aria-label={g.erase}>
                   <span aria-hidden="true">⌫</span>
                 </button>
               )}

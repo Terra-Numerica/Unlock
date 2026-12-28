@@ -1,4 +1,6 @@
-import { getHint, hintPenalty } from "../../game/cardsMeta";
+import { getFrenchFlag, getHint, hintPenalty } from "../../game/cardsMeta";
+import FrenchFlag from "../FrenchFlag";
+import { texts } from "../../i18n";
 
 function HintModal({
   activeHintCard,
@@ -8,9 +10,10 @@ function HintModal({
   onNext,
   onSkip,
 }) {
-  const hint = getHint(activeHintCard);
+  const hint = getHint(activeHintCard, currentLang);
   if (!hint) return null;
 
+  const t = texts(currentLang);
   const stepCount = hintState[activeHintCard];
 
   return (
@@ -19,7 +22,9 @@ function HintModal({
         className="hint-modal-content"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="hint-title">{hint.title}</h2>
+        <h2 className="hint-title">
+          {hint.title} {currentLang === "en" && getFrenchFlag(activeHintCard) && <FrenchFlag />}
+        </h2>
         <div className="hint-steps">
           {Array.from({ length: stepCount }).map((_, i) => (
             <p key={i} className="hint-text fade-in">
@@ -30,17 +35,15 @@ function HintModal({
         <div className="hint-actions">
           {stepCount < hint.steps.length ? (
             <button onClick={onNext} className="btn-next-hint">
-              {currentLang === "fr" ? "Indice suivant" : "Next hint"}
+              {t.game.nextHint}
             </button>
           ) : (
             <button onClick={onSkip} className="btn-skip-puzzle">
-              {currentLang === "fr"
-                ? `Révéler la solution (-${hintPenalty()} min)`
-                : `Reveal solution (-${hintPenalty()} min)`}
+              {t.game.revealSolution.replace("{minutes}", hintPenalty())}
             </button>
           )}
           <button onClick={onClose}>
-            {currentLang === "fr" ? "Fermer" : "Close"}
+            {t.close}
           </button>
         </div>
       </div>

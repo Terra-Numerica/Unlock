@@ -1,6 +1,8 @@
 import Chronometre from "../Chronometre";
 import logoAbandon from "../../assets/abandonner.png";
 import SoundIcon from "../SoundIcon";
+import { texts } from "../../i18n";
+import { useGame } from "../../game/GameContext";
 
 // Top HUD of the game page: timer + journal on the left, then the answer panel (children) and the sound / quit controls.
 function GameHeader({
@@ -14,6 +16,9 @@ function GameHeader({
   onBack,
   children,
 }) {
+  const { lang } = useGame();
+  const t = texts(lang);
+  const g = t.game;
   return (
     <header className="game-hud">
       <div className="hud-left">
@@ -22,8 +27,8 @@ function GameHeader({
         <button
           className="hud-btn hud-history"
           onClick={onToggleHistory}
-          title="Cartes retirées par le jeu"
-          aria-label="Cartes retirées par le jeu"
+          title={g.removedByGame}
+          aria-label={g.removedByGame}
         >
           <svg
             viewBox="0 0 24 24"
@@ -38,7 +43,7 @@ function GameHeader({
             <path d="M4 20a2 2 0 0 0 2 2h13v-4" />
             <path d="M9 8h6M9 12h6" />
           </svg>
-          <span className="hud-history-label">Cartes retirées</span>
+          <span className="hud-history-label">{g.removedShort}</span>
           {historyCount > 0 && <span className="hud-badge">{historyCount}</span>}
         </button>
 
@@ -46,8 +51,8 @@ function GameHeader({
           className="hud-btn hud-back"
           onClick={onBack}
           disabled={backLabel === null}
-          title={backLabel === null ? "Retour (aucune carte précédente)" : `Revenir à la carte ${backLabel}`}
-          aria-label={backLabel === null ? "Retour : aucune carte précédente" : `Revenir à la carte ${backLabel}`}
+          title={backLabel === null ? g.noBackTitle : g.backTo.replace("{card}", backLabel)}
+          aria-label={backLabel === null ? g.noBackLabel : g.backTo.replace("{card}", backLabel)}
         >
           <svg
             viewBox="0 0 24 24"
@@ -60,7 +65,7 @@ function GameHeader({
           >
             <path d="M19 12H5M11 6l-6 6 6 6" />
           </svg>
-          <span className="hud-history-label">Retour</span>
+          <span className="hud-history-label">{g.back}</span>
         </button>
       </div>
 
@@ -70,17 +75,17 @@ function GameHeader({
         <button
           className="hud-btn"
           onClick={onToggleMute}
-          aria-label={isMuted ? "Activer le son" : "Couper le son"}
+          aria-label={isMuted ? t.soundOn : t.soundOff}
           aria-pressed={isMuted}
-          title={isMuted ? "Activer le son" : "Couper le son"}
+          title={isMuted ? t.soundOn : t.soundOff}
         >
           <SoundIcon muted={isMuted} />
         </button>
         <button
           className="hud-btn hud-quit"
           onClick={onQuit}
-          aria-label="Quitter la partie"
-          title="Quitter la partie"
+          aria-label={g.quitGame}
+          title={g.quitGame}
         >
           <img src={logoAbandon} alt="" />
         </button>

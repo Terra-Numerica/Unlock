@@ -14,13 +14,13 @@ const Victoire = () => {
 
   // 1. Extraire les données de navigation en premier
   const stateData = location.state || {};
-  const pseudo = stateData.pseudo || "Détective";
   const temps = stateData.temps || 0;
   const team = Array.isArray(stateData.players) && stateData.players.length > 0 ? stateData.players : null; // coop
   const language = stateData.language || "fr";
 
   // 2. Initialiser les traductions
   const t = language === "en" ? en : fr;
+  const pseudo = stateData.pseudo || t.game.detective;
 
   // 3. Déclarer les états (States)
   const [leaderboard, setLeaderboard] = useState([]);

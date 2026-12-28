@@ -74,6 +74,7 @@ function JeuCartes() {
     zoom: setZoomedCardId,
   });
   const tools = usePuzzleTools({
+    lang: currentLang,
     setCardVisible: board.setCardVisible,
     once,
     triggerAlert,
@@ -135,7 +136,7 @@ function JeuCartes() {
     openHintModal,
     nextHint,
     skipWithPenalty,
-  } = useHints({ reveal: revealSolution, applyTimePenalty, triggerAlert });
+  } = useHints({ lang: currentLang, reveal: revealSolution, applyTimePenalty, triggerAlert });
 
   const applyAction = (action, { live = false } = {}) =>
     applyTeamAction(action, {
@@ -210,7 +211,7 @@ function JeuCartes() {
     bringToFront: navigation.bringToFront,
     isSpent: (id) => visitedCards.includes(String(id)),
     hasCard: board.hasCard,
-    lockFor: (id) => getCardLock(id, board.hasCard), // markers are locked until the card's needs are met
+    lockFor: (id) => getCardLock(id, board.hasCard, currentLang), // markers are locked until the card's needs are met
     isVisible: board.isVisible,
     isFlipped: board.isFlipped,
     isMinimized: (id) => board.minimizedCards.includes(id),

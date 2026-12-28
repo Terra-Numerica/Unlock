@@ -1,7 +1,12 @@
 import { getCardDisplayId } from "../../utils/cardImages";
 import CardPicture from "./CardPicture";
+import { texts } from "../../i18n";
+import { useGame } from "../../game/GameContext";
 
 function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
+  const { lang } = useGame();
+  const t = texts(lang);
+  const g = t.game;
   if (!show) return null;
 
   return (
@@ -10,19 +15,19 @@ function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
         className="history-modal-content"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2>Cartes retirées par le jeu</h2>
+        <h2>{g.removedByGame}</h2>
         <p className="history-subtitle">
-          Ces cartes ont été retirées du plateau au fil de la partie.
+          {g.removedSubtitle}
         </p>
         <button
           type="button"
           className="modal-close"
           onClick={onClose}
-          aria-label="Fermer"
+          aria-label={t.close}
         ></button>
         <div className="history-cards-list">
           {deletedCards.length === 0 ? (
-            <p className="no-history">Aucune carte retirée pour le moment</p>
+            <p className="no-history">{g.noRemovedCard}</p>
           ) : (
             <ul className="history-numbers-list">
               {deletedCards.map((cardId, index) => (
@@ -31,7 +36,7 @@ function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
                     type="button"
                     className="history-number-item"
                     onClick={() => onZoomCard(cardId)}
-                    title="Agrandir la carte"
+                    title={g.enlargeCard}
                   >
                     <CardPicture
                       id={cardId}
@@ -39,7 +44,7 @@ function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
                       className="history-card-thumbnail"
                     />
                     <span className="history-card-label">
-                      Carte {getCardDisplayId(cardId)}
+                      {g.card.replace("{card}", getCardDisplayId(cardId))}
                     </span>
                   </button>
                 </li>
@@ -53,6 +58,8 @@ function HistoryModal({ show, deletedCards, onClose, onZoomCard }) {
 }
 
 export function HistoryZoomModal({ cardId, onClose }) {
+  const { lang } = useGame();
+  const t = texts(lang);
   if (cardId === null) return null;
 
   return (
@@ -65,11 +72,11 @@ export function HistoryZoomModal({ cardId, onClose }) {
           type="button"
           className="modal-close"
           onClick={onClose}
-          aria-label="Fermer"
+          aria-label={t.close}
         ></button>
         <CardPicture
           id={cardId}
-          alt={`Carte ${getCardDisplayId(cardId)}`}
+          alt={t.game.card.replace("{card}", getCardDisplayId(cardId))}
           className="history-zoomed-image"
         />
       </div>

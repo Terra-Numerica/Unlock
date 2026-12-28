@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { texts } from "../i18n";
 
 // What was already used: a card can only be used once, by anybody of the team.
 // Keys: `card12` (flipped), `reveal-12` (brought on the board), `12` (penalty card that struck).
@@ -22,10 +23,7 @@ export function useVisitedCards({ send, lang, triggerAlert }) {
   const once = useCallback(
     (key, action) => {
       if (visitedCards.includes(key)) {
-        triggerAlert(
-          lang === "fr" ? "Vous avez déjà cliqué sur cette carte" : "You already clicked this card",
-          "warning",
-        );
+        triggerAlert(texts(lang).game.alreadyClicked, "warning");
         return;
       }
       markVisited(key);

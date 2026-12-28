@@ -1,3 +1,6 @@
+import FrenchFlag from "../FrenchFlag";
+import { useGame } from "../../game/GameContext";
+import { texts } from "../../i18n";
 function PasswordVictoryPanel({
   passwordInput,
   isGameComplete,
@@ -5,6 +8,9 @@ function PasswordVictoryPanel({
   onPasswordSubmit,
   onFinish,
 }) {
+  const { lang } = useGame();
+  const g = texts(lang).game;
+
   return (
     <div className="password-victory-panel">
       {isGameComplete ? (
@@ -23,10 +29,11 @@ function PasswordVictoryPanel({
               strokeLinejoin="round"
             />
           </svg>
-          Terminer la partie
+          {g.finishGame}
         </button>
       ) : (
         <div className="password-input-group">
+          {lang === "en" && <FrenchFlag className="french-flag--field" />}
           <input
             type="text"
             value={passwordInput}
@@ -34,13 +41,13 @@ function PasswordVictoryPanel({
             onKeyPress={(e) => {
               if (e.key === "Enter") onPasswordSubmit();
             }}
-            placeholder="Dernier mot du texte décodé"
-            aria-label="Dernier mot du texte décodé"
+            placeholder={g.finalPlaceholder}
+            aria-label={g.finalPlaceholder}
           />
           <button
             className="password-submit-btn"
             onClick={onPasswordSubmit}
-            aria-label="Valider"
+            aria-label={g.validate}
           >
             ✓
           </button>

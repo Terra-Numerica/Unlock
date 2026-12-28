@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
-import { FINAL_PASSWORD, cardIds, startsVisible, getRemoves, getHint, getNeeds, getToolCard, cardOpening, isScene, cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, getToolArea, DEFAULTS } from "./cardsMeta";
+import { FINAL_PASSWORD, cardIds, startsVisible, getRemoves, getHint, getNeeds, getToolCard, cardOpening, isScene, cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, getToolArea, getFrenchFlag, DEFAULTS } from "./cardsMeta";
 import { getProp, rotorPostIt } from "./props";
 import cardsYml from "../../assets-src/cards/cards.yml";
 
@@ -59,6 +59,21 @@ describe("getMarkers", () => {
     expect(getMarkers(4)[0]).toMatchObject({ id: 50, hidden: true });
     expect(getMarkers(2)).toEqual([]);
     expect(getCardMeta(999)).toBeNull();
+  });
+});
+
+describe("French flags", () => {
+  it("stay inside their image", () => {
+    const flagged = cardIds().filter((id) => getFrenchFlag(id));
+    expect(flagged.length).toBeGreaterThan(0);
+    for (const id of flagged) {
+      const { x, y } = getFrenchFlag(id);
+      for (const v of [x, y]) expect(v >= 0 && v <= 1, `card ${id}`).toBe(true);
+    }
+  });
+
+  it("are optional", () => {
+    expect(getFrenchFlag(1)).toBeNull();
   });
 });
 
@@ -131,6 +146,15 @@ describe("rules of the game", () => {
       expect(known(hint.reveals), `hint of card ${id}`).toBe(true);
       expect(hint.title, `hint of card ${id}`).toBeTruthy();
       expect(hint.steps.length, `hint of card ${id}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("writes every hint in both languages", () => {
+    for (const card of cardsYml.cards.filter((c) => c.hint)) {
+      for (const text of [card.hint.title, ...card.hint.steps]) {
+        expect(text.fr, `card ${card.id}`).toBeTruthy();
+        expect(text.en, `card ${card.id}`).toBeTruthy();
+      }
     }
   });
 

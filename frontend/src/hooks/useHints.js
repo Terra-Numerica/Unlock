@@ -1,8 +1,9 @@
 import { useCallback, useState } from "react";
 import { getHint, hintPenalty } from "../game/cardsMeta";
+import { texts } from "../i18n";
 
 /** Hints of the puzzles (cards.yml). `reveal(id)`: bring the card the revealed solution leads to. */
-export function useHints({ reveal, applyTimePenalty, triggerAlert }) {
+export function useHints({ lang, reveal, applyTimePenalty, triggerAlert }) {
   const [hintState, setHintState] = useState({});
   const [activeHintCard, setActiveHintCard] = useState(null);
 
@@ -24,8 +25,8 @@ export function useHints({ reveal, applyTimePenalty, triggerAlert }) {
     applyTimePenalty(hintPenalty() * 60);
     reveal(getHint(activeHintCard).reveals);
     setActiveHintCard(null);
-    triggerAlert(`Pénalité de ${hintPenalty()} minutes appliquée !`, "warning");
-  }, [activeHintCard, reveal, applyTimePenalty, triggerAlert]);
+    triggerAlert(texts(lang).game.penaltyApplied.replace("{minutes}", hintPenalty()), "warning");
+  }, [activeHintCard, lang, reveal, applyTimePenalty, triggerAlert]);
 
   return {
     hintState,

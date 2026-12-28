@@ -2,6 +2,8 @@ import { useRef, useEffect, useState } from "react";
 import SoundIcon from "./SoundIcon";
 import "../styles/PhoneModal.css";
 import { EMPTY_PHONE } from "../multiplayer/phoneState";
+import FrenchFlag from "./FrenchFlag";
+import { en } from "../i18n/en";
 import audioTelephone from "../assets/audio/audio-telephone.mp3";
 import { useSoundEffect } from "../hooks/useSoundEffect";
 // What is typed on the phone is held by the game page (`value`, changed through `onChange`), so that the
@@ -111,7 +113,8 @@ const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr", value = EMPTY_PHO
 
         {lang === "en" && (
           <p className="phone-note">
-            The professor is French: his name is the French word for what you see here. Type it in French.
+            <FrenchFlag className="french-flag--inline" />
+            {en.frenchNotice.answers}
           </p>
         )}
 

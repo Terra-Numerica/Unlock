@@ -27,6 +27,7 @@ cards:
   - id: 3
     type: malus
   - id: 4
+    french_answer: [40, 40]
     markers:
       - id: 50
         type: clue
@@ -52,11 +53,16 @@ cards:
         pos: [220, 394]
   - id: 13
     hint:
-      title: "Tiroir Braille"
+      title:
+        fr: "Tiroir Braille"
+        en: "Braille drawer"
       steps:
-        - "Les points sur le tiroir sont une écriture tactile."
-        - "Cherchez dans la bibliothèque une table de correspondance (carte 78)."
-        - "Traduisez les 4 caractères un par un pour former un code à 4 chiffres."
+        - fr: "Les points sur le tiroir sont une écriture tactile."
+          en: "The dots on the drawer are a tactile writing system."
+        - fr: "Cherchez dans la bibliothèque une table de correspondance (carte 78)."
+          en: "Look for a conversion table in the library (card 78)."
+        - fr: "Traduisez les 4 caractères un par un pour former un code à 4 chiffres."
+          en: "Translate the 4 characters one by one to make a 4-digit code."
       reveals: 11
     needs: [78]
     markers:
@@ -100,17 +106,25 @@ cards:
         type: prop
         pos: [268, 381]
   - id: 22
+    french_answer: [40, 40]
     opens: crypto      # flipping it opens the professor's computer in a new tab
   - id: 23
+    french_answer: [40, 40]
   - id: 26
+    french_answer: [40, 40]
     code: LUNE         # answer to dial
     unlocks: 37        # card the right answer brings
     hint:
-      title: "Accès au bureau"
+      title:
+        fr: "Accès au bureau"
+        en: "Getting into the office"
       steps:
-        - "Le nom du professeur est lié à l'astre de la nuit (carte 23)."
-        - "Chaque lettre du nom trouvé doit être tapée sur le vieux téléphone."
-        - "Pour chaque lettre, appuyez sur la touche correspondante autant de fois que sa position (ex: pour 'C', appuyez 3 fois sur le '2')."
+        - fr: "Le nom du professeur est lié à l'astre de la nuit (carte 23)."
+          en: "The professor's name is linked to the body that shines at night (card 23)."
+        - fr: "Chaque lettre du nom trouvé doit être tapée sur le vieux téléphone."
+          en: "Each letter of the name must be typed on the old telephone."
+        - fr: "Pour chaque lettre, appuyez sur la touche correspondante autant de fois que sa position (ex: pour 'C', appuyez 3 fois sur le '2')."
+          en: "For each letter, press its key as many times as its position on it (e.g. for 'C', press '2' three times)."
       reveals: 37
     tool: phone
     tool_area: [238,98, 324, 445]
@@ -130,11 +144,16 @@ cards:
         pos: [655, 714]
   - id: 31
     hint:
-      title: "Le livre Océan"
+      title:
+        fr: "Le livre Océan"
+        en: "The ocean book"
       steps:
-        - "Les symboles UV sur le mur (67) sont la clé pour ouvrir le livre."
-        - "Convertissez ces symboles en chiffres grâce à la table (62)."
-        - "Le résultat vous indique une page précise du livre 'Océan Sauvage'."
+        - fr: "Les symboles UV sur le mur (67) sont la clé pour ouvrir le livre."
+          en: "The UV symbols on the wall (67) are the key to opening the book."
+        - fr: "Convertissez ces symboles en chiffres grâce à la table (62)."
+          en: "Turn these symbols into digits with the table (62)."
+        - fr: "Le résultat vous indique une page précise du livre 'Océan Sauvage'."
+          en: "The result points you to a specific page of the book 'Océan Sauvage'."
       reveals: 4
     needs: [67]
     markers:
@@ -203,15 +222,21 @@ cards:
   - id: 49
     type: malus
   - id: 50
+    french_answer: [28, 28]
     code: PINNIPEDES   # word to type
     unlocks: 88
     removes: [31, 62, 67]
     hint:
-      title: "Identifiant Machine"
+      title:
+        fr: "Identifiant Machine"
+        en: "Machine identifier"
       steps:
-        - "Le mot surligné dans le livre doit être traduit en Morse (carte 75)."
-        - "Une fois traduit, ne gardez que le rythme des signaux."
-        - "Comptez précisément le nombre de points présents entre chaque tiret pour obtenir une suite de chiffres."
+        - fr: "Le mot surligné dans le livre doit être traduit en Morse (carte 75)."
+          en: "The word highlighted in the book must be translated into Morse code (card 75)."
+        - fr: "Une fois traduit, ne gardez que le rythme des signaux."
+          en: "Once translated, keep only the rhythm of the signals."
+        - fr: "Comptez précisément le nombre de points présents entre chaque tiret pour obtenir une suite de chiffres."
+          en: "Count exactly the dots between each dash to get a sequence of digits."
       reveals: 88
     tool: morse
     tool_area: [568, 470, 138, 106]
@@ -236,12 +261,18 @@ cards:
         type: clue
         pos: [520, 512]
   - id: 56
+    french_answer: [40, 40]
     hint:
-      title: "Cadenas de César"
+      title:
+        fr: "Cadenas de César"
+        en: "Caesar's padlock"
       steps:
-        - "Un empereur romain a laissé un message crypté sur un post-it (74)."
-        - "Utilisez la règle de décalage trouvée dans l'armoire (71)."
-        - "Décalez chaque lettre du message vers l'arrière dans l'alphabet pour trouver le mot de passe."
+        - fr: "Un empereur romain a laissé un message crypté sur un post-it (74)."
+          en: "A Roman emperor left an encrypted message on a sticky note (74)."
+        - fr: "Utilisez la règle de décalage trouvée dans l'armoire (71)."
+          en: "Use the shift rule found in the wardrobe (71)."
+        - fr: "Décalez chaque lettre du message vers l'arrière dans l'alphabet pour trouver le mot de passe."
+          en: "Shift each letter of the message backwards in the alphabet to find the password."
       reveals: 62
     needs: [74]
     markers:
@@ -278,6 +309,7 @@ cards:
   - id: 71
     # no markers
   - id: 74
+    french_answer: [40, 40]
     needs: [71]
     # no markers
   - id: 75
@@ -313,11 +345,16 @@ cards:
   - id: 88
     removes: [4, 50, 75]
     hint:
-      title: "Mot de passe Ordinateur"
+      title:
+        fr: "Mot de passe Ordinateur"
+        en: "Computer password"
       steps:
-        - "Quatre animaux apparaissent sous la lampe UV. Notez leur ordre."
-        - "Chaque animal a une valeur cachée dans les livres de la bibliothèque (14)."
-        - "Assemblez les nombres des animaux dans l'ordre de leur apparition pour créer le code final."
+        - fr: "Quatre animaux apparaissent sous la lampe UV. Notez leur ordre."
+          en: "Four animals appear under the UV lamp. Note their order."
+        - fr: "Chaque animal a une valeur cachée dans les livres de la bibliothèque (14)."
+          en: "Each animal has a value hidden in the books of the library (14)."
+        - fr: "Assemblez les nombres des animaux dans l'ordre de leur apparition pour créer le code final."
+          en: "Put the animals' numbers together in their order of appearance to make the final code."
       reveals: 96
     needs: [14, 58, 91]
     markers:
@@ -344,13 +381,19 @@ cards:
   - id: 95
     type: malus
   - id: 96
+    french_answer: [40, 40]
     removes: [88]
     hint:
-      title: "Énigme du Chiffrement"
+      title:
+        fr: "Énigme du Chiffrement"
+        en: "The cipher riddle"
       steps:
-        - "Observez bien le texte crypté sur la carte. Il ne semble pas suivre un décalage simple."
-        - "L'énigme mentionne un système où la clé change à chaque lettre (poly-alphabétique)."
-        - "Cherchez parmi les propositions le nom d'un célèbre diplomate français connu pour ce type de chiffre."
+        - fr: "Observez bien le texte crypté sur la carte. Il ne semble pas suivre un décalage simple."
+          en: "Look closely at the encrypted text on the card. It does not seem to follow a simple shift."
+        - fr: "L'énigme mentionne un système où la clé change à chaque lettre (poly-alphabétique)."
+          en: "The riddle is about a system where the key changes with each letter (polyalphabetic)."
+        - fr: "Cherchez parmi les propositions le nom d'un célèbre diplomate français connu pour ce type de chiffre."
+          en: "Among the suggestions, look for the name of a famous French diplomat known for this kind of cipher."
       reveals: 97
     needs: [9]
     markers:
@@ -367,13 +410,19 @@ cards:
         type: malus
         pos: [471, 704]
   - id: 97
+    french_answer: [40, 40]
     removes: [9, 96]
     hint:
-      title: "Décryptage du Code"
+      title:
+        fr: "Décryptage du Code"
+        en: "Decoding the code"
       steps:
-        - "Les suites de chiffres en bas de la carte correspondent à des mots convertis."
-        - "Utilisez le code A=65, B=66... (Code ASCII) pour traduire les nombres en lettres."
-        - "Un seul de ces codes correspond à un mot de passe logique lié à la sécurité ou au système."
+        - fr: "Les suites de chiffres en bas de la carte correspondent à des mots convertis."
+          en: "The digit sequences at the bottom of the card are words turned into numbers."
+        - fr: "Utilisez le code A=65, B=66... (Code ASCII) pour traduire les nombres en lettres."
+          en: "Use the code A=65, B=66... (ASCII) to turn the numbers into letters."
+        - fr: "Un seul de ces codes correspond à un mot de passe logique lié à la sécurité ou au système."
+          en: "Only one of these codes is a password that makes sense for security or the system."
       reveals: 55
     needs: [17, 18]
     markers:

@@ -1,10 +1,12 @@
 import { getNeeds } from "../../game/cardsMeta";
 import { getCardDisplayId } from "../../utils/cardImages";
 import { useGame } from "../../game/GameContext";
+import { texts } from "../../i18n";
 
 /** Cards needed to solve this one, as green pastilles in the header; once the card is owned the pastille becomes a button that shows it. */
 function CardNeeds({ cardId }) {
-  const { hasCard, focusCard } = useGame();
+  const { lang, hasCard, focusCard } = useGame();
+  const g = texts(lang).game;
   const needs = getNeeds(cardId);
   if (needs.length === 0) return null;
 
@@ -18,7 +20,7 @@ function CardNeeds({ cardId }) {
             <span
               key={id}
               className="need"
-              title={`Vous avez besoin de la carte ${label} pour résoudre cette énigme`}
+              title={g.needCard.replace("{card}", label)}
             >
               {label}
             </span>
@@ -30,8 +32,8 @@ function CardNeeds({ cardId }) {
             key={id}
             type="button"
             className="need need--done"
-            title={`Vous avez la carte ${label} : cliquer pour la montrer`}
-            aria-label={`Montrer la carte ${label}`}
+            title={g.hasCard.replace("{card}", label)}
+            aria-label={g.showCard.replace("{card}", label)}
             onClick={(e) => {
               e.stopPropagation();
               focusCard(id, cardId);

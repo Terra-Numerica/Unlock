@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { FINAL_PASSWORD } from "../game/cardsMeta";
 import { apiUrl } from "../utils/paths";
+import { texts } from "../i18n";
 
 export function useVictoryFlow({
   navigate,
@@ -19,15 +20,12 @@ export function useVictoryFlow({
     if (passwordInput.toUpperCase() === FINAL_PASSWORD) {
       setIsGameComplete(true);
       send({ type: "complete" }); // in a room, the whole team can end the game
-      triggerAlert(
-        "Mot de passe correct ! Vous pouvez maintenant terminer la partie.",
-        "success",
-      );
+      triggerAlert(texts(currentLang).game.passwordRight, "success");
     } else {
-      triggerAlert("Mot de passe incorrect. Réessayez !", "error");
+      triggerAlert(texts(currentLang).game.passwordWrong, "error");
       setPasswordInput("");
     }
-  }, [passwordInput, triggerAlert, send]);
+  }, [passwordInput, currentLang, triggerAlert, send]);
 
   const enregistrerFinDePartie = useCallback(async () => {
     // In a room the server ends the game for the team, saves one score for it and sends everybody to the victory page
@@ -37,7 +35,7 @@ export function useVictoryFlow({
     }
 
     const data = {
-      pseudo: location.state?.pseudo || "Détective",
+      pseudo: location.state?.pseudo || texts(currentLang).game.detective,
       score: 0,
       temps,
       roomCode: "SOLO",

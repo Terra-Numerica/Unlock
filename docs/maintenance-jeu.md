@@ -304,7 +304,7 @@ sur le plateau** doit passer par l'une d'elles ; un nouveau type d'action demand
 | Changer une réponse d'énigme | `cards.yml` : `code` (téléphone, Morse) ou marqueurs (choix) ; vérifier ensuite le bloc `hint` |
 | Changer le mot de passe final | `final_password` dans `cards.yml` |
 | Changer la durée, le coût d'une solution révélée, la pénalité des malus | durée (60 min) : `GAME_TIME_SECONDS` dans `constants/game.js` **et** `backend/sockets/roomStore.js` ; solution : `defaults.hint_penalty` dans `cards.yml` ; malus : `defaults.malus` ou `penalty` dans `cards.yml` |
-| Changer le texte d'un indice ou un message | indices : blocs `hint` de `cards.yml` ; messages : `i18n/fr.js` / `en.js`, mais plusieurs sont encore en dur en français (`utils/cardLocks.js`, `hooks/`) ; malus : `cards.yml` |
+| Changer le texte d'un indice ou un message | indices : blocs `hint` de `cards.yml` (`fr` et `en`) ; messages : `i18n/fr.js` / `en.js` (les deux) ; malus : `cards.yml` |
 | Changer l'en-tête ou la barre de réponse | `GameHeader.jsx`, `PasswordVictoryPanel.jsx` (`.game-hud`, `.hud-*` dans le CSS) |
 | Changer la police des chaînes à déchiffrer (post-it) | `PostItZoom.jsx`, police `assets/fonts/` (FreeMono Bold, voir `README` du dossier) |
 | Changer les polices des éléments de carte | `--font-card` et `--font-card-mono` dans `tokens.css`, fichiers dans `assets/fonts/` (voir son `README`) |

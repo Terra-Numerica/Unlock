@@ -6,6 +6,9 @@ import logoTerra from "../assets/logo-terraNumerica.png";
 import MultiplayerRoom from "../components/MultiplayerRoom";
 import CrtTerminal from "../components/CrtTerminal";
 import SoundIcon from "../components/SoundIcon";
+import FrenchNotice from "../components/FrenchNotice";
+import CustomAlert from "../components/game/CustomAlert";
+import { useCustomAlert } from "../hooks/useCustomAlert";
 import { useBackgroundMusic } from "../hooks/useBackgroundMusic";
 import { fr } from "../i18n/fr";
 import { en } from "../i18n/en";
@@ -24,11 +27,18 @@ const PageAccueil = () => {
   const { isMuted, setIsMuted, fadeOut, stop } = useBackgroundMusic();
   const t = language === "fr" ? fr : en;
   const [gameMode, setGameMode] = useState("solo");
+  const [confirmFrench, setConfirmFrench] = useState(false);
+  const { customAlert, triggerAlert } = useCustomAlert();
 
   useEffect(() => {
     localStorage.setItem("appLanguage", language);
     document.documentElement.lang = language;
   }, [language]);
+
+  // Outside French, the answers stay French: said when the page shows up and when the language changes
+  useEffect(() => {
+    if (language !== "fr") triggerAlert(<FrenchNotice />, "warning", 12000);
+  }, [language, triggerAlert]);
 
   const handleStartGame = () => {
     if (!cleanPseudo) {
@@ -37,6 +47,16 @@ const PageAccueil = () => {
       return;
     }
 
+    // ... and said again, to be acknowledged, before the game (or the room) is entered
+    if (language !== "fr") {
+      setConfirmFrench(true);
+      return;
+    }
+    enterGame();
+  };
+
+  const enterGame = () => {
+    setConfirmFrench(false);
     if (gameMode === "multi") {
     setShowMultiplayerRoom(true);
     return;
@@ -139,6 +159,17 @@ const PageAccueil = () => {
           </div>
         </div>
       </header>
+      {language !== "fr" && !confirmFrench && (
+        <div className="game-toasts">
+          <CustomAlert
+            show={customAlert.show}
+            level={customAlert.level}
+            duration={customAlert.duration}
+            id={customAlert.key}
+            message={customAlert.message}
+          />
+        </div>
+      )}
       <div className="main-content-wrapper">
         <h1 className="home-title">{t.missionTitle}</h1>
         <h2 className="home-subtitle">{t.subtitle}</h2>
@@ -218,6 +249,25 @@ const PageAccueil = () => {
         </form>
       </div>
       <div className="home-version" aria-hidden="true">v{APP_VERSION}</div>
+      {confirmFrench && (
+        <div className="modal-overlay">
+          <div className="modal-content" role="dialog" aria-modal="true" aria-labelledby="french-title">
+            <h2 id="french-title">{t.frenchTitle}</h2>
+            <p className="rules-text french-confirm">
+              <FrenchNotice />
+            </p>
+            <button type="button" className="btn-play-special" onClick={enterGame} autoFocus>
+              {t.frenchConfirm}
+            </button>
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setConfirmFrench(false)}
+              aria-label={t.close}
+            ></button>
+          </div>
+        </div>
+      )}
       {showRules && (
         <div className="modal-overlay">
           <div className="modal-content">
