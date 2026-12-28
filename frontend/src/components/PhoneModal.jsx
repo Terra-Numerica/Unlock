@@ -106,8 +106,8 @@ const PhoneModal = ({ onClose, onVerify, isMuted, lang = "fr", value = EMPTY_PHO
         {showHelp && (
           <div id="phone-help" className="phone-help" role="region" aria-label="Instructions">
             {lang === "en"
-              ? "If you don't know how to enter text on this kind of keypad, do some research on first-generation mobile phones."
-              : "Si vous ne savez pas comment saisir un texte sur ce type de clavier, faites quelques recherches sur les téléphones mobiles de première génération."}
+              ? "If you don't know how to enter text on this kind of keypad, look up how text messages were typed on old keypad phones."
+              : "Si vous ne savez pas comment saisir un texte sur ce type de clavier, faites quelques recherches sur la façon d'écrire un SMS avec les anciens téléphones à touches."}
           </div>
         )}
 
