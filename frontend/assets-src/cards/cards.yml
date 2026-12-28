@@ -241,8 +241,6 @@ cards:
       - id: 5
         type: malus
         pos: [687, 366]
-  - id: 35
-    type: malus
   - id: 37
     type: scene
     removes: [1, 23, 26]
@@ -581,16 +579,16 @@ cards:
     markers:
       - id: 39
         type: malus
-        pos: [67, 634]
+        pos: [60, 634]
       - id: 42
         type: malus
-        pos: [67, 704]
+        pos: [60, 704]
       - id: 97
         type: clue
-        pos: [471, 634]
+        pos: [464, 634]
       - id: 43
         type: malus
-        pos: [471, 704]
+        pos: [464, 704]
   - id: 97
     legends:
       - pos: [601, 315]
