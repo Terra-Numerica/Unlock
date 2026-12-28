@@ -208,3 +208,7 @@
   border-radius: 10px;
   border: 1px solid #ffd700;
 }
+
+/* One character in Morse code: kept whole on a line, clearly apart from the next one */
+.morse-letter { display: inline-block; margin: 0 0.45em; white-space: nowrap; font-size: 1.8em; font-weight: bold; line-height: 1.2; }
+.morse-display { flex-wrap: wrap; align-content: center; height: auto; min-height: 90px; } /* a long input takes two lines */

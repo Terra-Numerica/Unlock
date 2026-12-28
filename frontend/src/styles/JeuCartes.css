@@ -861,6 +861,7 @@
 }
 
 .hint-text {
+  white-space: pre-line; /* a hint may be written on several lines */
   background: rgba(255, 255, 255, 0.1);
   padding: 15px;
   margin: 10px 0;

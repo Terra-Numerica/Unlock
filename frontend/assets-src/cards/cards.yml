@@ -298,13 +298,9 @@ cards:
       title:
         fr: "Identifiant Machine"
         en: "Machine identifier"
-      steps:
-        - fr: "Le mot surligné dans le livre doit être traduit en Morse (carte 75)."
-          en: "The word highlighted in the book must be translated into Morse code (card 75)."
-        - fr: "Une fois traduit, ne gardez que le rythme des signaux."
-          en: "Once translated, keep only the rhythm of the signals."
-        - fr: "Comptez précisément le nombre de points présents entre chaque tiret pour obtenir une suite de chiffres."
-          en: "Count exactly the dots between each dash to get a sequence of digits."
+      steps:             # a single one: nothing essential is left behind "next hint"
+        - fr: "Le mot surligné dans le livre doit être traduit en Morse (carte 75).\nNe gardez ensuite que le rythme des signaux.\nComptez les points de chaque groupe séparé par des traits, sans tenir compte des groupes vides : ces nombres, mis bout à bout, forment l’identifiant."
+          en: "The word highlighted in the book must be translated into Morse code (card 75).\nThen keep only the rhythm of the signals.\nCount the dots of each group between dashes, ignoring the empty groups: these numbers, put end to end, make the username."
       reveals: 88
     tool: morse
     tool_area: [568, 470, 138, 106]

@@ -1,57 +1,15 @@
 import { useState } from "react";
 import "../styles/ClavierMorse.css";
 import FrenchFlag from "./FrenchFlag";
-import morseSound from "../assets/audio/audio-clavier-morse.mp3";
-import { useSoundEffect } from "../hooks/useSoundEffect";
+import { MORSE_CODE, drawCode } from "../game/morse";
+import { useMorsePlayer } from "../hooks/useMorsePlayer";
 import { texts } from "../i18n";
-
-const MORSE_CODE = {
-  A: ".-",
-  B: "-...",
-  C: "-.-.",
-  D: "-..",
-  E: ".",
-  F: "..-.",
-  G: "--.",
-  H: "....",
-  I: "..",
-  J: ".---",
-  K: "-.-",
-  L: ".-..",
-  M: "--",
-  N: "-.",
-  O: "---",
-  P: ".--.",
-  Q: "--.-",
-  R: ".-.",
-  S: "...",
-  T: "-",
-  U: "..-",
-  V: "...-",
-  W: ".--",
-  X: "-..-",
-  Y: "-.--",
-  Z: "--..",
-  0: "-----",
-  1: ".----",
-  2: "..---",
-  3: "...--",
-  4: "....-",
-  5: ".....",
-  6: "-....",
-  7: "--...",
-  8: "---..",
-  9: "----.",
-};
 
 // Rows of the keyboard, like the typewriter of the language (AZERTY in French, QWERTY in English)
 const ROWS = {
   fr: ["1234567890", "AZERTYUIOP", "QSDFGHJKLM", "WXCVBN"],
   en: ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
 };
-
-// Morse code drawn with dots and dashes, shown when the key is hovered
-const drawCode = (code) => [...code].map((c) => (c === "." ? "•" : "–")).join(" ");
 
 // `code`: the word to type; `unlocks`: the card it brings (both from cards.yml)
 const ClavierMorse = ({ code, unlocks, onClose, onSuccess, isMuted, lang = "fr" }) => {
@@ -60,10 +18,11 @@ const ClavierMorse = ({ code, unlocks, onClose, onSuccess, isMuted, lang = "fr" 
   const t = texts(lang);
   const g = t.game;
 
-  useSoundEffect(morseSound, { muted: isMuted, loop: true, volume: 0.5 });
+  const playMorse = useMorsePlayer({ muted: isMuted });
 
   const handleKeyPress = (char) => {
     if (isSuccess) return;
+    playMorse(MORSE_CODE[char]);
     const newInput = (input + char).slice(-12);
     setInput(newInput);
     if (newInput.toUpperCase().includes(code)) {
@@ -85,7 +44,15 @@ const ClavierMorse = ({ code, unlocks, onClose, onSuccess, isMuted, lang = "fr" 
         <h2>{g.morseTitle} {lang === "en" && <FrenchFlag />}</h2>
 
         <div className={`morse-display ${isSuccess ? "success" : ""}`}>
-          {isSuccess ? g.morseValid : input || g.morseInput}
+          {/* what is typed is shown in Morse code, not in letters */}
+          {isSuccess
+            ? g.morseValid
+            : [...input].map((char, i) => (
+                <span key={i} className="morse-letter">
+                  {drawCode(MORSE_CODE[char])}
+                </span>
+              ))}
+          {!isSuccess && !input && g.morseInput}
         </div>
 
         {isSuccess && (
