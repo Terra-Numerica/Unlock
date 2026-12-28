@@ -80,6 +80,9 @@ export const fr = {
   },
   // messages and labels of the game page ({card}, {cards}, {minutes} are replaced)
   game: {
+    caesarTitle: "Le code de César : un exemple",
+    caesarCaption: "Pour coder, on avance chaque lettre de {shift} places dans l’alphabet (la table).\nPour décoder, on fait l’inverse : on recule chaque lettre de {shift} places.",
+    replay: "Revoir",
     card: "Carte {card}",
     openCard: "Ouvrir la carte {card}",
     clickableArea: "Zone cliquable",

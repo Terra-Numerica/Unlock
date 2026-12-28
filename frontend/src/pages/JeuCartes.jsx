@@ -18,11 +18,13 @@ import GameBoard from "../components/game/GameBoard";
 import PostItZoom from "../components/game/PostItZoom";
 import PuzzleTools from "../components/game/PuzzleTools";
 import { GameContext } from "../game/GameContext";
-import { getCardLabel, getHint, isMalus } from "../game/cardsMeta";
+import { getCardLabel, getDemo, getHint, isMalus } from "../game/cardsMeta";
 import { getCardLock } from "../utils/cardLocks";
 import { useBoard } from "../hooks/useBoard";
 import { useVisitedCards } from "../hooks/useVisitedCards";
 import { useCardNavigation } from "../hooks/useCardNavigation";
+import { useCardNotices } from "../hooks/useCardNotices";
+import CaesarCinematic from "../components/game/CaesarCinematic";
 import { usePuzzleTools } from "../hooks/usePuzzleTools";
 import { useBackgroundMusic } from "../hooks/useBackgroundMusic";
 import { useCustomAlert } from "../hooks/useCustomAlert";
@@ -63,6 +65,9 @@ function JeuCartes() {
   const { customAlert, triggerAlert } = useCustomAlert();
 
   const board = useBoard({ send, lang: currentLang, t, triggerAlert });
+  const [demoId, setDemoId] = useState(null); // card whose example animation is played
+  const demo = demoId === null ? null : getDemo(demoId, currentLang);
+  useCardNotices({ isFlipped: board.isFlipped, lang: currentLang, triggerAlert });
   const { visitedCards, addVisited, markVisited, once } = useVisitedCards({
     send,
     lang: currentLang,
@@ -217,8 +222,8 @@ function JeuCartes() {
     isMinimized: (id) => board.minimizedCards.includes(id),
     flip: (id) => once(`card${id}`, () => board.flipCard(id)),
     minimize: board.minimize,
-    hasHint: (id) => getHint(id) !== null,
-    openHint: openHintModal,
+    hasHint: (id) => getHint(id) !== null || getDemo(id) !== null,
+    openHint: (id) => (getDemo(id) ? setDemoId(id) : openHintModal(id)),
     merge: board.merge,
     openTool: tools.open,
   };
@@ -289,6 +294,10 @@ function JeuCartes() {
         onNext={nextHint}
         onSkip={skipWithPenalty}
       />
+
+      {demo && (
+        <CaesarCinematic message={demo.message} shift={demo.shift} onClose={() => setDemoId(null)} />
+      )}
 
       <PuzzleTools tools={tools} isMuted={isMuted} lang={currentLang} />
     </div>

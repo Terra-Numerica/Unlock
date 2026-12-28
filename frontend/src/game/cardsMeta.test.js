@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
-import { FINAL_PASSWORD, cardIds, startsVisible, getRemoves, getHint, getNeeds, getToolCard, cardOpening, isScene, cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, getToolArea, getFrenchFlag, getLegends, DEFAULTS } from "./cardsMeta";
+import { FINAL_PASSWORD, cardIds, startsVisible, getRemoves, getHint, getNeeds, getToolCard, cardOpening, isScene, cardImageSize, getCardMeta, getMarkers, isMalus, mergeRole, getTool, getToolArea, getFrenchFlag, getNotices, getLegends, DEFAULTS } from "./cardsMeta";
 import { getProp, rotorPostIt } from "./props";
 import cardsYml from "../../assets-src/cards/cards.yml";
 
@@ -95,6 +95,21 @@ describe("legends", () => {
     expect(legend).toMatchObject({ color: "#ffffff", bold: false, align: "center" });
     expect(getLegends(1)).toEqual([]);
     expect(getLegends(9, "en")[0]).toMatchObject({ text: "C H I F F  R E", monospace: true }); // same in both languages
+  });
+});
+
+describe("notices", () => {
+  it("are written in both languages and name cards that exist", () => {
+    for (const lang of ["fr", "en"]) {
+      for (const { id, cards, text } of getNotices(lang)) {
+        expect(text, `card ${id}`).toBeTruthy();
+        for (const card of cards) expect(getCardMeta(card), `card ${id} -> ${card}`).toBeTruthy();
+      }
+    }
+  });
+
+  it("waits for the Caesar table and the message", () => {
+    expect(getNotices().find((n) => n.id === 71).cards).toEqual([71, 74]);
   });
 });
 

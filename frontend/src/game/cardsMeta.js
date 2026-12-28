@@ -172,6 +172,31 @@ export function getHint(id, lang = "fr") {
   return { title: text(hint.title), steps: hint.steps.map(text), reveals: hint.reveals };
 }
 
+/**
+ * Messages which cards say once (`notice` in cards.yml), in a language ("fr" | "en"):
+ * [{ id, cards, text }]. It is due when all the `cards` (its own and those of `with`) are flipped.
+ */
+export function getNotices(lang = "fr") {
+  return [...byId.values()]
+    .filter((card) => card.notice)
+    .map(({ id, notice }) => ({
+      id,
+      cards: [id, ...(notice.with ?? [])],
+      text: notice.text[lang] ?? notice.text.fr,
+    }));
+}
+
+/**
+ * The example animation of a card (`demo` in cards.yml), in a language: { type, shift, message }, or null.
+ * The hint button of the card plays it.
+ */
+export function getDemo(id, lang = "fr") {
+  const demo = byId.get(id)?.demo;
+  if (!demo) return null;
+  const { type, shift, message } = demo;
+  return { type, shift, message: message[lang] ?? message.fr };
+}
+
 /** Penalty, in minutes, to have the solution of a puzzle revealed. */
 export function hintPenalty() {
   return DEFAULTS.hint_penalty ?? 5;

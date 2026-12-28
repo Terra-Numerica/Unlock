@@ -119,6 +119,16 @@ cards:
       - {pos: [604, 147], text: "C H I F F  R E", monospace: true}
                        # texte identique dans les deux langues : une simple chaîne ;
                        # monospace : chasse fixe, pour aligner des colonnes avec des espaces
+  - id: 71
+    demo:                # (facultatif) bouton indice : animation sur un exemple, sans pénalité
+      type: caesar       # seul type pour le moment
+      shift: 3
+      message: {fr: "…", en: "…"}   # message chiffré, sans rapport avec l'énigme
+    notice:              # (facultatif) message affiché une fois, quelques secondes
+      with: [74]         # (facultatif) attendre que ces cartes soient aussi retournées
+      text:
+        fr: "Message"
+        en: "Message"
   - id: 59
     label: "58-91"       # numéro affiché au joueur
     merge: [58, 91]      # carte obtenue en fusionnant ces deux cartes : on glisse 91 sur 58

@@ -344,8 +344,8 @@ cards:
         fr: "Cadenas de César"
         en: "Caesar's padlock"
       steps:
-        - fr: "Un empereur romain a laissé un message crypté sur un post-it (74)."
-          en: "A Roman emperor left an encrypted message on a sticky note (74)."
+        - fr: "Un célèbre dictateur romain a laissé un message crypté sur un post-it (74)."
+          en: "A famous Roman dictator left an encrypted message on a sticky note (74)."
         - fr: "Utilisez la règle de décalage trouvée dans l'armoire (71)."
           en: "Use the shift rule found in the wardrobe (71)."
         - fr: "Décalez chaque lettre du message vers l'arrière dans l'alphabet pour trouver le mot de passe."
@@ -420,6 +420,17 @@ cards:
         text:
           fr: "CHIFFREMENT DE CÉSAR"
           en: "CAESAR CIPHER"
+    demo:              # the hint button of this card: an animation on an example
+      type: caesar
+      shift: 3
+      message:         # ciphered, and unrelated to the puzzle
+        fr: "Erqqh fkdqfh"
+        en: "Jrrg oxfn"
+    notice:            # said once, when this card and the ones of `with` are all flipped
+      with: [74]
+      text:
+        fr: "Le code de César pourrait bien déchiffrer l’un des messages que vous avez rencontrés…"
+        en: "The Caesar cipher might well decipher one of the messages you have come across…"
     # no markers
   - id: 74
     legends:
