@@ -342,6 +342,12 @@ make run      # build puis tout servi sur http://localhost:3001
 make test     # tests backend + frontend
 ```
 
+**Mode test** (serveur de développement seulement, partie solo) : ouvrir `http://localhost:5173/jeu?test`.
+Un panneau en bas à gauche arrête le chronomètre et pose sur le plateau, face cachée, les cartes dont on
+tape les numéros ; on les retourne ensuite comme en jeu (leurs retraits s'appliquent). L'onglet s'en souvient :
+on peut relancer une partie depuis l'accueil, en anglais par exemple ; `?test=0` le quitte. Code dans
+`frontend/src/dev/`, absent de la version de production.
+
 - Tests frontend : `vitest` (`game/cardsMeta`, `game/boardOrder`, `game/boardLayout`, `utils/cardLocks`, `multiplayer/applyTeamAction`, `audio/music`,
   `utils/time`, `crypto/cryptoConstants`, fichiers `*.test.js`).
 - Tests backend : `roomStore.test.js`, `rooms.socket.test.js` (vrais sockets), `scores.test.js`, `cryptoEnigma.test.js`.

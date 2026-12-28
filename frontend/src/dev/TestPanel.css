@@ -1,0 +1,22 @@
+.test-panel {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 900; /* under the windows of the game */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  padding: 8px 12px;
+  color: #fff;
+  background: #3a1650;
+  border: 2px dashed #d58cff;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.test-panel input[type="text"] {
+  width: 13em;
+}

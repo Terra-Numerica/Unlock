@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useRoomGame } from "../multiplayer/useRoomGame";
 import { readRoomSession } from "../multiplayer/roomSession";
@@ -32,6 +32,10 @@ import { useGameTimer } from "../hooks/useGameTimer";
 import { usePenalty } from "../hooks/usePenalty";
 import { useHints } from "../hooks/useHints";
 import { useVictoryFlow } from "../hooks/useVictoryFlow";
+import { isTestMode } from "../dev/testMode";
+
+// Loaded on the development server only: neither the panel nor its style is part of a production build
+const TestPanel = import.meta.env.DEV ? lazy(() => import("../dev/TestPanel")) : null;
 
 // The game page: assembles the board, the chronometer, the puzzles and the team. The rules come from cards.yml.
 function JeuCartes() {
@@ -91,8 +95,13 @@ function JeuCartes() {
     setShowGameOverModal(true);
   }, []);
 
+  // Test mode (development server, solo): see dev/testMode.js
+  const [testMode] = useState(() => !roomId && isTestMode());
+  const [timerPaused, setTimerPaused] = useState(true);
+
   const { temps, setTemps } = useGameTimer({
     roomId,
+    paused: testMode && timerPaused,
     onGameOver: handleGameOver,
   });
 
@@ -300,6 +309,16 @@ function JeuCartes() {
       )}
 
       <PuzzleTools tools={tools} isMuted={isMuted} lang={currentLang} />
+
+      {import.meta.env.DEV && testMode && (
+        <Suspense fallback={null}>
+          <TestPanel
+            paused={timerPaused}
+            onPause={setTimerPaused}
+            onAddCard={(id) => board.setCardVisible(id, true)}
+          />
+        </Suspense>
+      )}
     </div>
     </GameContext.Provider>
   );
