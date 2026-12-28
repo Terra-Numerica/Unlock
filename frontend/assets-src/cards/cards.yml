@@ -42,6 +42,12 @@ cards:
   - id: 8
     type: malus
   - id: 9
+    demo:              # the hint button of this card: an animation on an example
+      type: vigenere
+      key: {fr: "CLE", en: "KEY"}
+      message:         # ciphered with the key, and unrelated to the puzzle
+        fr: "Dzrpp gjlrep"
+        en: "Qsmn psmo"
     legends:
       # the key: in a fixed-width font, the spaces keep each number under its letter
       - {pos: [604, 147], size: 38, color: "#111111", monospace: true, text: "C H I F F  R E"}

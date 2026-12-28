@@ -91,6 +91,9 @@ export const en = {
   },
   // messages and labels of the game page ({card}, {cards}, {minutes} are replaced)
   game: {
+    vigenereTitle: "The Vigenère cipher: an example",
+    vigenereCaption: "To encode, each letter is moved forward according to the key letter written below it (A = 0, B = 1, C = 2…).\nTo decode, do the opposite: move each letter back by as much.",
+    cipherKey: "Key: {key}",
     caesarTitle: "The Caesar cipher: an example",
     caesarCaption: "To encode, each letter is moved {shift} places forward in the alphabet (the table).\nTo decode, do the opposite: move each letter {shift} places back.",
     replay: "Play again",

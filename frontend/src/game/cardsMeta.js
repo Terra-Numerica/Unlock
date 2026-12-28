@@ -187,14 +187,14 @@ export function getNotices(lang = "fr") {
 }
 
 /**
- * The example animation of a card (`demo` in cards.yml), in a language: { type, shift, message }, or null.
+ * The example animation of a card (`demo` in cards.yml), in a language: { type, shift, key, message }, or null.
  * The hint button of the card plays it.
  */
 export function getDemo(id, lang = "fr") {
   const demo = byId.get(id)?.demo;
   if (!demo) return null;
-  const { type, shift, message } = demo;
-  return { type, shift, message: message[lang] ?? message.fr };
+  const { type, shift, key, message } = demo;
+  return { type, shift, key: key?.[lang] ?? key?.fr, message: message[lang] ?? message.fr };
 }
 
 /** Penalty, in minutes, to have the solution of a puzzle revealed. */

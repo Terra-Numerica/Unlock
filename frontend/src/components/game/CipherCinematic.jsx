@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
-import { shiftBack } from "../../game/caesar";
+import { decipher, demoShifts } from "../../game/cipher";
 import { useGame } from "../../game/GameContext";
 import { texts } from "../../i18n";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const HALVES = [ALPHABET.slice(0, 13), ALPHABET.slice(13)]; // like the table of card 71
 const START_MS = 1500;
-const SLOW_MS = 1400; // the first word, to understand
-const FAST_MS = 350;
+// Time for each letter of the first word, to understand, then for the others. Vigenère is slower: its table moves.
+const PACE_MS = { caesar: [1400, 350], vigenere: [1800, 800] };
 
-/** The message deciphered letter by letter, above the table of the shift. */
-function CaesarCinematic({ message, shift, onClose }) {
+/** The message of a demo (cards.yml) deciphered letter by letter, above the table of the current shift. */
+function CipherCinematic({ demo, onClose }) {
+  const { type, key, message } = demo;
+  const shifts = demoShifts(demo);
+  const [slowMs, fastMs] = PACE_MS[type];
   const { lang } = useGame();
   const t = texts(lang);
   const g = t.game;
@@ -21,14 +24,17 @@ function CaesarCinematic({ message, shift, onClose }) {
 
   useEffect(() => {
     if (done) return undefined;
-    const delay = step === 0 ? START_MS : step <= firstWord ? SLOW_MS : FAST_MS;
+    const delay = step === 0 ? START_MS : step <= firstWord ? slowMs : fastMs;
     const timer = setTimeout(() => setStep((s) => s + 1), delay);
     return () => clearTimeout(timer);
-  }, [step, done, firstWord]);
+  }, [step, done, firstWord, slowMs, fastMs]);
 
   const current = step > 0 && !done ? letters[step - 1] : null;
   const ciphered = current === null ? null : message[current].toUpperCase();
   const deciphered = (index) => letters.indexOf(index) < step;
+  // The table is the one of the letter being deciphered (of the first one before the start)
+  const shift = shifts[Math.max(step - 1, 0) % shifts.length];
+  const plainMessage = decipher(message, shifts);
 
   // Each word with the position of its first letter in the message
   const list = message.split(" ");
@@ -47,12 +53,14 @@ function CaesarCinematic({ message, shift, onClose }) {
             aria-label={g.replay}
           ></button>
         )}
-        <h2 id="cinematic-title">{g.caesarTitle}</h2>
+        <h2 id="cinematic-title">{g[`${type}Title`]}</h2>
         <p className="cinematic-caption">
-          {g.caesarCaption.replaceAll("{shift}", shift).split("\n").map((sentence) => (
+          {g[`${type}Caption`].replaceAll("{shift}", shift).split("\n").map((sentence) => (
             <span key={sentence}>{sentence}</span>
           ))}
         </p>
+
+        {key && <p className="cinematic-key">{g.cipherKey.replace("{key}", key)}</p>}
 
         <div className="cinematic-message" aria-hidden="true">
           {words.map(({ start, chars }) => (
@@ -60,16 +68,24 @@ function CaesarCinematic({ message, shift, onClose }) {
               {chars.map((char, i) => {
                 const index = start + i;
                 const state = index === current ? "current" : deciphered(index) ? "done" : "todo";
+                const order = letters.indexOf(index); // rank of the letter, -1 for punctuation
                 return (
-                  <span key={index} className={`cinematic-letter cinematic-letter--${state}`}>
-                    {state === "todo" ? char : shiftBack(char, shift)}
+                  <span key={index} className="cinematic-cell">
+                    <span className={`cinematic-letter cinematic-letter--${state}`}>
+                      {state === "todo" ? char : plainMessage[index]}
+                    </span>
+                    {key && order >= 0 && (
+                      <span className={`cinematic-keyletter${index === current ? " cinematic-keyletter--on" : ""}`}>
+                        {key[order % key.length]}
+                      </span>
+                    )}
                   </span>
                 );
               })}
             </span>
           ))}
         </div>
-        <p className="sr-only">{[...message].map((c) => shiftBack(c, shift)).join("")}</p>
+        <p className="sr-only">{plainMessage}</p>
 
         <div className="cinematic-table" aria-hidden="true">
           {HALVES.map((half) => (
@@ -92,4 +108,4 @@ function CaesarCinematic({ message, shift, onClose }) {
   );
 }
 
-export default CaesarCinematic;
+export default CipherCinematic;

@@ -80,6 +80,9 @@ export const fr = {
   },
   // messages and labels of the game page ({card}, {cards}, {minutes} are replaced)
   game: {
+    vigenereTitle: "Le chiffrement de Vigenère : un exemple",
+    vigenereCaption: "Pour coder, on avance chaque lettre selon la lettre de la clé écrite dessous (A = 0, B = 1, C = 2…).\nPour décoder, on fait l’inverse : on recule chaque lettre d’autant.",
+    cipherKey: "Clé : {key}",
     caesarTitle: "Le code de César : un exemple",
     caesarCaption: "Pour coder, on avance chaque lettre de {shift} places dans l’alphabet (la table).\nPour décoder, on fait l’inverse : on recule chaque lettre de {shift} places.",
     replay: "Revoir",

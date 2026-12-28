@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shiftBack } from "./caesar";
+import { decipher, demoShifts, shiftBack } from "./cipher";
 import { getDemo } from "./cardsMeta";
 
 describe("shiftBack", () => {
@@ -8,9 +8,9 @@ describe("shiftBack", () => {
   });
 });
 
-describe("example animation of card 71", () => {
-  it("has an example which reads in both languages", () => {
-    const read = (lang) => [...getDemo(71, lang).message].map((c) => shiftBack(c, getDemo(71).shift)).join("");
+describe("example animations (cards 71 and 9)", () => {
+  it.each([71, 9])("card %i reads in both languages", (id) => {
+    const read = (lang) => decipher(getDemo(id, lang).message, demoShifts(getDemo(id, lang)));
     expect(read("fr")).toBe("Bonne chance");
     expect(read("en")).toBe("Good luck");
   });

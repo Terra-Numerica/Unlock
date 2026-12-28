@@ -24,7 +24,7 @@ import { useBoard } from "../hooks/useBoard";
 import { useVisitedCards } from "../hooks/useVisitedCards";
 import { useCardNavigation } from "../hooks/useCardNavigation";
 import { useCardNotices } from "../hooks/useCardNotices";
-import CaesarCinematic from "../components/game/CaesarCinematic";
+import CipherCinematic from "../components/game/CipherCinematic";
 import { usePuzzleTools } from "../hooks/usePuzzleTools";
 import { useBackgroundMusic } from "../hooks/useBackgroundMusic";
 import { useCustomAlert } from "../hooks/useCustomAlert";
@@ -296,7 +296,7 @@ function JeuCartes() {
       />
 
       {demo && (
-        <CaesarCinematic message={demo.message} shift={demo.shift} onClose={() => setDemoId(null)} />
+        <CipherCinematic key={demoId} demo={demo} onClose={() => setDemoId(null)} />
       )}
 
       <PuzzleTools tools={tools} isMuted={isMuted} lang={currentLang} />
