@@ -28,29 +28,6 @@
   width: auto;
 }
 
-/* Same glass look as the header buttons of the home page and of the game */
-.crypto-exit {
-  cursor: pointer;
-  font-family: inherit;
-  padding: 9px 19px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.06);
-  color: #e8e8e8;
-  font-size: 0.95rem;
-  font-weight: bold;
-  text-decoration: none;
-  transition: border-color 0.2s, background 0.2s, color 0.2s;
-}
-
-.crypto-exit:hover,
-.crypto-exit:focus-visible {
-  border-color: var(--color-accent, #00d4ff);
-  background: rgba(0, 212, 255, 0.12);
-  color: #fff;
-  outline: none;
-}
-
 /* ---- The laptop ------------------------------------------------------------------------------ */
 
 /* One 3D scene for the whole laptop, so that the lid and the keyboard share the same perspective:
@@ -153,6 +130,13 @@
   color: #aab4c0;
   cursor: pointer;
   transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+/* The only way to turn the computer off, and a small key in perspective: a finger may miss it a little */
+.laptop-power::after {
+  content: "";
+  position: absolute;
+  inset: -90% -15%;
 }
 
 .laptop-power svg {
@@ -284,6 +268,33 @@
   color: #ffd166;
   text-align: center;
   font-size: 0.95rem;
+}
+
+/* the second post-it, at the top of the screen */
+.crypto-postit.crypto-postit--reminder {
+  top: 14px;
+  bottom: auto;
+  transform: rotate(-3deg);
+}
+
+/* Paper is not switched off: the post-its stay above the black screen (.laptop-off), whole */
+.crypto-postit {
+  z-index: 11;
+}
+
+/* phones: the frame of the screen is thinner, the black screen follows it */
+@media (max-width: 640px) {
+  .laptop-off {
+    inset: 18px 8px 12px;
+  }
+}
+
+/* phones: at the top of the desktop it would hide icons, it goes above the task bar */
+@media (max-width: 640px) {
+  .crypto-postit.crypto-postit--reminder.is-on-desktop {
+    top: auto;
+    bottom: 70px;
+  }
 }
 
 /* task bar at the bottom of the screen: desktop, pinned programs, clock */

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Outlet, NavLink, Link, useNavigate } from "react-router-dom";
+import { Outlet, NavLink, Link, useLocation, useNavigate } from "react-router-dom";
 import bgImage from "../../assets/background.webp";
 import logoTerra from "../../assets/logo-terraNumerica.png";
 import keyboardFr from "../../assets/laptop-keyboard.svg";
@@ -63,6 +63,8 @@ export default function CryptoLayout() {
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(CRYPTO_UNLOCK_KEY) === "1");
   const [off, powerOff] = usePowerOff(() => setUnlocked(false));
   const navigate = useNavigate();
+  // the reminder is stuck on the screen: not over the programs, which need all of it
+  const onDesktop = useLocation().pathname === "/crypto";
   // coming back from the game: the computer shows its desktop
   useEffect(() => {
     const onMessage = (event) => {
@@ -91,9 +93,6 @@ export default function CryptoLayout() {
             <img src={logoTerra} alt="Terra Numerica" className="crypto-logo" />
           </Link>
         )}
-        <button type="button" className="crypto-exit" onClick={powerOff}>
-          {t.shell.powerOff}
-        </button>
       </header>
       <div className="laptop">
         <div className="laptop-lid">
@@ -120,6 +119,11 @@ export default function CryptoLayout() {
               </nav>
             )}
           </div>
+          {(!unlocked || onDesktop) && (
+            <div className={`crypto-postit crypto-postit--reminder${unlocked ? " is-on-desktop" : ""}`} role="note">
+              <span>{t.shell.reminder}</span>
+            </div>
+          )}
           <div className="laptop-off" aria-hidden="true" />
           {!unlocked && (
             <div className="crypto-postit" role="note">

@@ -7,6 +7,7 @@ export const cryptoEn = {
   instructions: "Instructions",
   shell: {
     powerOff: "Turn the computer off",
+    reminder: "Remember to turn the computer off with its button once you no longer need it.",
     postit: "Password:",
     riddle: "I wax without growing and wane without shrinking. Stick the year of my first visitor on me.",
     taskbar: "Task bar",
