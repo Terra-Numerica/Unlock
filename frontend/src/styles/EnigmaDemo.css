@@ -20,9 +20,9 @@
   box-sizing: border-box;
   text-align: center;
   background: #12121c;
-  border: 1px solid rgba(0, 212, 255, 0.4);
-  border-top: 3px solid #00d4ff;
-  border-radius: 14px;
+  border: 3px solid #00d4ff; /* as the victory box */
+  border-radius: 15px;
+  box-shadow: 0 0 45px 6px rgba(0, 212, 255, 0.55); /* blue halo, stronger than the victory box: the ground is darker */
 }
 
 .enigma-demo h2 {

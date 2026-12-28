@@ -1518,10 +1518,11 @@
   margin: auto;
   padding: 46px clamp(14px, 3vw, 32px) clamp(14px, 3vw, 32px);
   background: #12121a;
-  border: 2px solid var(--color-accent);
+  border: 3px solid var(--color-accent);
   border-radius: 15px;
   color: #fff;
   text-align: center;
+  box-shadow: 0 0 45px 6px rgba(0, 212, 255, 0.55); /* blue halo, stronger than the victory box: the ground is darker */
 }
 
 .cinematic h2 { margin: 0 0 8px; color: var(--color-accent); }
