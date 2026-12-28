@@ -81,8 +81,16 @@ export const fr = {
   // messages and labels of the game page ({card}, {cards}, {minutes} are replaced)
   game: {
     vigenereTitle: "Le chiffrement de Vigenère : un exemple",
-    vigenereCaption: "Pour coder, on avance chaque lettre selon la lettre de la clé écrite dessous (A = 0, B = 1, C = 2…).\nPour décoder, on fait l’inverse : on recule chaque lettre d’autant.",
-    cipherKey: "Clé : {key}",
+    vigenereCaption: "Pour coder, on associe aux lettres du message celles de la clé, répétée en boucle.\nChaque lettre du message est alors avancée selon sa lettre de clé (A = 0, B = 1, C = 2…).\nPour décoder, on fait l’inverse : on recule chaque lettre d’autant.",
+    pause: "Pause",
+    resume: "Reprendre",
+    step: "Étape suivante",
+    stepBack: "Étape précédente",
+    cipherResult: "Résultat : {sum}",
+    cipherCoded: "Message codé",
+    cipherClear: "Message à coder",
+    cipherKey: "avec la clé : {key}",
+    cipherTable: "Table de codage pour la lettre {letter} de la clé (décalage de {shift})",
     caesarTitle: "Le code de César : un exemple",
     caesarCaption: "Pour coder, on avance chaque lettre de {shift} places dans l’alphabet (la table).\nPour décoder, on fait l’inverse : on recule chaque lettre de {shift} places.",
     replay: "Revoir",

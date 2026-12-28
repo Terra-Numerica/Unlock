@@ -123,7 +123,7 @@ cards:
     demo:                # (facultatif) bouton indice : animation sur un exemple, sans pénalité
       type: caesar       # ou vigenere
       shift: 3           # caesar : le décalage ; vigenere : `key: {fr: "…", en: "…"}` à la place
-      message: {fr: "…", en: "…"}   # message chiffré, sans rapport avec l'énigme
+      message: {fr: "…", en: "…"}   # message en clair, codé par l'animation, sans rapport avec l'énigme
     notice:              # (facultatif) message affiché une fois, quelques secondes
       with: [74]         # (facultatif) attendre que ces cartes soient aussi retournées
       text:

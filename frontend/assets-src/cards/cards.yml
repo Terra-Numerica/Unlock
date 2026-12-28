@@ -44,10 +44,10 @@ cards:
   - id: 9
     demo:              # the hint button of this card: an animation on an example
       type: vigenere
-      key: {fr: "CLE", en: "KEY"}
-      message:         # ciphered with the key, and unrelated to the puzzle
-        fr: "Dzrpp gjlrep"
-        en: "Qsmn psmo"
+      key: {fr: "KIWI", en: "KIWI"}
+      message:         # in clear, encoded by the animation; unrelated to the puzzle
+        fr: "Bonne chance"
+        en: "Good luck"
     legends:
       # the key: in a fixed-width font, the spaces keep each number under its letter
       - {pos: [604, 147], size: 38, color: "#111111", monospace: true, text: "C H I F F  R E"}
@@ -429,9 +429,9 @@ cards:
     demo:              # the hint button of this card: an animation on an example
       type: caesar
       shift: 3
-      message:         # ciphered, and unrelated to the puzzle
-        fr: "Erqqh fkdqfh"
-        en: "Jrrg oxfn"
+      message:         # in clear, encoded by the animation; unrelated to the puzzle
+        fr: "Bonne chance"
+        en: "Good luck"
     notice:            # said once, when this card and the ones of `with` are all flipped
       with: [74]
       text:

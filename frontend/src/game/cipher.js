@@ -1,11 +1,11 @@
 const A = "a".charCodeAt(0);
 
-/** The letter `shift` places before in the alphabet, in the same case; anything else is unchanged. */
-export function shiftBack(char, shift) {
+/** The letter `shift` places further in the alphabet, in the same case; anything else is unchanged. */
+export function shiftLetter(char, shift) {
   if (!/^[a-z]$/i.test(char)) return char;
   const lower = char.toLowerCase();
-  const plain = String.fromCharCode(A + ((lower.charCodeAt(0) - A - shift + 26) % 26));
-  return char === lower ? plain : plain.toUpperCase();
+  const moved = String.fromCharCode(A + ((lower.charCodeAt(0) - A + shift) % 26));
+  return char === lower ? moved : moved.toUpperCase();
 }
 
 /**
@@ -16,8 +16,8 @@ export function demoShifts({ type, shift, key }) {
   return type === "vigenere" ? [...key.toLowerCase()].map((letter) => letter.charCodeAt(0) - A) : [shift];
 }
 
-/** The message with each of its letters shifted back; spaces and punctuation do not use a shift. */
-export function decipher(message, shifts) {
+/** The message with each of its letters shifted; spaces and punctuation do not use a shift. */
+export function encipher(message, shifts) {
   let n = 0;
-  return [...message].map((char) => (/[a-z]/i.test(char) ? shiftBack(char, shifts[n++ % shifts.length]) : char)).join("");
+  return [...message].map((char) => (/[a-z]/i.test(char) ? shiftLetter(char, shifts[n++ % shifts.length]) : char)).join("");
 }
