@@ -45,9 +45,10 @@ export function usePenalty({ roomId, once, setTemps, sendPenalty }) {
     [once, handlePenaltySequence],
   );
 
+  // key: in a room, a penalty with a key strikes the team once, whoever asks for it
   const applyTimePenalty = useCallback(
-    (seconds = 300) => {
-      if (roomId) sendPenalty(seconds, null);
+    (seconds = 300, key = null) => {
+      if (roomId) sendPenalty(seconds, key);
       else setTemps((prev) => Math.max(0, prev - seconds));
     },
     [roomId, sendPenalty, setTemps],

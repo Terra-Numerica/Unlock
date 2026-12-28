@@ -35,6 +35,17 @@ describe("applyTeamAction", () => {
     expect(e.triggerAlert).not.toHaveBeenCalled();
   });
 
+  it("tells why the time dropped when a teammate buys a password, not on replay", () => {
+    const action = { type: "visited", key: "analysis-password", by: "Ana" };
+    const live = effects(true);
+    applyTeamAction(action, live);
+    expect(live.triggerAlert.mock.calls[0][0]).toContain("Ana");
+    const replayed = effects(false);
+    applyTeamAction(action, replayed);
+    expect(replayed.addVisited).toHaveBeenCalledWith("analysis-password");
+    expect(replayed.triggerAlert).not.toHaveBeenCalled();
+  });
+
   it("applies the other actions", () => {
     const e = effects(true);
     applyTeamAction({ type: "flipped", id: 6, value: true }, e);

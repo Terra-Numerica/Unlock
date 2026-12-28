@@ -1,4 +1,4 @@
-import { getToolCard } from "../game/cardsMeta";
+import { getToolCard, hintPenalty } from "../game/cardsMeta";
 
 // The message telling that a teammate solved the puzzle of a keypad
 const SOLVED_MESSAGES = { phone: "unlockedOffice", morse: "solvedMorse" };
@@ -28,6 +28,11 @@ export function applyTeamAction(action, { live = false, board, addVisited, close
       break;
     case "visited":
       addVisited(action.key);
+      // a password paid with the time of the team: the others are told why it dropped
+      if (live && t.team.bought[action.key]) {
+        const message = t.team.bought[action.key].replace("{name}", action.by ?? "?");
+        triggerAlert(message.replace("{minutes}", hintPenalty()), "warning");
+      }
       break;
     case "complete":
       complete();

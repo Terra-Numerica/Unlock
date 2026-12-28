@@ -6,8 +6,9 @@ import {
   PASSWORD_SALE_AFTER,
   isComputerPassword,
 } from "../../crypto/cryptoConstants";
-import { BUY_PASSWORD, isEmbedded } from "../../crypto/computerMessages";
+import { BUY_PASSWORD, COMPUTER_PASSWORD_PURCHASE, isEmbedded } from "../../crypto/computerMessages";
 import { useComputerState } from "../../crypto/computerSession";
+import { useTeamPurchase } from "../../crypto/useTeamPurchase";
 import { hintPenalty } from "../../game/cardsMeta";
 import { useCryptoText } from "./cryptoText";
 
@@ -23,6 +24,8 @@ export default function CryptoLock({ onUnlock }) {
   const [err, setErr] = useState("");
   const [failures, setFailures] = useComputerState("lock-failures", 0);
   const [bought, setBought] = useComputerState("lock-bought", false);
+  // paid by anybody of the team: shown, not sold again
+  const paid = useTeamPurchase(COMPUTER_PASSWORD_PURCHASE) || bought;
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 15000);
@@ -80,8 +83,8 @@ export default function CryptoLock({ onUnlock }) {
           {t.lock.unlock}
         </button>
         {failures >= PASSWORD_CLUE_AFTER && <p className="crypto-lock-clue">{t.lock.clue}</p>}
-        {bought && <p className="crypto-lock-clue">{t.lock.revealed.replace("{password}", CRYPTO_PASSWORD)}</p>}
-        {!bought && failures >= PASSWORD_SALE_AFTER && isEmbedded() && (
+        {paid && <p className="crypto-lock-clue">{t.lock.revealed.replace("{password}", CRYPTO_PASSWORD)}</p>}
+        {!paid && failures >= PASSWORD_SALE_AFTER && isEmbedded() && (
           <button type="button" className="crypto-btn crypto-btn--penalty" onClick={buy}>
             ⚠ {t.lock.buy.replace("{minutes}", hintPenalty())}
           </button>

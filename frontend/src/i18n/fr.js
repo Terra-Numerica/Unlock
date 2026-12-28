@@ -79,6 +79,11 @@ export const fr = {
     // what a teammate just did, {name} being his nickname
     unlockedOffice: "{name} a déverrouillé le bureau.",
     solvedMorse: "{name} a trouvé le code Morse : la carte 88 est apparue.",
+    // a password taken for a penalty, under the name of the purchase
+    bought: {
+      "computer-password": "{name} a obtenu le mot de passe de l'ordinateur : −{minutes} minutes pour l'équipe.",
+      "analysis-password": "{name} a obtenu le mot de passe de l'analyse fréquentielle : −{minutes} minutes pour l'équipe.",
+    },
   },
   gameOver: {
     message: "Cher détective vous avez perdu la partie, Mais n'abandonnez pas du premier coup, retentez votre chance",

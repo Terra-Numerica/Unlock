@@ -144,7 +144,7 @@ function JeuCartes() {
   const buyPassword = (name) => {
     if (visitedCards.includes(name)) return;
     markVisited(name);
-    applyTimePenalty(hintPenalty() * 60);
+    applyTimePenalty(hintPenalty() * 60, name); // the server takes it off once, even if two buy
     triggerAlert(t.game.penaltyApplied.replace("{minutes}", hintPenalty()), "warning");
   };
 
@@ -316,6 +316,7 @@ function JeuCartes() {
         open={computerOpen && !showGameOverModal}
         onClose={closeComputer}
         onBuyPassword={buyPassword}
+        visitedCards={visitedCards}
         temps={temps}
         lang={currentLang}
       />

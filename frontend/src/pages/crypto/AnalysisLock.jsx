@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ANALYSIS_PASSWORD, PASSWORD_CLUE_AFTER, PASSWORD_SALE_AFTER, isAnalysisPassword } from "../../crypto/cryptoConstants";
-import { BUY_ANALYSIS_PASSWORD, isEmbedded } from "../../crypto/computerMessages";
+import { BUY_ANALYSIS_PASSWORD, ANALYSIS_PASSWORD_PURCHASE, isEmbedded } from "../../crypto/computerMessages";
 import { useComputerState } from "../../crypto/computerSession";
+import { useTeamPurchase } from "../../crypto/useTeamPurchase";
 import { hintPenalty } from "../../game/cardsMeta";
 import { useCryptoText } from "./cryptoText";
 
@@ -14,6 +15,8 @@ export default function AnalysisLock({ onUnlock }) {
   const [err, setErr] = useState("");
   const [failures, setFailures] = useComputerState("analysis-failures", 0);
   const [bought, setBought] = useComputerState("analysis-bought", false);
+  // paid by anybody of the team: shown, not sold again
+  const paid = useTeamPurchase(ANALYSIS_PASSWORD_PURCHASE) || bought;
 
   const submit = (e) => {
     e.preventDefault();
@@ -60,8 +63,8 @@ export default function AnalysisLock({ onUnlock }) {
             {t.lock.unlock}
           </button>
           {failures >= PASSWORD_CLUE_AFTER && <p className="crypto-note">{t.analysisLock.clue}</p>}
-          {bought && <p className="crypto-note">{t.lock.revealed.replace("{password}", ANALYSIS_PASSWORD)}</p>}
-          {!bought && failures >= PASSWORD_SALE_AFTER && isEmbedded() && (
+          {paid && <p className="crypto-note">{t.lock.revealed.replace("{password}", ANALYSIS_PASSWORD)}</p>}
+          {!paid && failures >= PASSWORD_SALE_AFTER && isEmbedded() && (
             <button type="button" className="crypto-btn crypto-btn--penalty" onClick={buy}>
               ⚠ {t.lock.buy.replace("{minutes}", hintPenalty())}
             </button>

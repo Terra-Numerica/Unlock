@@ -90,6 +90,11 @@ export const en = {
     // what a teammate just did, {name} being his nickname
     unlockedOffice: "{name} unlocked the office.",
     solvedMorse: "{name} found the Morse code: card 88 appeared.",
+    // a password taken for a penalty, under the name of the purchase
+    bought: {
+      "computer-password": "{name} got the computer password: −{minutes} minutes for the team.",
+      "analysis-password": "{name} got the frequency analysis password: −{minutes} minutes for the team.",
+    },
   },
   gameOver: {
     message: "Dear detective, you have lost the game. But don't give up on the first try, try your luck again",
