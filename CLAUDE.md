@@ -21,9 +21,9 @@ Repères : `architecture.md`, `docs/maintenance-jeu.md`, `frontend/assets-src/ca
 
 ## Commandes
 
-- `make dev` (développement, http://localhost:5173), `make test`.
-- Publier : `make test`, `make bump-patch|minor|major` (depuis `main`, arbre propre), `git push --follow-tags`,
-  `make deploy-cc`, `make health`. Vérifier la version dans le JavaScript servi : `health` ne la donne pas.
+- `make help` liste tout ; `make install`, `make dev` (développement, http://localhost:5173), `make test`.
+- Publier : `make release` (`LEVEL=patch|minor|major`, depuis `main`, arbre propre) : tests, build, version, push,
+  déploiement, contrôle de santé et de la version servie (`make check-version` ; `health` ne la donne pas).
 
 ## Pièges
 

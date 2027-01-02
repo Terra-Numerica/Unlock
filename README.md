@@ -9,7 +9,7 @@ L'objectif principal est de proposer une expérience ludique, mettant l'accent s
 
 ## Installation et lancement du jeu :
 - Prérequis : Node.js ≥ 22.13.
-- Installation : `npm run install:all`.
+- Installation : `make install`. Toutes les opérations passent par le `Makefile` : `make help` les liste.
 - Développement : `make dev`, puis ouvrir [http://localhost:5173/](http://localhost:5173/) (frontend Vite avec rechargement à chaud, relayé vers le backend sur le port 3001).
 - Version « production » locale : `make run` → [http://localhost:3001/](http://localhost:3001/) (le backend sert aussi le frontend).
 - Tests : `make test`.

@@ -25,7 +25,8 @@ Mise en place, une fois :
 5. Clever lance `npm start` (→ `node server.js`) sur `PORT=8080` ; la version de Node vient de `engines.node`.
 
 Déployer : `git commit …` puis `make deploy-cc` (refuse de s'exécuter hors de `main` ou avec des modifications non commitées).
-Pour publier une version avant de déployer : `make bump-patch|minor|major`, puis `git push --follow-tags`.
+Pour publier une version avant de déployer : `make bump-patch|minor|major`, puis `make push`.
+`make release [LEVEL=patch|minor|major]` enchaîne le tout : tests, build, version, push, déploiement et contrôles.
 
 Contrôler l'instance en ligne : `make health` (`GET /api/health`) et `make leaderboard` (`GET /api/leaderboard`).
 Par défaut, l'adresse est celle de l'application liée dans `.clever.json` (`https://app-<id>.cleverapps.io`) ;
