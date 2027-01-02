@@ -4,7 +4,7 @@ export const fr = {
     origin:
       "Version débranchée (manuelle) : escape game réalisé à partir d'un projet de Master mené par Julien Gaultier et Allan Clerc dans le cadre d'un projet MAM4 de Polytech en janvier 2024.",
     description:
-      "Version branchée (en ligne) : projet de BUT 3 de l'IUT de Sophia Antipolis, réalisé dans le cadre d'une SAE pour Terra Numerica.",
+      "Version branchée (en ligne) : prototype développé pour Terra Numerica par des étudiants de BUT 3 de l'IUT de Sophia Antipolis, puis finalisé et mis en ligne par Terra Numerica.",
     membersTitle: "Membres du projet initial",
     members: [
       "Ben Hassine Sofiane",
@@ -14,7 +14,7 @@ export const fr = {
       "Leong Foc Sing Andhy Raharison",
       "Thiaw Khadidja",
     ],
-    revisionTitle: "Version révisée (2026)",
+    revisionTitle: "Version finale (2026)",
     revisionAuthor: "Pascual Eric (Terra Numerica Sophia)",
     version: "Version"
   },
