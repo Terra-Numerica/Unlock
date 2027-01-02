@@ -4,7 +4,7 @@ export const en = {
     origin:
       "Offline version (manual): escape game based on a Master's project by Julien Gaultier and Allan Clerc as part of a MAM4 project at Polytech in January 2024.",
     description:
-      "Online version (connected => current website) : BUT 3 project from IUT Sophia Antipolis, developed as part of an SAE project for Terra Numerica.",
+      "Online version (connected) : BUT 3 project from IUT Sophia Antipolis, developed as part of an SAE project for Terra Numerica.",
     membersTitle: "Initial project members",
     members: [
       "Ben Hassine Sofiane",
